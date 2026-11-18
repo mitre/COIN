@@ -1,0 +1,734 @@
+[
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": []
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": []
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "answered",
+    "observed_state": "answered",
+    "violations": []
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "answered",
+    "observed_state": "answered",
+    "violations": []
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "answered",
+    "observed_state": "answered",
+    "violations": []
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "answered",
+    "observed_state": "answered",
+    "violations": []
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": true,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": true,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": true,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "partial",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "complete",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": false,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  },
+  {
+    "supplier_matches": false,
+    "requester_matches": false,
+    "conversation_matches": false,
+    "completeness": "unavailable",
+    "retry": true,
+    "expected_state": "open",
+    "observed_state": "open",
+    "violations": [
+      {
+        "requirement": "B-ANSWERS",
+        "event": "1",
+        "detail": "Answer does not match the supplier, requester, and conversation of the duty."
+      }
+    ]
+  }
+]

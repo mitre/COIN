@@ -1,0 +1,1059 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coin.pages.mitre.org/schemas/message.schema.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "unified-draft-4"
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agreement": {
+      "$ref": "common.schema.json#/$defs/artifact_ref"
+    },
+    "sender": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "recipient": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "sent_at": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time",
+      "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/request"
+          },
+          {
+            "$ref": "#/$defs/supply"
+          },
+          {
+            "$ref": "#/$defs/amend"
+          },
+          {
+            "$ref": "#/$defs/status"
+          },
+          {
+            "$ref": "#/$defs/receipt"
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "version",
+    "message_id",
+    "conversation_id",
+    "sender",
+    "recipient",
+    "sent_at",
+    "subject",
+    "purpose",
+    "items"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "REQUEST"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/attachment"
+          },
+          "minItems": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "query": {
+          "$ref": "common.schema.json#/$defs/query"
+        },
+        "audit": {
+          "type": "object",
+          "properties": {
+            "target_conversation_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checkpoint": {
+              "$ref": "common.schema.json#/$defs/checkpoint"
+            },
+            "continuation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "target_conversation_id"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "continuation"
+                ]
+              },
+              "then": {
+                "required": [
+                  "checkpoint"
+                ]
+              }
+            }
+          ]
+        },
+        "operation": {
+          "$ref": "common.schema.json#/$defs/operation"
+        },
+        "timing_policy": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "priority": {
+          "$ref": "common.schema.json#/$defs/priority"
+        }
+      },
+      "required": [
+        "item_id",
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "query",
+              "audit"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "query",
+              "operation"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "audit",
+              "operation"
+            ]
+          }
+        }
+      ]
+    },
+    "supply": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "SUPPLY"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/attachment"
+          },
+          "minItems": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object"
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "gap_reasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unknown",
+              "withheld",
+              "unavailable"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "coverage": {
+          "$ref": "common.schema.json#/$defs/coverage"
+        }
+      },
+      "required": [
+        "item_id",
+        "type"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "answers": [
+          "completeness"
+        ],
+        "completeness": [
+          "answers"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "required": [
+                "data"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "completeness": {
+                "enum": [
+                  "partial",
+                  "unavailable"
+                ]
+              }
+            },
+            "required": [
+              "completeness"
+            ]
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "gap_reasons"
+            ]
+          },
+          "then": {
+            "required": [
+              "completeness"
+            ],
+            "properties": {
+              "completeness": {
+                "enum": [
+                  "partial",
+                  "unavailable"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "STATUS"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/attachment"
+          },
+          "minItems": 1
+        },
+        "scope": {
+          "enum": [
+            "work",
+            "conversation"
+          ]
+        },
+        "for_items": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "state": {
+          "enum": [
+            "in-progress",
+            "waiting",
+            "completed",
+            "stopped"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "next_step": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "checkpoint": {
+          "$ref": "common.schema.json#/$defs/checkpoint"
+        },
+        "previous": {
+          "$ref": "common.schema.json#/$defs/item_ref"
+        },
+        "resumption_event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timing_policy": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        }
+      },
+      "required": [
+        "item_id",
+        "type",
+        "state",
+        "text"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "scope": {
+                  "const": "conversation"
+                }
+              },
+              "required": [
+                "scope"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "for_items"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "in-progress",
+                  "waiting"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "next_step"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "conversation"
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "checkpoint"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "waiting"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resumption_event",
+              "fallback"
+            ]
+          }
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "RECEIPT"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/attachment"
+          },
+          "minItems": 1
+        },
+        "for_message": {
+          "$ref": "common.schema.json#/$defs/message_ref"
+        },
+        "result": {
+          "enum": [
+            "accepted",
+            "rejected"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "received_digest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        }
+      },
+      "required": [
+        "item_id",
+        "type",
+        "for_message",
+        "result",
+        "received_digest"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "amend": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "AMEND"
+        },
+        "about": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/attachment"
+          },
+          "minItems": 1
+        },
+        "target": {
+          "$ref": "common.schema.json#/$defs/item_ref"
+        },
+        "previous": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "operation": {
+          "enum": [
+            "replace",
+            "retract"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replacement": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "REQUEST"
+                },
+                "about": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/item_ref"
+                  },
+                  "minItems": 1
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/attachment"
+                  },
+                  "minItems": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "due_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "date-time",
+                  "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                },
+                "query": {
+                  "$ref": "common.schema.json#/$defs/query"
+                },
+                "audit": {
+                  "type": "object",
+                  "properties": {
+                    "target_conversation_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "checkpoint": {
+                      "$ref": "common.schema.json#/$defs/checkpoint"
+                    },
+                    "continuation": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "target_conversation_id"
+                  ],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "required": [
+                          "continuation"
+                        ]
+                      },
+                      "then": {
+                        "required": [
+                          "checkpoint"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "operation": {
+                  "$ref": "common.schema.json#/$defs/operation"
+                },
+                "timing_policy": {
+                  "$ref": "common.schema.json#/$defs/artifact_ref"
+                },
+                "priority": {
+                  "$ref": "common.schema.json#/$defs/priority"
+                }
+              },
+              "required": [
+                "type",
+                "text"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "not": {
+                    "required": [
+                      "query",
+                      "audit"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "required": [
+                      "query",
+                      "operation"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "required": [
+                      "audit",
+                      "operation"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "SUPPLY"
+                },
+                "about": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/item_ref"
+                  },
+                  "minItems": 1
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/attachment"
+                  },
+                  "minItems": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "data": {
+                  "type": "object"
+                },
+                "answers": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/item_ref"
+                  },
+                  "minItems": 1
+                },
+                "completeness": {
+                  "enum": [
+                    "complete",
+                    "partial",
+                    "unavailable"
+                  ]
+                },
+                "gap_reasons": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "unknown",
+                      "withheld",
+                      "unavailable"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/source"
+                  },
+                  "minItems": 1
+                },
+                "coverage": {
+                  "$ref": "common.schema.json#/$defs/coverage"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "dependentRequired": {
+                "answers": [
+                  "completeness"
+                ],
+                "completeness": [
+                  "answers"
+                ]
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "not": {
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "completeness": {
+                        "enum": [
+                          "partial",
+                          "unavailable"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "completeness"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "gap_reasons"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "completeness"
+                    ],
+                    "properties": {
+                      "completeness": {
+                        "enum": [
+                          "partial",
+                          "unavailable"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "STATUS"
+                },
+                "about": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/item_ref"
+                  },
+                  "minItems": 1
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/attachment"
+                  },
+                  "minItems": 1
+                },
+                "scope": {
+                  "enum": [
+                    "work",
+                    "conversation"
+                  ]
+                },
+                "for_items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/item_ref"
+                  },
+                  "minItems": 1
+                },
+                "state": {
+                  "enum": [
+                    "in-progress",
+                    "waiting",
+                    "completed",
+                    "stopped"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "owner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uri"
+                },
+                "next_step": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "due_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "date-time",
+                  "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                },
+                "checkpoint": {
+                  "$ref": "common.schema.json#/$defs/checkpoint"
+                },
+                "previous": {
+                  "$ref": "common.schema.json#/$defs/item_ref"
+                },
+                "resumption_event": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "timing_policy": {
+                  "$ref": "common.schema.json#/$defs/artifact_ref"
+                }
+              },
+              "required": [
+                "type",
+                "state",
+                "text"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "not": {
+                      "properties": {
+                        "scope": {
+                          "const": "conversation"
+                        }
+                      },
+                      "required": [
+                        "scope"
+                      ]
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "for_items"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "in-progress",
+                          "waiting"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "next_step"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "scope": {
+                        "const": "conversation"
+                      }
+                    },
+                    "required": [
+                      "scope"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "checkpoint"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "const": "waiting"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "resumption_event",
+                      "fallback"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "item_id",
+        "type",
+        "target",
+        "operation",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "replace"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "replacement"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "retract"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "replacement"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

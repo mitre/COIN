@@ -22,6 +22,9 @@
         </article>
       </main>
     </div>
+    {{- with resources.Get "js/navigation.js" | minify | fingerprint }}
+      <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{- end }}
     {{- if .Store.Get "hasMermaid" }}
       {{- with resources.Get "js/mermaid.js" | minify | fingerprint }}
         <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>

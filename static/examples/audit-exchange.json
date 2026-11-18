@@ -1,0 +1,210 @@
+{
+  "note": "Synthetic partial local history, not a claim of complete shared history. Historical items are evidence and create no new effects.",
+  "messages": [
+    {
+      "version": "unified-draft-4",
+      "message_id": "audit:request",
+      "conversation_id": "urn:coin:test:audit-exchange",
+      "sender": "urn:coin:test:auditor",
+      "recipient": "urn:coin:test:custodian",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Authorized synthetic audit",
+      "purpose": "conformance demonstration",
+      "items": [
+        {
+          "item_id": "Q",
+          "type": "REQUEST",
+          "text": "Supply authorized history from its beginning through the checkpoint fixed on acceptance, including retained files and gaps.",
+          "audit": {
+            "target_conversation_id": "urn:coin:test:conversation"
+          }
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "audit:receipt",
+      "conversation_id": "urn:coin:test:audit-exchange",
+      "sender": "urn:coin:test:custodian",
+      "recipient": "urn:coin:test:auditor",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Authorized synthetic audit",
+      "purpose": "conformance demonstration",
+      "items": [
+        {
+          "item_id": "R",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "audit:request"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "a299b98547b2e053784870b45d11dd1665edd7212c5cfbb8d9400b494ab3eb79"
+          }
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "audit:answer",
+      "conversation_id": "urn:coin:test:audit-exchange",
+      "sender": "urn:coin:test:custodian",
+      "recipient": "urn:coin:test:auditor",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Authorized synthetic audit",
+      "purpose": "conformance demonstration",
+      "items": [
+        {
+          "item_id": "S",
+          "type": "SUPPLY",
+          "answers": [
+            {
+              "message_id": "audit:request",
+              "item_id": "Q"
+            }
+          ],
+          "completeness": "unavailable",
+          "gap_reasons": [
+            "unavailable"
+          ],
+          "text": "Full shared history is unavailable. This is the retained local view at this checkpoint. Other custody and private Activity Records could not be verified. No further collection is promised in this demonstration.",
+          "data": {
+            "kind": "audit-history",
+            "id": "urn:coin:test:history",
+            "version": "1",
+            "target_conversation_id": "urn:coin:test:conversation",
+            "checkpoint": {
+              "id": "snapshot:1",
+              "captured_at": "2026-11-15T14:00:00Z",
+              "positions": {
+                "urn:coin:test:custodian": "accepted-log-position:1"
+              }
+            },
+            "custodians": [
+              "urn:coin:test:custodian"
+            ],
+            "messages": [
+              {
+                "version": "unified-draft-4",
+                "message_id": "A:file",
+                "conversation_id": "urn:coin:test:conversation",
+                "sender": "urn:coin:test:A",
+                "recipient": "urn:coin:test:B",
+                "sent_at": "2026-11-15T14:00:00Z",
+                "subject": "Synthetic dataset review",
+                "purpose": "conformance-example",
+                "items": [
+                  {
+                    "item_id": "S",
+                    "type": "SUPPLY",
+                    "text": "Synthetic file supplied for integrity testing.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic test author"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "attachment_id": "F1",
+                        "description": "Synthetic text fixture used to check content identity.",
+                        "filename": "synthetic.txt",
+                        "body": {
+                          "media_type": "text/plain",
+                          "access": "available",
+                          "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                          "encoding": "base64",
+                          "size_bytes": 46,
+                          "digest": {
+                            "algorithm": "sha-256",
+                            "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                          }
+                        },
+                        "metadata": {
+                          "urn:coin:test:metadata": {
+                            "language": "en",
+                            "synthetic": true
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attachment_records": [
+              {
+                "reference": {
+                  "message_id": "A:file",
+                  "item_id": "S",
+                  "attachment_id": "F1"
+                },
+                "checked_at": "2026-11-15T14:00:00Z",
+                "current": {
+                  "media_type": "text/plain",
+                  "access": "available",
+                  "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                  "encoding": "base64",
+                  "size_bytes": 46,
+                  "digest": {
+                    "algorithm": "sha-256",
+                    "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                  }
+                },
+                "explanation": "Included synthetic bytes are retained and available."
+              }
+            ],
+            "activity_records": [],
+            "page": {
+              "number": 1,
+              "last": true,
+              "delivered_pages": [
+                "audit:answer"
+              ]
+            }
+          },
+          "sources": [
+            {
+              "origin": "Synthetic local custody log",
+              "version": "snapshot:1"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "urn:coin:test:custodian"
+            ],
+            "period": "Beginning through snapshot:1",
+            "method": "Export retained local accepted log and included bytes.",
+            "gaps": [
+              "Other participant custody and private Activity Records were not available."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "audit:answer-receipt",
+      "conversation_id": "urn:coin:test:audit-exchange",
+      "sender": "urn:coin:test:auditor",
+      "recipient": "urn:coin:test:custodian",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Authorized synthetic audit",
+      "purpose": "conformance demonstration",
+      "items": [
+        {
+          "item_id": "R",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "audit:answer"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "d4cff2beb35f5973c51f851057558297bc80697960302943a0f3db7b43fe018c"
+          }
+        }
+      ]
+    }
+  ]
+}

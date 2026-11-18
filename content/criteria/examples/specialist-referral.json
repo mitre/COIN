@@ -1,10 +1,5 @@
 {
-  "id": "hypothetical-sleep-clinic-referral",
-  "metadata": {
-    "version": "draft",
-    "title": "Hypothetical specialist referral: sleep clinic",
-    "source": "Original hypothetical referral policy created for the COIN proposal. The service scope, information requirements, and terminology identifiers are invented for teaching. This is not a validated clinical referral policy."
-  },
+  "id": "urn:coin:criteria:hypothetical-sleep-clinic-referral",
   "criteria": [
     {
       "id": "adult-at-referral",
@@ -55,13 +50,19 @@
       "id": "within-service-scope",
       "description": "The referral meets the hypothetical service's age and referral-reason requirements.",
       "operator": "all",
-      "operands": ["adult-at-referral", "supported-referral-reason"]
+      "operands": [
+        "adult-at-referral",
+        "supported-referral-reason"
+      ]
     },
     {
       "id": "study-information-complete",
       "description": "The package supplies either the latest completed study's report or confirmation that no study was completed. An unavailable report from a completed study cannot satisfy the no-study alternative.",
       "operator": "any",
-      "operands": ["latest-study-report-provided", "no-prior-study-confirmed"]
+      "operands": [
+        "latest-study-report-provided",
+        "no-prior-study-confirmed"
+      ]
     },
     {
       "id": "information-complete",
@@ -77,8 +78,19 @@
       "id": "ready-for-review",
       "description": "The stated scope and information requirements are met for specialist review. The receiving clinical team assesses the referral's appropriateness and urgency.",
       "operator": "all",
-      "operands": ["within-service-scope", "information-complete"]
+      "operands": [
+        "within-service-scope",
+        "information-complete"
+      ]
     }
   ],
-  "result": "ready-for-review"
+  "result": "ready-for-review",
+  "kind": "criteria",
+  "version": "unified-draft-4",
+  "title": "Hypothetical specialist referral: sleep clinic",
+  "sources": [
+    {
+      "origin": "Original hypothetical referral policy created for the COIN proposal. The service scope, information requirements, and terminology identifiers are invented for teaching. This is not a validated clinical referral policy."
+    }
+  ]
 }

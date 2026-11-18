@@ -367,3 +367,27 @@ svg {
     width: 100%;
   }
 }
+
+
+/* Core specifications are first-class navigation entries. */
+.sidebar-top { list-style: none; padding: 0; margin: 1rem 0 1.75rem; }
+.sidebar-top a { font-weight: 600; }
+
+.sidebar-menu > summary {
+  display: none;
+}
+
+@media (width <= 50rem) {
+  .sidebar-menu > summary {
+    display: list-item;
+    width: fit-content;
+    cursor: pointer;
+    color: #145f76;
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+}
+
+.requirement-label a {
+  scroll-margin-top: 1rem;
+}

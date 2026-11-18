@@ -1,0 +1,43 @@
+{
+  "base_versions": [
+    "unified-draft-4"
+  ],
+  "bindings": [
+    {
+      "id": "urn:coin:binding:http-json",
+      "version": "unified-draft-4"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "https://coin.pages.mitre.org/prior-authorization/",
+      "version": "unified-draft-4"
+    }
+  ],
+  "capabilities": [
+    "pa.prepare",
+    "coin.audit"
+  ],
+  "media_types": [
+    "application/json",
+    "text/plain",
+    "application/pdf"
+  ],
+  "query_languages": [],
+  "requirements_formats": [
+    "coin.criteria"
+  ],
+  "limits": {
+    "max_message_bytes": 1048576,
+    "max_file_bytes": 10485760,
+    "max_nesting_depth": 32,
+    "max_items_per_message": 128,
+    "max_audit_records_per_page": 100,
+    "max_query_runtime_seconds": 30,
+    "max_retry_attempts": 5,
+    "max_retry_elapsed_seconds": 300,
+    "idempotency_retention_seconds": 2592000
+  },
+  "retention": "Synthetic example: 30 days from conversation stop, including idempotency decisions; authorized deletion/hold and resulting history gaps follow the retained agreement.",
+  "escalation": "urn:coin:test:human-escalation (synthetic configured route; no live service)"
+}

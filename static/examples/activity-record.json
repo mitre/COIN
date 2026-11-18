@@ -1,0 +1,36 @@
+{
+  "kind": "activity-record",
+  "id": "urn:coin:test:activity",
+  "version": "1",
+  "participant": "urn:coin:test:A",
+  "context": {
+    "task": "synthetic conformance example"
+  },
+  "activities": [
+    {
+      "id": "read-1",
+      "at": "2026-11-15T14:00:00Z",
+      "actor": "urn:coin:test:A",
+      "action": "Read authorized synthetic source.",
+      "outcome": "Returned limited text; applicability remains unknown.",
+      "inputs": [
+        "urn:coin:test:source:v1"
+      ],
+      "outputs": [
+        "urn:coin:test:evidence:1"
+      ],
+      "exchange": {
+        "protocol": "http",
+        "request": {
+          "method": "GET",
+          "service": "urn:coin:test:source",
+          "path": "/records/example"
+        },
+        "response": {
+          "status": 200,
+          "body": "Synthetic source text."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "version": "unified-draft-2",
+  "checks": "passed",
+  "checked_at": "2026-11-15T21:54:44.545443+00:00",
+  "assertions": [
+    {
+      "id": "partial-preserves-open-duty",
+      "result": "pass",
+      "scope": "Actual requester-side durable state after a partial SUPPLY."
+    },
+    {
+      "id": "final-inability-discharges-answer-only",
+      "result": "pass",
+      "scope": "Final inability does not assert evidence existence or clinical denial."
+    },
+    {
+      "id": "bad-file-rejected-atomically",
+      "result": "pass",
+      "scope": "Actual receiver rejects decoded-byte digest mismatch before item effects."
+    },
+    {
+      "id": "retry-keeps-receipt-and-clock",
+      "result": "pass",
+      "scope": "Real HTTP retries retain original receipt, duty, and checkpoint."
+    },
+    {
+      "id": "retry-no-duplicate-effects",
+      "result": "pass",
+      "scope": "SQLite local item effect is committed once."
+    },
+    {
+      "id": "json-formatting-preserves-identity",
+      "result": "pass",
+      "scope": "Whitespace and object key order changes retain the same logical message receipt."
+    },
+    {
+      "id": "changed-id-rejection-binds-attempt",
+      "result": "pass",
+      "scope": "Original acceptance and rejected changed body have distinct receipt digests."
+    },
+    {
+      "id": "authenticated-principal-bound-to-sender",
+      "result": "pass",
+      "scope": "Wrong peer token cannot act as the provider."
+    },
+    {
+      "id": "wrong-subject-no-disclosure-or-effects",
+      "result": "pass",
+      "scope": "Subject mismatch is rejected before processing."
+    },
+    {
+      "id": "duplicate-json-key-rejected",
+      "result": "pass",
+      "scope": "Strict parser rejects ambiguous JSON."
+    },
+    {
+      "id": "encoded-size-limit",
+      "result": "pass",
+      "scope": "Oversized request is rejected before parsing/effects."
+    },
+    {
+      "id": "concurrent-duplicates-atomic",
+      "result": "pass",
+      "scope": "Twelve concurrent real HTTP attempts create one local effect."
+    },
+    {
+      "id": "actual-exit-before-commit",
+      "result": "pass",
+      "scope": "Observed process exit at the selected injected boundary."
+    },
+    {
+      "id": "restart-before-commit",
+      "result": "pass",
+      "scope": "Actual subprocess exit and SQLite recovery, followed by real retransmission."
+    },
+    {
+      "id": "precommit-really-unaccepted",
+      "result": "pass",
+      "scope": "No acceptance record survived a precommit termination."
+    },
+    {
+      "id": "actual-exit-after-commit",
+      "result": "pass",
+      "scope": "Observed process exit at the selected injected boundary."
+    },
+    {
+      "id": "restart-after-commit",
+      "result": "pass",
+      "scope": "Actual subprocess exit and SQLite recovery, followed by real retransmission."
+    },
+    {
+      "id": "durable-receipt-after-commit",
+      "result": "pass",
+      "scope": "The exact receipt persisted before process exit survives recovery."
+    },
+    {
+      "id": "clock-not-reset-after-commit",
+      "result": "pass",
+      "scope": "Receiver clock remains based on its durable original acceptance, including work first applied during recovery."
+    },
+    {
+      "id": "actual-exit-after-effects",
+      "result": "pass",
+      "scope": "Observed process exit at the selected injected boundary."
+    },
+    {
+      "id": "restart-after-effects",
+      "result": "pass",
+      "scope": "Actual subprocess exit and SQLite recovery, followed by real retransmission."
+    },
+    {
+      "id": "durable-receipt-after-effects",
+      "result": "pass",
+      "scope": "The exact receipt persisted before process exit survives recovery."
+    },
+    {
+      "id": "clock-not-reset-after-effects",
+      "result": "pass",
+      "scope": "Receiver clock remains based on its durable original acceptance, including work first applied during recovery."
+    },
+    {
+      "id": "sensitive-http-no-store",
+      "result": "pass",
+      "scope": "Observed response cache policy; does not establish storage security."
+    },
+    {
+      "id": "actual-query-authorized-view",
+      "result": "pass",
+      "scope": "Actual SQLite execution against a read-only authorized synthetic view."
+    },
+    {
+      "id": "query-cross-member-not-empty-success",
+      "result": "pass",
+      "scope": "Actual execution is denied or fails; the answer is final inability, never a fabricated zero/empty success."
+    },
+    {
+      "id": "query-write-not-empty-success",
+      "result": "pass",
+      "scope": "Actual execution is denied or fails; the answer is final inability, never a fabricated zero/empty success."
+    },
+    {
+      "id": "query-external-attach-not-empty-success",
+      "result": "pass",
+      "scope": "Actual execution is denied or fails; the answer is final inability, never a fabricated zero/empty success."
+    },
+    {
+      "id": "query-unknown-source-not-empty-success",
+      "result": "pass",
+      "scope": "Actual execution is denied or fails; the answer is final inability, never a fabricated zero/empty success."
+    },
+    {
+      "id": "unsupported-query-no-duty",
+      "result": "pass",
+      "scope": "Unsupported mandatory language is rejected before acceptance and creates no answer duty."
+    },
+    {
+      "id": "query-boundary-preserves-source",
+      "result": "pass",
+      "scope": "Denied writes and attachment attempts leave the authorized source unchanged."
+    },
+    {
+      "id": "audit-cursor-checkpoint-bound",
+      "result": "pass",
+      "scope": "A cursor cannot silently switch snapshots and creates no effects on rejection."
+    },
+    {
+      "id": "audit-cursor-requester-bound",
+      "result": "pass",
+      "scope": "A separately authorized target reader still cannot use another requester's cursor."
+    },
+    {
+      "id": "audit-checkpoint-page-2",
+      "result": "pass",
+      "scope": "Continuation retains the original materialized boundary."
+    },
+    {
+      "id": "audit-checkpoint-page-3",
+      "result": "pass",
+      "scope": "Continuation retains the original materialized boundary."
+    },
+    {
+      "id": "audit-checkpoint-page-4",
+      "result": "pass",
+      "scope": "Continuation retains the original materialized boundary."
+    },
+    {
+      "id": "audit-checkpoint-page-5",
+      "result": "pass",
+      "scope": "Continuation retains the original materialized boundary."
+    },
+    {
+      "id": "audit-checkpoint-page-6",
+      "result": "pass",
+      "scope": "Continuation retains the original materialized boundary."
+    },
+    {
+      "id": "audit-checkpoint-page-7",
+      "result": "pass",
+      "scope": "Continuation retains the original materialized boundary."
+    },
+    {
+      "id": "audit-no-missing-or-repeated-records",
+      "result": "pass",
+      "scope": "Export compared with the actual retained local ledger before snapshot, not expected case labels."
+    },
+    {
+      "id": "audit-excludes-later-events",
+      "result": "pass",
+      "scope": "A real accepted event after capture remains outside the snapshot."
+    },
+    {
+      "id": "audit-cumulative-pages",
+      "result": "pass",
+      "scope": "Final page enumerates every actual delivered page message."
+    },
+    {
+      "id": "audit-history-has-no-replayed-work",
+      "result": "pass",
+      "scope": "Historical REQUEST objects create no auditor-side supplier duty."
+    },
+    {
+      "id": "revoked-audit-cached-retry-denied",
+      "result": "pass",
+      "scope": "Authority is checked before a retained cached response is returned."
+    },
+    {
+      "id": "unauthorized-audit-no-existence-oracle",
+      "result": "pass",
+      "scope": "Missing and inaccessible targets have the same non-disclosing error."
+    },
+    {
+      "id": "referee-missing-consent-no-power",
+      "result": "pass",
+      "scope": "Two parties cannot silently assign duties to a nonconsenting referee."
+    },
+    {
+      "id": "required-gate-cannot-be-bypassed",
+      "result": "pass",
+      "scope": "The recipient itself rejects a direct route lacking authenticated clearance; not merely a cooperative sender convention."
+    },
+    {
+      "id": "referee-locator-is-not-proof",
+      "result": "pass",
+      "scope": "An arbitrary clearance URI cannot create an authenticated allow action."
+    },
+    {
+      "id": "referee-blocks-false-completion-before-delivery",
+      "result": "pass",
+      "scope": "Actual pre-delivery gate decision; recipient never accepts the blocked proposal."
+    },
+    {
+      "id": "observer-cannot-block",
+      "result": "pass",
+      "scope": "An observer reports the observed defect without acquiring gate powers; this is a unit probe using constructed consent observations."
+    },
+    {
+      "id": "referee-allows-repaired-proposal",
+      "result": "pass",
+      "scope": "An explicit inability resolves the open answer duty before the new completion proposal."
+    },
+    {
+      "id": "referee-clearance-is-body-bound",
+      "result": "pass",
+      "scope": "A real clearance for another message cannot authorize different bytes."
+    },
+    {
+      "id": "referee-scope-enforced",
+      "result": "pass",
+      "scope": "A consented referee has no authority over an unrelated conversation."
+    },
+    {
+      "id": "generated-boundary-cross-product",
+      "result": "pass",
+      "scope": "Forty-eight logical supplier/requester/conversation/completeness/retry combinations against an explicit independent boundary oracle; not HTTP executions."
+    }
+  ],
+  "assertion_count": 54,
+  "http_attempts_recorded": 141,
+  "conversations_generated": 7,
+  "generated_boundary_cases": 48,
+  "scope": "Same-author deterministic roleplay, actual loopback HTTP, separate processes/SQLite stores, three real crash boundaries, bounded reference referee. Test-control authenticated clearance installation models trusted referee lookup; no production proof/key mechanism is claimed. Not independent-vendor, production, or clinical conformance.",
+  "not_exercised": [
+    "Production TLS/federated identity",
+    "Real EHR/PAS transactions or clinical adjudication",
+    "Independent stakeholder review",
+    "Production referee high availability, appeal adjudication, or neutral governance",
+    "Arbitrary URL/PDF/query execution security"
+  ],
+  "narratives": [
+    {
+      "title": "Requirements, clarification, alternative evidence, and preparation",
+      "conversation_id": "urn:coin:test:preparation",
+      "message_ids": [
+        "provider:1",
+        "payer:2",
+        "provider:3",
+        "payer:4",
+        "payer:5",
+        "provider:6",
+        "payer:7"
+      ]
+    },
+    {
+      "title": "Missing evidence, inaccessible retrieval, partial response, final inability",
+      "conversation_id": "urn:coin:test:missing",
+      "message_ids": [
+        "payer:8",
+        "provider:9",
+        "provider:10"
+      ]
+    },
+    {
+      "title": "Consequential source correction and linked issue disposition",
+      "conversation_id": "urn:coin:test:correction",
+      "message_ids": [
+        "provider:11",
+        "payer:12",
+        "provider:13",
+        "payer:14"
+      ]
+    },
+    {
+      "title": "Attachment integrity failure and repaired new message",
+      "conversation_id": "urn:coin:test:files",
+      "message_ids": [
+        "payer:15",
+        "provider:17"
+      ]
+    },
+    {
+      "title": "Declared formal query, bounded execution, cross-member and write denial, honest failure",
+      "conversation_id": "urn:coin:test:formal-query",
+      "message_ids": [
+        "provider:23",
+        "payer:24",
+        "provider:25",
+        "payer:26",
+        "provider:27",
+        "payer:28",
+        "provider:29",
+        "payer:30",
+        "provider:31",
+        "payer:32"
+      ]
+    },
+    {
+      "title": "Paginated authorized audit, later events, and access revocation",
+      "conversation_id": "urn:coin:test:audit",
+      "message_ids": [
+        "auditor:34",
+        "payer:audit:4002ce9e6c8439af512e6e8b",
+        "provider:37",
+        "auditor:38",
+        "payer:audit:c1e1a98cb60dd545f1ac5b99",
+        "auditor:39",
+        "payer:audit:d1e120cda61fa9ad7884524d",
+        "auditor:40",
+        "payer:audit:9b8bb8b66f442aa684a44ad5",
+        "auditor:41",
+        "payer:audit:7b962b83f18fbb7c145a8e6c",
+        "auditor:42",
+        "payer:audit:0d49ec6130bda6de5d2a7cac",
+        "auditor:43",
+        "payer:audit:c13027145b82dc59bc4caff5"
+      ]
+    },
+    {
+      "title": "Mutually consented gate, false completion, observer limit, and repaired exchange",
+      "conversation_id": "urn:coin:test:refereed",
+      "message_ids": [
+        "provider:46",
+        "payer:47",
+        "referee:48",
+        "provider:51",
+        "payer:52",
+        "payer:54",
+        "payer:corrected-completion"
+      ]
+    }
+  ]
+}

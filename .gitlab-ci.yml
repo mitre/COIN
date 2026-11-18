@@ -12,3 +12,16 @@ pages:
       - public
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+
+# Public-release specification source and synthetic fixtures only; no CUI or model calls.
+conformance:
+  stage: test
+  image: artifacts.mitre.org/docker/python:3.11-slim
+  tags:
+    - mitre-no-cui
+  script:
+    - python -m pip install -r conformance/requirements.txt
+    - python -B conformance/check.py
+    - python -B -m unittest discover -s conformance/tests -v
+    - python -B conformance/acid/run.py --output /tmp/coin-acid-run

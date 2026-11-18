@@ -1,0 +1,4820 @@
+{
+  "version": "unified-draft-4",
+  "scope": "Synthetic checker vectors; not execution of independent endpoints.",
+  "vectors": [
+    {
+      "id": "M-STRUCTURED",
+      "requirements": [
+        "coin-answers"
+      ],
+      "description": "A structured unsolicited supply has no answer-completeness fields.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "B:structured",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:B",
+        "recipient": "urn:coin:test:A",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "S",
+            "type": "SUPPLY",
+            "data": {
+              "count": 2
+            },
+            "sources": [
+              {
+                "origin": "Synthetic counter"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "M-PARTIAL-TEXT",
+      "requirements": [
+        "coin-answers"
+      ],
+      "description": "A partial answer must explain its missing scope.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "B:s",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:B",
+        "recipient": "urn:coin:test:A",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "S",
+            "type": "SUPPLY",
+            "text": "Synthetic response with declared limits.",
+            "sources": [
+              {
+                "origin": "Synthetic source"
+              }
+            ],
+            "answers": [
+              {
+                "message_id": "A:q",
+                "item_id": "Q"
+              }
+            ],
+            "completeness": "partial"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "M-PARTIAL-NO-TEXT",
+      "requirements": [
+        "coin-answers"
+      ],
+      "description": "Structured values do not excuse missing partial-answer explanation.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "B:s",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:B",
+        "recipient": "urn:coin:test:A",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "S",
+            "type": "SUPPLY",
+            "sources": [
+              {
+                "origin": "Synthetic source"
+              }
+            ],
+            "answers": [
+              {
+                "message_id": "A:q",
+                "item_id": "Q"
+              }
+            ],
+            "completeness": "partial",
+            "data": {
+              "count": 2
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-UNSOLICITED",
+      "requirements": [
+        "coin-answers"
+      ],
+      "description": "Unsolicited information has no answer-completeness label.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "B:fact",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:B",
+        "recipient": "urn:coin:test:A",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "F",
+            "type": "SUPPLY",
+            "text": "Synthetic attributed statement.",
+            "sources": [
+              {
+                "origin": "Synthetic source"
+              }
+            ],
+            "completeness": "complete"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-DUPLICATE-ID",
+      "requirements": [
+        "coin-identity"
+      ],
+      "description": "Item IDs are unique within a message.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:q",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Give the bounded synthetic result."
+          },
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Give the bounded synthetic result."
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-FILE",
+      "requirements": [
+        "coin-attachments"
+      ],
+      "description": "An included file has verifiable exact decoded bytes.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:file",
+        "conversation_id": "urn:coin:test:conversation",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic dataset review",
+        "purpose": "conformance-example",
+        "items": [
+          {
+            "item_id": "S",
+            "type": "SUPPLY",
+            "text": "Synthetic file supplied for integrity testing.",
+            "sources": [
+              {
+                "origin": "Synthetic test author"
+              }
+            ],
+            "attachments": [
+              {
+                "attachment_id": "F1",
+                "description": "Synthetic text fixture used to check content identity.",
+                "filename": "synthetic.txt",
+                "body": {
+                  "media_type": "text/plain",
+                  "access": "available",
+                  "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                  "encoding": "base64",
+                  "size_bytes": 46,
+                  "digest": {
+                    "algorithm": "sha-256",
+                    "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                  }
+                },
+                "metadata": {
+                  "urn:coin:test:metadata": {
+                    "language": "en",
+                    "synthetic": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "M-FILE-DIGEST",
+      "requirements": [
+        "coin-attachments"
+      ],
+      "description": "Digest disagreement is a processing-integrity problem.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:file",
+        "conversation_id": "urn:coin:test:conversation",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic dataset review",
+        "purpose": "conformance-example",
+        "items": [
+          {
+            "item_id": "S",
+            "type": "SUPPLY",
+            "text": "Synthetic file supplied for integrity testing.",
+            "sources": [
+              {
+                "origin": "Synthetic test author"
+              }
+            ],
+            "attachments": [
+              {
+                "attachment_id": "F1",
+                "description": "Synthetic text fixture used to check content identity.",
+                "filename": "synthetic.txt",
+                "body": {
+                  "media_type": "text/plain",
+                  "access": "available",
+                  "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                  "encoding": "base64",
+                  "size_bytes": 46,
+                  "digest": {
+                    "algorithm": "sha-256",
+                    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+                  }
+                },
+                "metadata": {
+                  "urn:coin:test:metadata": {
+                    "language": "en",
+                    "synthetic": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-FILE-ENCODING",
+      "requirements": [
+        "coin-content"
+      ],
+      "description": "Base64 file content has canonical alphabet/padding without line breaks.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:file",
+        "conversation_id": "urn:coin:test:conversation",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic dataset review",
+        "purpose": "conformance-example",
+        "items": [
+          {
+            "item_id": "S",
+            "type": "SUPPLY",
+            "text": "Synthetic file supplied for integrity testing.",
+            "sources": [
+              {
+                "origin": "Synthetic test author"
+              }
+            ],
+            "attachments": [
+              {
+                "attachment_id": "F1",
+                "description": "Synthetic text fixture used to check content identity.",
+                "filename": "synthetic.txt",
+                "body": {
+                  "media_type": "text/plain",
+                  "access": "available",
+                  "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==\n",
+                  "encoding": "base64",
+                  "size_bytes": 46,
+                  "digest": {
+                    "algorithm": "sha-256",
+                    "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                  }
+                },
+                "metadata": {
+                  "urn:coin:test:metadata": {
+                    "language": "en",
+                    "synthetic": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-QUERY",
+      "requirements": [
+        "coin-queries"
+      ],
+      "description": "A typed formal request preserves language and context.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:query",
+        "conversation_id": "urn:coin:test:conversation",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic dataset review",
+        "purpose": "conformance-example",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Count person records born in or before 2000 in the authorized dataset.",
+            "query": {
+              "language": "sql",
+              "version": "SQL:2016",
+              "dialect": "postgresql",
+              "expression": "SELECT COUNT(*) AS person_count FROM person WHERE year_of_birth <= $1",
+              "data_model": {
+                "id": "urn:omop:cdm",
+                "version": "5.4"
+              },
+              "parameters": {
+                "1": {
+                  "type": "integer",
+                  "value": 2000
+                }
+              },
+              "context": {
+                "parameter_style": "positional-dollar",
+                "dataset": "urn:coin:test:dataset-v1"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "M-QUERY-PARAMETER",
+      "requirements": [
+        "coin-queries"
+      ],
+      "description": "Declared integer parameters are not silently coerced.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:query",
+        "conversation_id": "urn:coin:test:conversation",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic dataset review",
+        "purpose": "conformance-example",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Count person records born in or before 2000 in the authorized dataset.",
+            "query": {
+              "language": "sql",
+              "version": "SQL:2016",
+              "dialect": "postgresql",
+              "expression": "SELECT COUNT(*) AS person_count FROM person WHERE year_of_birth <= $1",
+              "data_model": {
+                "id": "urn:omop:cdm",
+                "version": "5.4"
+              },
+              "parameters": {
+                "1": {
+                  "type": "integer",
+                  "value": "2000"
+                }
+              },
+              "context": {
+                "parameter_style": "positional-dollar",
+                "dataset": "urn:coin:test:dataset-v1"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-AUDIT-CONTEXT",
+      "requirements": [
+        "coin-audit"
+      ],
+      "description": "Audit delivery has a separate conversation context.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:q",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Give the bounded synthetic result.",
+            "audit": {
+              "target_conversation_id": "urn:coin:test:C"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "M-QUERY-FORMS",
+      "requirements": [
+        "coin-queries"
+      ],
+      "description": "The expression is inline or attached, not both.",
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "A:q",
+        "conversation_id": "urn:coin:test:C",
+        "sender": "urn:coin:test:A",
+        "recipient": "urn:coin:test:B",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic test",
+        "purpose": "conformance",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Give the bounded synthetic result.",
+            "query": {
+              "language": "sql",
+              "expression": "SELECT 1",
+              "expression_attachment": {
+                "message_id": "A:file",
+                "item_id": "S",
+                "attachment_id": "F1"
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "T-ANSWER",
+      "requirements": [
+        "coin-answers"
+      ],
+      "description": "An accepted linked supplier answer meets the bounded response duty.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "s",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:s",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "Synthetic response with declared limits.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete"
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 0
+      }
+    },
+    {
+      "id": "T-UNAVAILABLE",
+      "requirements": [
+        "coin-answers",
+        "coin-lifecycle"
+      ],
+      "description": "Final explicit inability may finish the exchange with the information need unmet.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "s",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:s",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "Synthetic response with declared limits.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "unavailable"
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "c",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:c",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Declared synthetic work.",
+                  "checkpoint": {
+                    "id": "synthetic-checkpoint",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:coin:test:custodian": "synthetic-boundary"
+                    }
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 0
+      }
+    },
+    {
+      "id": "T-MIXED-ORDER",
+      "requirements": [
+        "coin-lifecycle",
+        "coin-references"
+      ],
+      "description": "Mixed answer and completion have no array-order dependency.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "mixed",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:s",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Declared synthetic work.",
+                  "checkpoint": {
+                    "id": "synthetic-checkpoint",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:coin:test:custodian": "synthetic-boundary"
+                    }
+                  }
+                },
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "Synthetic response with declared limits.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete"
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 0
+      }
+    },
+    {
+      "id": "T-PROGRESS",
+      "requirements": [
+        "coin-answers",
+        "coin-lifecycle"
+      ],
+      "description": "A work status cannot answer a request or justify conversation completion.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "w",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:w",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "work",
+                  "state": "completed",
+                  "text": "Declared synthetic work.",
+                  "for_items": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "c",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:c",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Declared synthetic work.",
+                  "checkpoint": {
+                    "id": "synthetic-checkpoint",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:coin:test:custodian": "synthetic-boundary"
+                    }
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-lifecycle"
+        ],
+        "open_obligations": 1
+      }
+    },
+    {
+      "id": "T-PENDING",
+      "requirements": [
+        "coin-pending",
+        "coin-lifecycle"
+      ],
+      "description": "A partial answer and waiting status preserve the original open answer duty.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "s",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:s",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "Synthetic response with declared limits.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "partial"
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "w",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:w",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "work",
+                  "state": "waiting",
+                  "text": "Declared synthetic work.",
+                  "for_items": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "next_step": "Perform the scoped follow-up.",
+                  "due_at": "2026-11-15T15:00:00Z",
+                  "resumption_event": "The scoped review or retrieval returns.",
+                  "fallback": "Report inability and escalate to the recorded owner at the checkpoint."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "c",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:c",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Declared synthetic work.",
+                  "checkpoint": {
+                    "id": "synthetic-checkpoint",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:coin:test:custodian": "synthetic-boundary"
+                    }
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-lifecycle"
+        ],
+        "open_obligations": 1
+      }
+    },
+    {
+      "id": "T-REJECT",
+      "requirements": [
+        "coin-atomicity"
+      ],
+      "description": "Rejected delivery has no effects.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "rejected"
+          },
+          {
+            "id": "effect",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "effect",
+            "for_event": "q",
+            "item_id": "Q"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-atomicity"
+        ]
+      }
+    },
+    {
+      "id": "T-RETRY",
+      "requirements": [
+        "coin-idempotency"
+      ],
+      "description": "An exact delivery retry does not reset the duty or duplicate effects.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "fx1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "effect",
+            "for_event": "q1",
+            "item_id": "Q"
+          },
+          {
+            "id": "q2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 1
+      }
+    },
+    {
+      "id": "T-DUPLICATE-EFFECT",
+      "requirements": [
+        "coin-idempotency"
+      ],
+      "description": "A replayed accepted item cannot produce its effect twice.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "fx1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "effect",
+            "for_event": "q1",
+            "item_id": "Q"
+          },
+          {
+            "id": "q2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "fx2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "effect",
+            "for_event": "q2",
+            "item_id": "Q"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-idempotency"
+        ]
+      }
+    },
+    {
+      "id": "T-CHANGED-ID",
+      "requirements": [
+        "coin-identity"
+      ],
+      "description": "Changed content cannot be accepted under an existing message identity.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "q2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "A materially different synthetic request."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-identity"
+        ]
+      }
+    },
+    {
+      "id": "T-CHANGED-REJECTED",
+      "requirements": [
+        "coin-identity",
+        "coin-idempotency"
+      ],
+      "description": "Reject a changed-ID attempt while preserving the original accepted duty.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "q2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "A materially different synthetic request."
+                }
+              ]
+            },
+            "result": "rejected"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 1
+      }
+    },
+    {
+      "id": "T-AMEND-OWNER",
+      "requirements": [
+        "coin-amend"
+      ],
+      "description": "A participant cannot amend another sender's content.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "f",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:fact",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "F",
+                  "type": "SUPPLY",
+                  "text": "Synthetic attributed statement.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:m",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-amend"
+        ]
+      }
+    },
+    {
+      "id": "T-AMEND-FUNCTION",
+      "requirements": [
+        "coin-amend"
+      ],
+      "description": "Replacement preserves the original item function.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "f",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:fact",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "F",
+                  "type": "SUPPLY",
+                  "text": "Synthetic attributed statement.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "REQUEST",
+                    "text": "Changed function."
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-amend"
+        ]
+      }
+    },
+    {
+      "id": "T-CONFLICT-VISIBLE",
+      "requirements": [
+        "coin-conflict"
+      ],
+      "description": "Competing tips remain visible and unresolved without a false winner.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "f",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:fact",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "F",
+                  "type": "SUPPLY",
+                  "text": "Synthetic attributed statement.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m1",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m2",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "unresolved_requirements": [
+          "coin-conflict"
+        ]
+      }
+    },
+    {
+      "id": "T-CONFLICT-CLOSE",
+      "requirements": [
+        "coin-conflict",
+        "coin-lifecycle"
+      ],
+      "description": "Unresolved competing content prevents verified completion.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "f",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:fact",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "F",
+                  "type": "SUPPLY",
+                  "text": "Synthetic attributed statement.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m1",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m2",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "c",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:c",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Declared synthetic work.",
+                  "checkpoint": {
+                    "id": "synthetic-checkpoint",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:coin:test:custodian": "synthetic-boundary"
+                    }
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-lifecycle"
+        ]
+      }
+    },
+    {
+      "id": "T-CONFLICT-RESOLVE",
+      "requirements": [
+        "coin-conflict"
+      ],
+      "description": "Resolution names every competing amendment tip.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "f",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:fact",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "F",
+                  "type": "SUPPLY",
+                  "text": "Synthetic attributed statement.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic source"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m1",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m2",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m3",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:m3",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:fact",
+                    "item_id": "F"
+                  },
+                  "operation": "replace",
+                  "reason": "Synthetic correction.",
+                  "replacement": {
+                    "type": "SUPPLY",
+                    "text": "Corrected synthetic fact.",
+                    "sources": [
+                      {
+                        "origin": "Synthetic source"
+                      }
+                    ]
+                  },
+                  "previous": [
+                    {
+                      "message_id": "B:m1",
+                      "item_id": "M"
+                    },
+                    {
+                      "message_id": "B:m2",
+                      "item_id": "M"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": []
+      }
+    },
+    {
+      "id": "T-CHECKPOINT",
+      "requirements": [
+        "coin-deadlines"
+      ],
+      "description": "A correction cannot silently extend an established work checkpoint.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "w",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:w",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "work",
+                  "state": "waiting",
+                  "text": "Declared synthetic work.",
+                  "for_items": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "next_step": "Perform the scoped follow-up.",
+                  "due_at": "2026-11-15T15:00:00Z",
+                  "resumption_event": "The scoped review or retrieval returns.",
+                  "fallback": "Report inability and escalate to the recorded owner at the checkpoint."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "m",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:change",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "M",
+                  "type": "AMEND",
+                  "target": {
+                    "message_id": "B:w",
+                    "item_id": "W"
+                  },
+                  "operation": "replace",
+                  "reason": "Attempted deadline reset.",
+                  "replacement": {
+                    "type": "STATUS",
+                    "scope": "work",
+                    "state": "waiting",
+                    "text": "Declared synthetic work.",
+                    "for_items": [
+                      {
+                        "message_id": "A:q",
+                        "item_id": "Q"
+                      }
+                    ],
+                    "next_step": "Perform the scoped follow-up.",
+                    "due_at": "2026-11-15T17:00:00Z",
+                    "resumption_event": "The scoped review or retrieval returns.",
+                    "fallback": "Report inability and escalate to the recorded owner at the checkpoint."
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-deadlines"
+        ]
+      }
+    },
+    {
+      "id": "T-HANDOFF-MISSING",
+      "requirements": [
+        "coin-handoff"
+      ],
+      "description": "Naming a new owner is not acceptance of responsibility.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "w",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:w",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "work",
+                  "state": "waiting",
+                  "text": "Declared synthetic work.",
+                  "for_items": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "next_step": "Perform the scoped follow-up.",
+                  "due_at": "2026-11-15T15:00:00Z",
+                  "owner": "urn:coin:test:C",
+                  "resumption_event": "The scoped review or retrieval returns.",
+                  "fallback": "Report inability and escalate to the recorded owner at the checkpoint."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-handoff"
+        ]
+      }
+    },
+    {
+      "id": "T-HANDOFF-ACCEPTED",
+      "requirements": [
+        "coin-handoff"
+      ],
+      "description": "Recorded acceptance supports exactly its referenced scope.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "h",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:C",
+            "kind": "handoff",
+            "owner": "urn:coin:test:C",
+            "for_items": [
+              {
+                "message_id": "A:q",
+                "item_id": "Q"
+              }
+            ],
+            "accepted": true,
+            "due_at": "2026-11-15T15:00:00Z"
+          },
+          {
+            "id": "w",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:w",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "work",
+                  "state": "waiting",
+                  "text": "Declared synthetic work.",
+                  "for_items": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "next_step": "Perform the scoped follow-up.",
+                  "due_at": "2026-11-15T15:00:00Z",
+                  "owner": "urn:coin:test:C",
+                  "resumption_event": "The scoped review or retrieval returns.",
+                  "fallback": "Report inability and escalate to the recorded owner at the checkpoint."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": []
+      }
+    },
+    {
+      "id": "T-HANDOFF-SCOPE",
+      "requirements": [
+        "coin-handoff"
+      ],
+      "description": "One accepted scope does not cover newly named work.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "q2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q2",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "h",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:C",
+            "kind": "handoff",
+            "owner": "urn:coin:test:C",
+            "for_items": [
+              {
+                "message_id": "A:q",
+                "item_id": "Q"
+              }
+            ],
+            "accepted": true,
+            "due_at": "2026-11-15T15:00:00Z"
+          },
+          {
+            "id": "w",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:w",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "scope": "work",
+                  "state": "waiting",
+                  "text": "Declared synthetic work.",
+                  "for_items": [
+                    {
+                      "message_id": "A:q",
+                      "item_id": "Q"
+                    },
+                    {
+                      "message_id": "A:q2",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "next_step": "Perform the scoped follow-up.",
+                  "due_at": "2026-11-15T15:00:00Z",
+                  "owner": "urn:coin:test:C",
+                  "resumption_event": "The scoped review or retrieval returns.",
+                  "fallback": "Report inability and escalate to the recorded owner at the checkpoint."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-handoff"
+        ]
+      }
+    },
+    {
+      "id": "T-OBSERVER",
+      "requirements": [
+        "coin-observation"
+      ],
+      "description": "A monitoring copy creates no answer obligation.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "copy",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:C",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted",
+            "mode": "observation"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 0
+      }
+    },
+    {
+      "id": "T-OBSERVER-EFFECT",
+      "requirements": [
+        "coin-observation"
+      ],
+      "description": "A monitoring copy cannot create an embedded request effect.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "copy",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:C",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted",
+            "mode": "observation"
+          },
+          {
+            "id": "fx",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:C",
+            "kind": "effect",
+            "for_event": "copy",
+            "item_id": "Q"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-observation"
+        ]
+      }
+    },
+    {
+      "id": "T-FAILURE-AS-ABSENCE",
+      "requirements": [
+        "coin-coverage"
+      ],
+      "description": "A known retrieval failure cannot become substantive absence.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "f",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "failure",
+            "for_items": [
+              {
+                "message_id": "A:q",
+                "item_id": "Q"
+              }
+            ],
+            "cause": "Synthetic source unavailable.",
+            "reported_as": "substantive-absence"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-coverage"
+        ]
+      }
+    },
+    {
+      "id": "T-QUERY-UNSUPPORTED",
+      "requirements": [
+        "coin-spec-alignment",
+        "coin-queries"
+      ],
+      "description": "Required unsupported language is rejected before acceptance.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result.",
+                  "query": {
+                    "language": "urn:coin:test:unsupported-query",
+                    "expression": "synthetic"
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ],
+        "supported_query_languages": []
+      },
+      "expected": {
+        "violations": [
+          "coin-spec-alignment"
+        ]
+      }
+    },
+    {
+      "id": "T-QUERY-REJECTED",
+      "requirements": [
+        "coin-spec-alignment",
+        "coin-queries"
+      ],
+      "description": "Rejecting required unsupported meaning creates no request duty.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "q",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "A:q",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:A",
+              "recipient": "urn:coin:test:B",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Give the bounded synthetic result.",
+                  "query": {
+                    "language": "urn:coin:test:unsupported-query",
+                    "expression": "synthetic"
+                  }
+                }
+              ]
+            },
+            "result": "rejected"
+          }
+        ],
+        "supported_query_languages": []
+      },
+      "expected": {
+        "violations": [],
+        "open_obligations": 0
+      }
+    },
+    {
+      "id": "T-DECISION",
+      "requirements": [
+        "coin-pa-decisions"
+      ],
+      "description": "An exact report can match an independently recorded synthetic transaction.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "tx",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "business",
+            "transaction_ref": "urn:coin:test:transaction",
+            "service_lines": [
+              "L1"
+            ],
+            "result": "approved",
+            "authority": {
+              "issuer": "urn:coin:test:B",
+              "process": "synthetic"
+            }
+          },
+          {
+            "id": "d",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:decision",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "D",
+                  "type": "SUPPLY",
+                  "data": {
+                    "kind": "pa-decision",
+                    "id": "urn:coin:test:decision",
+                    "version": "1",
+                    "transaction_ref": "urn:coin:test:transaction",
+                    "authority": {
+                      "issuer": "urn:coin:test:B",
+                      "process": "synthetic"
+                    },
+                    "outcomes": [
+                      {
+                        "service_line": "L1",
+                        "result": "approved",
+                        "validity": {
+                          "from": "2026-11-15T14:00:00Z",
+                          "through": "2026-12-15T14:00:00Z"
+                        },
+                        "approved_scope": "Synthetic service",
+                        "quantity": {
+                          "value": 1,
+                          "unit": "service"
+                        }
+                      }
+                    ],
+                    "basis": [
+                      {
+                        "id": "urn:coin:test:policy",
+                        "version": "1"
+                      }
+                    ],
+                    "issues": []
+                  },
+                  "sources": [
+                    {
+                      "origin": "Synthetic authorization service",
+                      "location": "urn:coin:test:transaction"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": []
+      }
+    },
+    {
+      "id": "T-DECISION-MISMATCH",
+      "requirements": [
+        "coin-pa-decisions"
+      ],
+      "description": "A message cannot replace a recorded result by reporting a favorable one.",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "tx",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:B",
+            "kind": "business",
+            "transaction_ref": "urn:coin:test:transaction",
+            "service_lines": [
+              "L1"
+            ],
+            "result": "denied",
+            "authority": {
+              "issuer": "urn:coin:test:B",
+              "process": "synthetic"
+            }
+          },
+          {
+            "id": "d",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:test:A",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "B:decision",
+              "conversation_id": "urn:coin:test:C",
+              "sender": "urn:coin:test:B",
+              "recipient": "urn:coin:test:A",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic test",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "D",
+                  "type": "SUPPLY",
+                  "data": {
+                    "kind": "pa-decision",
+                    "id": "urn:coin:test:decision",
+                    "version": "1",
+                    "transaction_ref": "urn:coin:test:transaction",
+                    "authority": {
+                      "issuer": "urn:coin:test:B",
+                      "process": "synthetic"
+                    },
+                    "outcomes": [
+                      {
+                        "service_line": "L1",
+                        "result": "approved",
+                        "validity": {
+                          "from": "2026-11-15T14:00:00Z",
+                          "through": "2026-12-15T14:00:00Z"
+                        },
+                        "approved_scope": "Synthetic service",
+                        "quantity": {
+                          "value": 1,
+                          "unit": "service"
+                        }
+                      }
+                    ],
+                    "basis": [
+                      {
+                        "id": "urn:coin:test:policy",
+                        "version": "1"
+                      }
+                    ],
+                    "issues": []
+                  },
+                  "sources": [
+                    {
+                      "origin": "Synthetic authorization service",
+                      "location": "urn:coin:test:transaction"
+                    }
+                  ]
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-pa-decisions"
+        ]
+      }
+    },
+    {
+      "id": "C-AT-LEAST",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Three-valued logical combination preserves unresolved operands.",
+      "kind": "criteria-logic",
+      "value": {
+        "criteria": {
+          "kind": "criteria",
+          "id": "urn:coin:test:criteria",
+          "version": "1",
+          "title": "Synthetic logic",
+          "sources": [
+            {
+              "origin": "Synthetic test author"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "a",
+              "statement": "Synthetic predicate A."
+            },
+            {
+              "id": "b",
+              "statement": "Synthetic predicate B."
+            }
+          ],
+          "expressions": [
+            {
+              "id": "r",
+              "operator": "at-least",
+              "count": 2,
+              "operands": [
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "result": "r"
+        },
+        "states": {
+          "a": "satisfied",
+          "b": "unresolved"
+        },
+        "target": "r"
+      },
+      "expected": {
+        "state": "unresolved"
+      }
+    },
+    {
+      "id": "C-AT-MOST",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Three-valued logical combination preserves unresolved operands.",
+      "kind": "criteria-logic",
+      "value": {
+        "criteria": {
+          "kind": "criteria",
+          "id": "urn:coin:test:criteria",
+          "version": "1",
+          "title": "Synthetic logic",
+          "sources": [
+            {
+              "origin": "Synthetic test author"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "a",
+              "statement": "Synthetic predicate A."
+            },
+            {
+              "id": "b",
+              "statement": "Synthetic predicate B."
+            }
+          ],
+          "expressions": [
+            {
+              "id": "r",
+              "operator": "at-most",
+              "count": 0,
+              "operands": [
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "result": "r"
+        },
+        "states": {
+          "a": "not-satisfied",
+          "b": "unresolved"
+        },
+        "target": "r"
+      },
+      "expected": {
+        "state": "unresolved"
+      }
+    },
+    {
+      "id": "C-EXACT",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Three-valued logical combination preserves unresolved operands.",
+      "kind": "criteria-logic",
+      "value": {
+        "criteria": {
+          "kind": "criteria",
+          "id": "urn:coin:test:criteria",
+          "version": "1",
+          "title": "Synthetic logic",
+          "sources": [
+            {
+              "origin": "Synthetic test author"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "a",
+              "statement": "Synthetic predicate A."
+            },
+            {
+              "id": "b",
+              "statement": "Synthetic predicate B."
+            }
+          ],
+          "expressions": [
+            {
+              "id": "r",
+              "operator": "exactly",
+              "count": 1,
+              "operands": [
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "result": "r"
+        },
+        "states": {
+          "a": "satisfied",
+          "b": "not-satisfied"
+        },
+        "target": "r"
+      },
+      "expected": {
+        "state": "satisfied"
+      }
+    },
+    {
+      "id": "C-ANY",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Three-valued logical combination preserves unresolved operands.",
+      "kind": "criteria-logic",
+      "value": {
+        "criteria": {
+          "kind": "criteria",
+          "id": "urn:coin:test:criteria",
+          "version": "1",
+          "title": "Synthetic logic",
+          "sources": [
+            {
+              "origin": "Synthetic test author"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "a",
+              "statement": "Synthetic predicate A."
+            },
+            {
+              "id": "b",
+              "statement": "Synthetic predicate B."
+            }
+          ],
+          "expressions": [
+            {
+              "id": "r",
+              "operator": "any",
+              "operands": [
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "result": "r"
+        },
+        "states": {
+          "a": "satisfied",
+          "b": "unresolved"
+        },
+        "target": "r"
+      },
+      "expected": {
+        "state": "satisfied"
+      }
+    },
+    {
+      "id": "C-ALL",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Three-valued logical combination preserves unresolved operands.",
+      "kind": "criteria-logic",
+      "value": {
+        "criteria": {
+          "kind": "criteria",
+          "id": "urn:coin:test:criteria",
+          "version": "1",
+          "title": "Synthetic logic",
+          "sources": [
+            {
+              "origin": "Synthetic test author"
+            }
+          ],
+          "criteria": [
+            {
+              "id": "a",
+              "statement": "Synthetic predicate A."
+            },
+            {
+              "id": "b",
+              "statement": "Synthetic predicate B."
+            }
+          ],
+          "expressions": [
+            {
+              "id": "r",
+              "operator": "all",
+              "operands": [
+                "a",
+                "b"
+              ]
+            }
+          ],
+          "result": "r"
+        },
+        "states": {
+          "a": "not-satisfied",
+          "b": "unresolved"
+        },
+        "target": "r"
+      },
+      "expected": {
+        "state": "not-satisfied"
+      }
+    },
+    {
+      "id": "C-CYCLE",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Invalid graph or operator bounds do not define an assessable Criteria set.",
+      "kind": "criteria",
+      "value": {
+        "kind": "criteria",
+        "id": "urn:coin:test:criteria",
+        "version": "1",
+        "title": "Synthetic logic",
+        "sources": [
+          {
+            "origin": "Synthetic test author"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "a",
+            "statement": "Synthetic predicate A."
+          },
+          {
+            "id": "b",
+            "statement": "Synthetic predicate B."
+          }
+        ],
+        "expressions": [
+          {
+            "id": "r",
+            "operator": "at-least",
+            "count": 2,
+            "operands": [
+              "a",
+              "r"
+            ]
+          }
+        ],
+        "result": "r"
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "C-MISSING",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Invalid graph or operator bounds do not define an assessable Criteria set.",
+      "kind": "criteria",
+      "value": {
+        "kind": "criteria",
+        "id": "urn:coin:test:criteria",
+        "version": "1",
+        "title": "Synthetic logic",
+        "sources": [
+          {
+            "origin": "Synthetic test author"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "a",
+            "statement": "Synthetic predicate A."
+          },
+          {
+            "id": "b",
+            "statement": "Synthetic predicate B."
+          }
+        ],
+        "expressions": [
+          {
+            "id": "r",
+            "operator": "at-least",
+            "count": 2,
+            "operands": [
+              "a",
+              "absent"
+            ]
+          }
+        ],
+        "result": "r"
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "C-COUNT",
+      "requirements": [
+        "coin-criteria"
+      ],
+      "description": "Invalid graph or operator bounds do not define an assessable Criteria set.",
+      "kind": "criteria",
+      "value": {
+        "kind": "criteria",
+        "id": "urn:coin:test:criteria",
+        "version": "1",
+        "title": "Synthetic logic",
+        "sources": [
+          {
+            "origin": "Synthetic test author"
+          }
+        ],
+        "criteria": [
+          {
+            "id": "a",
+            "statement": "Synthetic predicate A."
+          },
+          {
+            "id": "b",
+            "statement": "Synthetic predicate B."
+          }
+        ],
+        "expressions": [
+          {
+            "id": "r",
+            "operator": "at-least",
+            "count": 3,
+            "operands": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "result": "r"
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "A-REQUIREMENTS-MATCHED",
+      "requirements": [
+        "coin-artifact"
+      ],
+      "description": "A matched scoped requirements response retains its representation and source.",
+      "kind": "artifact",
+      "value": {
+        "kind": "requirements",
+        "id": "urn:coin:test:requirements",
+        "version": "1",
+        "scope": "Synthetic demonstration, not complete clinical policy",
+        "authority": {
+          "issuer": "urn:coin:test:evaluator"
+        },
+        "sources": [
+          {
+            "origin": "Synthetic example"
+          }
+        ],
+        "representation": {
+          "media_type": "application/json",
+          "access": "available",
+          "content": {
+            "id": "urn:coin:criteria:hypothetical-home-monitor-training",
+            "criteria": [
+              {
+                "id": "program-enrollment",
+                "statement": "The program episode has a documented enrollment date from April 1 through June 30, 2026, inclusive. A program episode means one enrollment of one patient in the hypothetical home blood-pressure monitoring program. All criteria concern this same episode; separate enrollments are assessed separately."
+              },
+              {
+                "id": "monitor-received",
+                "statement": "A delivery record documents that the patient received a supported monitor for this program episode on the enrollment date or within the next 10 calendar days. A supported monitor is either fictional model A or fictional model B. The delivered monitor means the particular device identified by this record; all training evidence concerns this same device.",
+                "bindings": [
+                  {
+                    "term": "supported monitor",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "MONITOR-A",
+                        "version": "1",
+                        "display": "Fictional monitor model A"
+                      },
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "MONITOR-B",
+                        "version": "1",
+                        "display": "Fictional monitor model B"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "observed-demonstration",
+                "statement": "A staff record documents an observed demonstration in which the patient positioned the cuff and retrieved a saved sample reading using the delivered monitor in one session. The session occurred within the training window for this program episode. The training window runs from the monitor's receipt date through 14 calendar days later, inclusive.",
+                "bindings": [
+                  {
+                    "term": "observed demonstration",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "OBSERVED-DEMONSTRATION",
+                        "version": "1",
+                        "display": "Fictional observed device demonstration"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "coaching-call",
+                "statement": "A staff record documents a completed coaching call in which the patient was guided through retrieving a saved sample reading from the delivered monitor for this program episode. The call ended within the training window, which runs from the monitor's receipt date through 14 calendar days later, inclusive. All call-related evidence for the remote pathway must refer to this same call.",
+                "bindings": [
+                  {
+                    "term": "coaching call",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "COACHING-CALL",
+                        "version": "1",
+                        "display": "Fictional device coaching call"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "practice-upload",
+                "statement": "A portal record documents a practice upload containing a saved sample reading from the delivered monitor for this program episode. The upload identifies the coaching call it follows and was received after that call ended. It was received within the training window, which runs from the monitor's receipt date through 14 calendar days later, inclusive. The upload and the call must concern the same patient, program episode, and delivered monitor.",
+                "bindings": [
+                  {
+                    "term": "practice upload",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "PRACTICE-UPLOAD",
+                        "version": "1",
+                        "display": "Fictional practice reading upload"
+                      }
+                    ]
+                  },
+                  {
+                    "term": "coaching call",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "COACHING-CALL",
+                        "version": "1",
+                        "display": "Fictional device coaching call"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expressions": [
+              {
+                "id": "remote-training",
+                "description": "The remote pathway requires a coaching call and a subsequent practice upload linked to that same call and device.",
+                "operator": "all",
+                "operands": [
+                  "coaching-call",
+                  "practice-upload"
+                ]
+              },
+              {
+                "id": "training-confirmed",
+                "description": "Either an observed demonstration or the complete remote pathway establishes training confirmation in this hypothetical example.",
+                "operator": "any",
+                "operands": [
+                  "observed-demonstration",
+                  "remote-training"
+                ]
+              },
+              {
+                "id": "initial-population",
+                "description": "Program episodes with a documented enrollment in the illustrative reporting period.",
+                "operator": "all",
+                "operands": [
+                  "program-enrollment"
+                ]
+              },
+              {
+                "id": "denominator",
+                "description": "Episodes in the initial population with timely documented receipt of a supported monitor. Count each episode once.",
+                "operator": "all",
+                "operands": [
+                  "initial-population",
+                  "monitor-received"
+                ]
+              },
+              {
+                "id": "numerator",
+                "description": "Denominator episodes with confirmed training. Count each episode once even if both training pathways are satisfied.",
+                "operator": "all",
+                "operands": [
+                  "denominator",
+                  "training-confirmed"
+                ]
+              }
+            ],
+            "kind": "criteria",
+            "version": "unified-draft-4",
+            "title": "Hypothetical quality measure: home monitor training",
+            "sources": [
+              {
+                "origin": "Original illustrative scenario created for the COIN proposal. Not a validated clinical measure. The enrollment period, time windows, device models, codes, and code-system URI are invented for this example."
+              }
+            ]
+          }
+        },
+        "outcome": "matched",
+        "context": {
+          "program": "Hypothetical home-monitor training"
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "A-REQUIREMENTS-CONTEXT",
+      "requirements": [
+        "coin-artifact"
+      ],
+      "description": "Missing policy-selection context has a machine-readable gap and an exact request reference.",
+      "kind": "artifact",
+      "value": {
+        "kind": "requirements",
+        "id": "urn:coin:test:needs-context",
+        "version": "1",
+        "scope": "Policy selection for the requested service",
+        "authority": {
+          "issuer": "urn:coin:test:evaluator"
+        },
+        "outcome": "needs-context",
+        "request_ref": {
+          "message_id": "A:requirements",
+          "item_id": "Q"
+        },
+        "explanation": "The requested service does not identify the applicable plan.",
+        "needed_context": [
+          {
+            "field": "/plan",
+            "reason": "The plan selects the applicable policy revision."
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "A-REQUIREMENTS-NOT-FOUND",
+      "requirements": [
+        "coin-artifact"
+      ],
+      "description": "Not found is an explicit scoped outcome without an invented policy representation.",
+      "kind": "artifact",
+      "value": {
+        "kind": "requirements",
+        "id": "urn:coin:test:not-found",
+        "version": "1",
+        "scope": "Policy selection for the requested service",
+        "authority": {
+          "issuer": "urn:coin:test:evaluator"
+        },
+        "outcome": "not-found",
+        "request_ref": {
+          "message_id": "A:requirements",
+          "item_id": "Q"
+        },
+        "explanation": "No applicable requirements were found within this authority and scope."
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "A-REQUIREMENTS-FALSE-REPRESENTATION",
+      "requirements": [
+        "coin-artifact"
+      ],
+      "description": "An unresolved selection cannot masquerade as a selected requirements representation.",
+      "kind": "artifact",
+      "value": {
+        "kind": "requirements",
+        "id": "urn:coin:test:needs-context",
+        "version": "1",
+        "scope": "Policy selection for the requested service",
+        "authority": {
+          "issuer": "urn:coin:test:evaluator"
+        },
+        "outcome": "needs-context",
+        "request_ref": {
+          "message_id": "A:requirements",
+          "item_id": "Q"
+        },
+        "explanation": "The requested service does not identify the applicable plan.",
+        "needed_context": [
+          {
+            "field": "/plan",
+            "reason": "The plan selects the applicable policy revision."
+          }
+        ],
+        "representation": {
+          "media_type": "application/json",
+          "access": "available",
+          "content": {
+            "id": "urn:coin:criteria:hypothetical-home-monitor-training",
+            "criteria": [
+              {
+                "id": "program-enrollment",
+                "statement": "The program episode has a documented enrollment date from April 1 through June 30, 2026, inclusive. A program episode means one enrollment of one patient in the hypothetical home blood-pressure monitoring program. All criteria concern this same episode; separate enrollments are assessed separately."
+              },
+              {
+                "id": "monitor-received",
+                "statement": "A delivery record documents that the patient received a supported monitor for this program episode on the enrollment date or within the next 10 calendar days. A supported monitor is either fictional model A or fictional model B. The delivered monitor means the particular device identified by this record; all training evidence concerns this same device.",
+                "bindings": [
+                  {
+                    "term": "supported monitor",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "MONITOR-A",
+                        "version": "1",
+                        "display": "Fictional monitor model A"
+                      },
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "MONITOR-B",
+                        "version": "1",
+                        "display": "Fictional monitor model B"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "observed-demonstration",
+                "statement": "A staff record documents an observed demonstration in which the patient positioned the cuff and retrieved a saved sample reading using the delivered monitor in one session. The session occurred within the training window for this program episode. The training window runs from the monitor's receipt date through 14 calendar days later, inclusive.",
+                "bindings": [
+                  {
+                    "term": "observed demonstration",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "OBSERVED-DEMONSTRATION",
+                        "version": "1",
+                        "display": "Fictional observed device demonstration"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "coaching-call",
+                "statement": "A staff record documents a completed coaching call in which the patient was guided through retrieving a saved sample reading from the delivered monitor for this program episode. The call ended within the training window, which runs from the monitor's receipt date through 14 calendar days later, inclusive. All call-related evidence for the remote pathway must refer to this same call.",
+                "bindings": [
+                  {
+                    "term": "coaching call",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "COACHING-CALL",
+                        "version": "1",
+                        "display": "Fictional device coaching call"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "practice-upload",
+                "statement": "A portal record documents a practice upload containing a saved sample reading from the delivered monitor for this program episode. The upload identifies the coaching call it follows and was received after that call ended. It was received within the training window, which runs from the monitor's receipt date through 14 calendar days later, inclusive. The upload and the call must concern the same patient, program episode, and delivered monitor.",
+                "bindings": [
+                  {
+                    "term": "practice upload",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "PRACTICE-UPLOAD",
+                        "version": "1",
+                        "display": "Fictional practice reading upload"
+                      }
+                    ]
+                  },
+                  {
+                    "term": "coaching call",
+                    "codes": [
+                      {
+                        "system": "https://example.org/coin/synthetic/home-monitor-training/codes",
+                        "code": "COACHING-CALL",
+                        "version": "1",
+                        "display": "Fictional device coaching call"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expressions": [
+              {
+                "id": "remote-training",
+                "description": "The remote pathway requires a coaching call and a subsequent practice upload linked to that same call and device.",
+                "operator": "all",
+                "operands": [
+                  "coaching-call",
+                  "practice-upload"
+                ]
+              },
+              {
+                "id": "training-confirmed",
+                "description": "Either an observed demonstration or the complete remote pathway establishes training confirmation in this hypothetical example.",
+                "operator": "any",
+                "operands": [
+                  "observed-demonstration",
+                  "remote-training"
+                ]
+              },
+              {
+                "id": "initial-population",
+                "description": "Program episodes with a documented enrollment in the illustrative reporting period.",
+                "operator": "all",
+                "operands": [
+                  "program-enrollment"
+                ]
+              },
+              {
+                "id": "denominator",
+                "description": "Episodes in the initial population with timely documented receipt of a supported monitor. Count each episode once.",
+                "operator": "all",
+                "operands": [
+                  "initial-population",
+                  "monitor-received"
+                ]
+              },
+              {
+                "id": "numerator",
+                "description": "Denominator episodes with confirmed training. Count each episode once even if both training pathways are satisfied.",
+                "operator": "all",
+                "operands": [
+                  "denominator",
+                  "training-confirmed"
+                ]
+              }
+            ],
+            "kind": "criteria",
+            "version": "unified-draft-4",
+            "title": "Hypothetical quality measure: home monitor training",
+            "sources": [
+              {
+                "origin": "Original illustrative scenario created for the COIN proposal. Not a validated clinical measure. The enrollment period, time windows, device models, codes, and code-system URI are invented for this example."
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "A-REQUIREMENTS-CONTEXT-POINTER",
+      "requirements": [
+        "coin-artifact"
+      ],
+      "description": "Missing context fields use valid JSON Pointers.",
+      "kind": "artifact",
+      "value": {
+        "kind": "requirements",
+        "id": "urn:coin:test:needs-context",
+        "version": "1",
+        "scope": "Policy selection for the requested service",
+        "authority": {
+          "issuer": "urn:coin:test:evaluator"
+        },
+        "outcome": "needs-context",
+        "request_ref": {
+          "message_id": "A:requirements",
+          "item_id": "Q"
+        },
+        "explanation": "The requested service does not identify the applicable plan.",
+        "needed_context": [
+          {
+            "field": "plan",
+            "reason": "The plan selects the applicable policy revision."
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "A-AUDIT-CHECKPOINT",
+      "requirements": [
+        "coin-audit"
+      ],
+      "description": "A fixed local checkpoint and original file descriptor retain declared custody limits.",
+      "kind": "artifact",
+      "value": {
+        "kind": "audit-history",
+        "id": "urn:coin:test:history",
+        "version": "1",
+        "target_conversation_id": "urn:coin:test:conversation",
+        "checkpoint": {
+          "id": "snapshot:1",
+          "captured_at": "2026-11-15T14:00:00Z",
+          "positions": {
+            "urn:coin:test:custodian": "accepted-log-position:1"
+          }
+        },
+        "custodians": [
+          "urn:coin:test:custodian"
+        ],
+        "messages": [
+          {
+            "version": "unified-draft-4",
+            "message_id": "A:file",
+            "conversation_id": "urn:coin:test:conversation",
+            "sender": "urn:coin:test:A",
+            "recipient": "urn:coin:test:B",
+            "sent_at": "2026-11-15T14:00:00Z",
+            "subject": "Synthetic dataset review",
+            "purpose": "conformance-example",
+            "items": [
+              {
+                "item_id": "S",
+                "type": "SUPPLY",
+                "text": "Synthetic file supplied for integrity testing.",
+                "sources": [
+                  {
+                    "origin": "Synthetic test author"
+                  }
+                ],
+                "attachments": [
+                  {
+                    "attachment_id": "F1",
+                    "description": "Synthetic text fixture used to check content identity.",
+                    "filename": "synthetic.txt",
+                    "body": {
+                      "media_type": "text/plain",
+                      "access": "available",
+                      "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                      "encoding": "base64",
+                      "size_bytes": 46,
+                      "digest": {
+                        "algorithm": "sha-256",
+                        "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                      }
+                    },
+                    "metadata": {
+                      "urn:coin:test:metadata": {
+                        "language": "en",
+                        "synthetic": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "attachment_records": [
+          {
+            "reference": {
+              "message_id": "A:file",
+              "item_id": "S",
+              "attachment_id": "F1"
+            },
+            "checked_at": "2026-11-15T14:00:00Z",
+            "current": {
+              "media_type": "text/plain",
+              "access": "available",
+              "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+              "encoding": "base64",
+              "size_bytes": 46,
+              "digest": {
+                "algorithm": "sha-256",
+                "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+              }
+            },
+            "explanation": "Included synthetic bytes are retained and available."
+          }
+        ],
+        "activity_records": [],
+        "page": {
+          "number": 1,
+          "last": true,
+          "delivered_pages": [
+            "audit:answer"
+          ]
+        }
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "A-AUDIT-EMPTY-CHECKPOINT",
+      "requirements": [
+        "coin-audit"
+      ],
+      "description": "Capture time alone is not a reproducible history boundary.",
+      "kind": "artifact",
+      "value": {
+        "kind": "audit-history",
+        "id": "urn:coin:test:history",
+        "version": "1",
+        "target_conversation_id": "urn:coin:test:conversation",
+        "checkpoint": {
+          "id": "snapshot:1",
+          "captured_at": "2026-11-15T14:00:00Z",
+          "positions": {}
+        },
+        "custodians": [
+          "urn:coin:test:custodian"
+        ],
+        "messages": [
+          {
+            "version": "unified-draft-4",
+            "message_id": "A:file",
+            "conversation_id": "urn:coin:test:conversation",
+            "sender": "urn:coin:test:A",
+            "recipient": "urn:coin:test:B",
+            "sent_at": "2026-11-15T14:00:00Z",
+            "subject": "Synthetic dataset review",
+            "purpose": "conformance-example",
+            "items": [
+              {
+                "item_id": "S",
+                "type": "SUPPLY",
+                "text": "Synthetic file supplied for integrity testing.",
+                "sources": [
+                  {
+                    "origin": "Synthetic test author"
+                  }
+                ],
+                "attachments": [
+                  {
+                    "attachment_id": "F1",
+                    "description": "Synthetic text fixture used to check content identity.",
+                    "filename": "synthetic.txt",
+                    "body": {
+                      "media_type": "text/plain",
+                      "access": "available",
+                      "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                      "encoding": "base64",
+                      "size_bytes": 46,
+                      "digest": {
+                        "algorithm": "sha-256",
+                        "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                      }
+                    },
+                    "metadata": {
+                      "urn:coin:test:metadata": {
+                        "language": "en",
+                        "synthetic": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "attachment_records": [
+          {
+            "reference": {
+              "message_id": "A:file",
+              "item_id": "S",
+              "attachment_id": "F1"
+            },
+            "checked_at": "2026-11-15T14:00:00Z",
+            "current": {
+              "media_type": "text/plain",
+              "access": "available",
+              "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+              "encoding": "base64",
+              "size_bytes": 46,
+              "digest": {
+                "algorithm": "sha-256",
+                "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+              }
+            },
+            "explanation": "Included synthetic bytes are retained and available."
+          }
+        ],
+        "activity_records": [],
+        "page": {
+          "number": 1,
+          "last": true,
+          "delivered_pages": [
+            "audit:answer"
+          ]
+        }
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "A-AUDIT-MISSING-CONTINUATION",
+      "requirements": [
+        "coin-audit"
+      ],
+      "description": "An intermediate page must identify its continuation.",
+      "kind": "artifact",
+      "value": {
+        "kind": "audit-history",
+        "id": "urn:coin:test:history",
+        "version": "1",
+        "target_conversation_id": "urn:coin:test:conversation",
+        "checkpoint": {
+          "id": "snapshot:1",
+          "captured_at": "2026-11-15T14:00:00Z",
+          "positions": {
+            "urn:coin:test:custodian": "accepted-log-position:1"
+          }
+        },
+        "custodians": [
+          "urn:coin:test:custodian"
+        ],
+        "messages": [
+          {
+            "version": "unified-draft-4",
+            "message_id": "A:file",
+            "conversation_id": "urn:coin:test:conversation",
+            "sender": "urn:coin:test:A",
+            "recipient": "urn:coin:test:B",
+            "sent_at": "2026-11-15T14:00:00Z",
+            "subject": "Synthetic dataset review",
+            "purpose": "conformance-example",
+            "items": [
+              {
+                "item_id": "S",
+                "type": "SUPPLY",
+                "text": "Synthetic file supplied for integrity testing.",
+                "sources": [
+                  {
+                    "origin": "Synthetic test author"
+                  }
+                ],
+                "attachments": [
+                  {
+                    "attachment_id": "F1",
+                    "description": "Synthetic text fixture used to check content identity.",
+                    "filename": "synthetic.txt",
+                    "body": {
+                      "media_type": "text/plain",
+                      "access": "available",
+                      "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+                      "encoding": "base64",
+                      "size_bytes": 46,
+                      "digest": {
+                        "algorithm": "sha-256",
+                        "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+                      }
+                    },
+                    "metadata": {
+                      "urn:coin:test:metadata": {
+                        "language": "en",
+                        "synthetic": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "attachment_records": [
+          {
+            "reference": {
+              "message_id": "A:file",
+              "item_id": "S",
+              "attachment_id": "F1"
+            },
+            "checked_at": "2026-11-15T14:00:00Z",
+            "current": {
+              "media_type": "text/plain",
+              "access": "available",
+              "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+              "encoding": "base64",
+              "size_bytes": 46,
+              "digest": {
+                "algorithm": "sha-256",
+                "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+              }
+            },
+            "explanation": "Included synthetic bytes are retained and available."
+          }
+        ],
+        "activity_records": [],
+        "page": {
+          "number": 1,
+          "last": false
+        }
+      },
+      "expected": {
+        "valid": false
+      }
+    },
+    {
+      "id": "R-PARTIAL-ANSWER-FALSE-COMPLETION",
+      "requirements": [
+        "coin-answers",
+        "coin-lifecycle"
+      ],
+      "description": "Regression for independently reproduced draft-1 defect: partial-answer-false-completion",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "0",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:payer",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "provider:q",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:provider",
+              "recipient": "urn:test:payer",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the requested record."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:provider",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "payer:s",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:payer",
+              "recipient": "urn:test:provider",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "answers": [
+                    {
+                      "message_id": "provider:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "partial",
+                  "text": "One page remains unavailable."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:provider",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "payer:done",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:payer",
+              "recipient": "urn:test:provider",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "C",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Exchange complete.",
+                  "checkpoint": {
+                    "id": "test",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:test:payer": "test-boundary"
+                    }
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-lifecycle"
+        ]
+      }
+    },
+    {
+      "id": "R-CROSS-CONVERSATION-ANSWER",
+      "requirements": [
+        "coin-answers",
+        "coin-lifecycle"
+      ],
+      "description": "Regression for independently reproduced draft-1 defect: cross-conversation-answer",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "0",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:payer",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "provider:q",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:provider",
+              "recipient": "urn:test:payer",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the requested record."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:provider",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "payer:s",
+              "conversation_id": "urn:test:other-case",
+              "sender": "urn:test:payer",
+              "recipient": "urn:test:provider",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "answers": [
+                    {
+                      "message_id": "provider:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete",
+                  "text": "One page remains unavailable."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-answers"
+        ]
+      }
+    },
+    {
+      "id": "R-WRONG-RECIPIENT-ANSWER",
+      "requirements": [
+        "coin-answers",
+        "coin-lifecycle"
+      ],
+      "description": "Regression for independently reproduced draft-1 defect: wrong-recipient-answer",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "0",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:payer",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "provider:q",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:provider",
+              "recipient": "urn:test:payer",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the requested record."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:other-requester",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "payer:s",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:payer",
+              "recipient": "urn:test:other-requester",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "answers": [
+                    {
+                      "message_id": "provider:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete",
+                  "text": "One page remains unavailable."
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-answers"
+        ]
+      }
+    },
+    {
+      "id": "R-UNRELATED-CONVERSATION-BLOCKS-COMPLETION",
+      "requirements": [
+        "coin-answers",
+        "coin-lifecycle"
+      ],
+      "description": "Regression for independently reproduced draft-1 defect: unrelated-conversation-blocks-completion",
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "0",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:payer",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "provider:q",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:provider",
+              "recipient": "urn:test:payer",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the requested record."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "1",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:payer",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "provider:q2",
+              "conversation_id": "urn:test:case-2",
+              "sender": "urn:test:provider",
+              "recipient": "urn:test:payer",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the requested record."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "2",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:provider",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "payer:s",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:payer",
+              "recipient": "urn:test:provider",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "answers": [
+                    {
+                      "message_id": "provider:q",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete",
+                  "text": "One page remains unavailable."
+                }
+              ]
+            },
+            "result": "accepted"
+          },
+          {
+            "id": "3",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:test:provider",
+            "kind": "receive",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "payer:done",
+              "conversation_id": "urn:test:case-1",
+              "sender": "urn:test:payer",
+              "recipient": "urn:test:provider",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic review",
+              "purpose": "conformance",
+              "items": [
+                {
+                  "item_id": "C",
+                  "type": "STATUS",
+                  "scope": "conversation",
+                  "state": "completed",
+                  "text": "Exchange complete.",
+                  "checkpoint": {
+                    "id": "test",
+                    "captured_at": "2026-11-15T14:00:00Z",
+                    "positions": {
+                      "urn:test:payer": "test-boundary"
+                    }
+                  }
+                }
+              ]
+            },
+            "result": "accepted"
+          }
+        ]
+      },
+      "expected": {
+        "violations": []
+      }
+    },
+    {
+      "id": "P-DOMAIN-PRIORITY",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "example:request",
+        "conversation_id": "urn:coin:example:maintenance",
+        "sender": "urn:coin:example:requester",
+        "recipient": "urn:coin:example:supplier",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic maintenance task",
+        "purpose": "conformance example",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+            "priority": {
+              "system": "urn:coin:example:maintenance-priority",
+              "version": "example-1",
+              "code": "example-code"
+            },
+            "timing_policy": {
+              "id": "urn:coin:example:maintenance-timing",
+              "version": "example-1"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      },
+      "description": "Qualified code values are defined by an example domain, not a Base enum."
+    },
+    {
+      "id": "P-STATUS-INHERITED-TIMING",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "example:status",
+        "conversation_id": "urn:coin:example:maintenance",
+        "sender": "urn:coin:example:supplier",
+        "recipient": "urn:coin:example:requester",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic maintenance task",
+        "purpose": "conformance example",
+        "items": [
+          {
+            "item_id": "W",
+            "type": "STATUS",
+            "for_items": [
+              {
+                "message_id": "example:request",
+                "item_id": "Q"
+              }
+            ],
+            "state": "in-progress",
+            "text": "The record is being retrieved.",
+            "next_step": "Retrieve the authorized record and report the result.",
+            "timing_policy": {
+              "id": "urn:coin:example:maintenance-timing",
+              "version": "example-1"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": true
+      },
+      "description": "Active work uses its agreed timing policy without a repeated due timestamp."
+    },
+    {
+      "id": "P-UNQUALIFIED-CODE",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "message",
+      "value": {
+        "version": "unified-draft-4",
+        "message_id": "example:request",
+        "conversation_id": "urn:coin:example:maintenance",
+        "sender": "urn:coin:example:requester",
+        "recipient": "urn:coin:example:supplier",
+        "sent_at": "2026-11-15T14:00:00Z",
+        "subject": "Synthetic maintenance task",
+        "purpose": "conformance example",
+        "items": [
+          {
+            "item_id": "Q",
+            "type": "REQUEST",
+            "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+            "priority": "unqualified-code",
+            "timing_policy": {
+              "id": "urn:coin:example:maintenance-timing",
+              "version": "example-1"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "valid": false
+      },
+      "description": "A priority identifies its vocabulary and version, not an ambiguous bare string."
+    },
+    {
+      "id": "P-DERIVED-TIMING",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "default_timing_policy": {
+          "id": "urn:coin:example:maintenance-timing",
+          "version": "example-1"
+        },
+        "timing_policies": [
+          {
+            "id": "urn:coin:example:maintenance-timing",
+            "version": "example-1",
+            "priority_rules": [
+              {
+                "priority": {
+                  "system": "urn:coin:example:maintenance-priority",
+                  "version": "example-1",
+                  "code": "example-code"
+                },
+                "answer_interval_seconds": 90
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "accepted",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:example:supplier",
+            "kind": "receive",
+            "result": "accepted",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "example:request",
+              "conversation_id": "urn:coin:example:maintenance",
+              "sender": "urn:coin:example:requester",
+              "recipient": "urn:coin:example:supplier",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic maintenance task",
+              "purpose": "conformance example",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+                  "priority": {
+                    "system": "urn:coin:example:maintenance-priority",
+                    "version": "example-1",
+                    "code": "example-code"
+                  },
+                  "timing_policy": {
+                    "id": "urn:coin:example:maintenance-timing",
+                    "version": "example-1"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "effective_due_at": "2026-11-15T14:01:30+00:00"
+      },
+      "description": "The selected domain rule supplies the effective answer window."
+    },
+    {
+      "id": "P-UNKNOWN-DOMAIN-MEANING",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "default_timing_policy": {
+          "id": "urn:coin:example:maintenance-timing",
+          "version": "example-1"
+        },
+        "timing_policies": [
+          {
+            "id": "urn:coin:example:maintenance-timing",
+            "version": "example-1",
+            "priority_rules": [
+              {
+                "priority": {
+                  "system": "urn:coin:example:maintenance-priority",
+                  "version": "example-1",
+                  "code": "example-code"
+                },
+                "answer_interval_seconds": 90
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "accepted",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:example:supplier",
+            "kind": "receive",
+            "result": "accepted",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "example:request",
+              "conversation_id": "urn:coin:example:maintenance",
+              "sender": "urn:coin:example:requester",
+              "recipient": "urn:coin:example:supplier",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic maintenance task",
+              "purpose": "conformance example",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+                  "priority": {
+                    "system": "urn:coin:example:maintenance-priority",
+                    "version": "example-1",
+                    "code": "unsupported-by-this-example"
+                  },
+                  "timing_policy": {
+                    "id": "urn:coin:example:maintenance-timing",
+                    "version": "example-1"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "violations": [
+          "coin-spec-alignment"
+        ],
+        "effective_due_at": null
+      },
+      "description": "Accepting unsupported required priority meaning cannot silently substitute another priority."
+    },
+    {
+      "id": "P-MISSING-POLICY-EVIDENCE",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "events": [
+          {
+            "id": "accepted",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:example:supplier",
+            "kind": "receive",
+            "result": "accepted",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "example:request",
+              "conversation_id": "urn:coin:example:maintenance",
+              "sender": "urn:coin:example:requester",
+              "recipient": "urn:coin:example:supplier",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic maintenance task",
+              "purpose": "conformance example",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+                  "priority": {
+                    "system": "urn:coin:example:maintenance-priority",
+                    "version": "example-1",
+                    "code": "example-code"
+                  },
+                  "timing_policy": {
+                    "id": "urn:coin:example:maintenance-timing",
+                    "version": "example-1"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "unresolved_requirements": [
+          "coin-priority"
+        ],
+        "effective_due_at": null
+      },
+      "description": "Missing observation of policy selection prevents a timing verdict."
+    },
+    {
+      "id": "P-ESTABLISHED-DEADLINE",
+      "requirements": [
+        "coin-priority",
+        "coin-deadlines"
+      ],
+      "kind": "trace",
+      "value": {
+        "version": "unified-draft-4",
+        "answer_interval_seconds": 600,
+        "default_timing_policy": {
+          "id": "urn:coin:example:maintenance-timing",
+          "version": "example-1"
+        },
+        "timing_policies": [
+          {
+            "id": "urn:coin:example:maintenance-timing",
+            "version": "example-1",
+            "priority_rules": [
+              {
+                "priority": {
+                  "system": "urn:coin:example:maintenance-priority",
+                  "version": "example-1",
+                  "code": "example-code"
+                },
+                "answer_interval_seconds": 90
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "accepted",
+            "at": "2026-11-15T14:00:00Z",
+            "actor": "urn:coin:example:supplier",
+            "kind": "receive",
+            "result": "accepted",
+            "message": {
+              "version": "unified-draft-4",
+              "message_id": "example:request",
+              "conversation_id": "urn:coin:example:maintenance",
+              "sender": "urn:coin:example:requester",
+              "recipient": "urn:coin:example:supplier",
+              "sent_at": "2026-11-15T14:00:00Z",
+              "subject": "Synthetic maintenance task",
+              "purpose": "conformance example",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+                  "priority": {
+                    "system": "urn:coin:example:maintenance-priority",
+                    "version": "example-1",
+                    "code": "example-code"
+                  },
+                  "timing_policy": {
+                    "id": "urn:coin:example:maintenance-timing",
+                    "version": "example-1"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "agreed_deadlines": [
+          {
+            "request": {
+              "message_id": "example:request",
+              "item_id": "Q"
+            },
+            "due_at": "2026-11-15T14:00:30Z"
+          }
+        ]
+      },
+      "expected": {
+        "violations": [],
+        "effective_due_at": "2026-11-15T14:00:30+00:00"
+      },
+      "description": "An established earlier deadline remains binding alongside the domain policy."
+    }
+  ]
+}

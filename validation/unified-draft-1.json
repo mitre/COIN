@@ -1,0 +1,131 @@
+{
+  "version": "unified-draft-1",
+  "validated_at": "2026-11-15T21:11:30.934729+00:00",
+  "checks": "passed",
+  "canonical_fingerprint": "a753238e5ad97084349d7105184a89a8637c46329754adfc1b2121dbc41a11c2",
+  "source_revisions": {
+    "site": "0ade9f8f34c14c19ec80c0951dfc2561abe7ab1f",
+    "research": "d9716d728ca7908b388db6e1d4b499148f7edf64",
+    "sandbox": "976c4028ef87028460007d89d46a0d1af0ec43be"
+  },
+  "source_state": "Local unified-spec working trees; no new commit, push, or publication performed.",
+  "scope": "Artifact/package validation, checker self-tests, isolated fixture preparation, and rendered documentation. Observations are not proof of endpoint behavior.",
+  "package": {
+    "version": "unified-draft-1",
+    "checks": "passed",
+    "schemas": 7,
+    "examples": 9,
+    "vectors": 54,
+    "requirements": 42,
+    "criteria_sources_preserved": 5,
+    "legacy_test_methods": 889,
+    "legacy_dispositions": {
+      "portable-intent": 542,
+      "retain-research": 225,
+      "pa-specific": 77,
+      "binding-choice": 42,
+      "superseded": 1,
+      "review-before-port": 2
+    },
+    "package_lock_verified": true,
+    "runtime_conformance_established": false,
+    "local_links": 61,
+    "tables": 13,
+    "sidebar_pages": 14
+  },
+  "checker_unit_tests": 13,
+  "sandbox": {
+    "checks": "passed",
+    "specification": "unified-draft-1",
+    "package_fingerprint": "db597cf68fdb5b4838ff4907bb17eee060e41f11a7b5e8455c1d7f0521e1ad39",
+    "canonical_comparison": true,
+    "scenario_json_files": 103,
+    "source_file_urls": 52,
+    "cql_links": 6,
+    "integration_scenarios": 3,
+    "runtime_conformance_established": false
+  },
+  "sandbox_unit_tests": 3,
+  "hugo": {
+    "version": "hugo v0.166.0-78400b4de8adc99273d3e674ed6c4d14c3bdf669+extended windows/amd64 BuildDate=2026-09-09T14:45:02Z VendorInfo=gohugoio",
+    "build": "passed"
+  },
+  "rendered_site": {
+    "html_documents": 17,
+    "internal_links": 483,
+    "errors": []
+  },
+  "browser_checks": [
+    {
+      "page": "base/",
+      "width": 390,
+      "screenshot": "base-mobile-final.png",
+      "menu_open": false,
+      "mermaid_svg_count": 0
+    },
+    {
+      "page": "prior-authorization/",
+      "width": 390,
+      "screenshot": "pa-mobile-final.png",
+      "menu_open": false,
+      "mermaid_svg_count": 0
+    },
+    {
+      "page": "base/",
+      "width": 1440,
+      "screenshot": "base-desktop-final.png",
+      "menu_open": true,
+      "mermaid_svg_count": 0
+    },
+    {
+      "page": "/",
+      "width": 1440,
+      "screenshot": "home-final.png",
+      "menu_open": true,
+      "mermaid_svg_count": 1
+    }
+  ],
+  "mobile_viewport_checks": [
+    {
+      "width": 390,
+      "document_width": 390,
+      "menu_open": false,
+      "page": "base",
+      "menu_opens_on_click": true
+    },
+    {
+      "width": 390,
+      "document_width": 390,
+      "menu_open": false,
+      "page": "prior-authorization",
+      "menu_opens_on_click": true
+    }
+  ],
+  "cross_platform_checkout": {
+    "source_index_autocrlf": true,
+    "fresh_checkout_autocrlf": false,
+    "site_package_lock_verified": true,
+    "sandbox_checks": "passed",
+    "scenario_files": 103,
+    "runtime_conformance_established": false
+  },
+  "refresh_guard": {
+    "edited_vendored_contract_refused": true,
+    "original_scratch_bytes_restored": true
+  },
+  "preservation": {
+    "research_files_verified": 20,
+    "sandbox_files_verified": 183,
+    "research_working_tree_unchanged": true,
+    "installed_reviewed_files_verified": 97,
+    "historical_results_regraded": false
+  },
+  "runtime_conformance_established": false,
+  "not_executed": [
+    "Production COIN endpoints or independent provider/payer agents",
+    "Live crash/restart, authentication, or delivery experiments",
+    "Runtime gating and staged correction propagation",
+    "Clinical/source adjudication or model/human performance evaluation",
+    "Remote GitLab/GitHub CI execution or site publication"
+  ]
+}

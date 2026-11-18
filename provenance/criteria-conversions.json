@@ -1,0 +1,52 @@
+[
+  {
+    "file": "content/criteria/examples/bariatric-surgery.json",
+    "source_sha256": "8f11b76f7756350a9951932be7c76dfebfc5f44e35d964a5723f259d8e27a650",
+    "source_identifier": "bariatric-surgery",
+    "target_identifier": "urn:coin:criteria:bariatric-surgery",
+    "source_artifact_version": "draft",
+    "target_version": "unified-draft-4",
+    "meaning_changed": false,
+    "prior_conversion_version": "unified-draft-3"
+  },
+  {
+    "file": "content/criteria/examples/clinical-trial-matching.json",
+    "source_sha256": "4afd38c6497feac4ede692523a75e08f4864a93acdbb366427f6dc5fe7e3de4b",
+    "source_identifier": "hypothetical-migraine-trial",
+    "target_identifier": "urn:coin:criteria:hypothetical-migraine-trial",
+    "source_artifact_version": "draft",
+    "target_version": "unified-draft-4",
+    "meaning_changed": false,
+    "prior_conversion_version": "unified-draft-3"
+  },
+  {
+    "file": "content/criteria/examples/home-monitor-training.json",
+    "source_sha256": "6cdb10802defff616f68a0ff768b409f247b1d196b7f7942a0a62973912bd6c8",
+    "source_identifier": "hypothetical-home-monitor-training",
+    "target_identifier": "urn:coin:criteria:hypothetical-home-monitor-training",
+    "source_artifact_version": "draft",
+    "target_version": "unified-draft-4",
+    "meaning_changed": false,
+    "prior_conversion_version": "unified-draft-3"
+  },
+  {
+    "file": "content/criteria/examples/multiple-myeloma.json",
+    "source_sha256": "0dcd5281dae73fd060724f303c47a874b7467a51ffceb7a3514afe67df48f87b",
+    "source_identifier": "multiple-myeloma",
+    "target_identifier": "urn:coin:criteria:multiple-myeloma",
+    "source_artifact_version": "draft",
+    "target_version": "unified-draft-4",
+    "meaning_changed": false,
+    "prior_conversion_version": "unified-draft-3"
+  },
+  {
+    "file": "content/criteria/examples/specialist-referral.json",
+    "source_sha256": "6c9ea889dc015b4152645161ca74262e645ff4ef9f932005bb5e459dd594666e",
+    "source_identifier": "hypothetical-sleep-clinic-referral",
+    "target_identifier": "urn:coin:criteria:hypothetical-sleep-clinic-referral",
+    "source_artifact_version": "draft",
+    "target_version": "unified-draft-4",
+    "meaning_changed": false,
+    "prior_conversion_version": "unified-draft-3"
+  }
+]

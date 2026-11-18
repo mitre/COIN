@@ -1,0 +1,20 @@
+[
+  {
+    "boundary": "before-commit",
+    "observed_exit_code": 85,
+    "acceptance_present_before_restart": false,
+    "local_effects_after_retry": 1
+  },
+  {
+    "boundary": "after-commit",
+    "observed_exit_code": 86,
+    "acceptance_present_before_restart": true,
+    "local_effects_after_retry": 1
+  },
+  {
+    "boundary": "after-effects",
+    "observed_exit_code": 87,
+    "acceptance_present_before_restart": true,
+    "local_effects_after_retry": 1
+  }
+]

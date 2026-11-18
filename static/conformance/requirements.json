@@ -1,0 +1,827 @@
+{
+  "version": "unified-draft-4",
+  "requirements": [
+    {
+      "id": "coin-acceptance",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A RECEIPT SHALL identify the whole message in `for_message`, with `result` `accepted` or `rejected`. A recipient SHALL accept only after durably storing the message and its included bytes and assuming processing responsibility. Acceptance establishes nothing more: not comprehension, completeness, agreement, business action, or satisfaction. A rejection SHALL identify the processing problem and is not a substantive nonresponse.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-ACCEPTANCE"
+      ],
+      "fragment": "#coin-acceptance",
+      "url": "/base/#coin-acceptance"
+    },
+    {
+      "id": "coin-activity",
+      "source": "content/activity-record/index.md",
+      "requirement_excerpt": "An `activity-record` artifact identifies `id`, `version`, the maintaining `participant`, `context`, `activities`, and an optional selected `profile`. Each activity has stable `id`, recorded `at`, `actor`, readable `action` and `outcome`, and `inputs`/`outputs` content references. `exchange`, when present, retains actual request/response or message content. Failed and incomplete attempts remain visible. Concise explanations are sufficient; private model reasoning traces are not required.",
+      "checker_scope": "Record structure and stable activity identifiers; no proof actions really occurred.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "A-ACTIVITY"
+      ],
+      "fragment": "#coin-activity",
+      "url": "/activity-record/#coin-activity"
+    },
+    {
+      "id": "coin-amend",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Only the participant that sent an item MAY amend it, through any of its authorized actors; recipients SHALL reject other AMENDs. The original and all amendments SHALL remain inspectable. Retraction removes content from current use but not from history, and does not undo business actions. Disagreement SHALL use a linked SUPPLY or REQUEST. A new finding or decision SHALL be a new report; correcting an erroneous report SHALL use AMEND. Replacing a REQUEST to narrow or clarify it keeps its deadline. Unless otherwise agreed, replacing a REQUEST to expand it keeps the original deadline for the original scope and starts a separate deadline for the added scope when the AMEND is accepted.",
+      "checker_scope": "Known sender/type ownership; retained tip links. Not proof of notification to every affected recipient.",
+      "vector_ids": [
+        "T-AMEND-OWNER",
+        "T-AMEND-FUNCTION"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-AMEND"
+      ],
+      "fragment": "#coin-amend",
+      "url": "/base/#coin-amend"
+    },
+    {
+      "id": "coin-answers",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Each REQUEST SHALL state the need and its boundaries in readable `text`, and any structured form SHALL express the same need. Needs with separate suppliers, deadlines, or tracking SHALL be separate REQUEST items. Acceptance creates the supplier's answer duty, which only a linked SUPPLY delivered to the requester discharges; clarification and progress do not. A `partial` answer leaves the duty open, and the supplier SHALL report the remaining work and its checkpoint or later supply an explicit inability. An `unavailable` answer discharges the duty but not the information need, and committed follow-up remains. One SUPPLY SHALL answer together only requests with the same completeness. The requester SHALL provide necessary context and answer clarification or explain why it cannot. A requester's retraction ends the duty when the AMEND is accepted, without supplier consent, but does not withdraw others' evidence or commitments. A supplier's duty is discharged only by its own answer, for the referenced request in this conversation. An answer to an earlier revision of a request discharges a materially changed revision only when its sufficiency is established explicitly; it remains valid historical information.",
+      "checker_scope": "Linked supplier response versus progress-only work; source adequacy requires review.",
+      "vector_ids": [
+        "M-STRUCTURED",
+        "M-PARTIAL-TEXT",
+        "M-PARTIAL-NO-TEXT",
+        "M-UNSOLICITED",
+        "T-ANSWER",
+        "T-UNAVAILABLE",
+        "T-PROGRESS",
+        "R-PARTIAL-ANSWER-FALSE-COMPLETION",
+        "R-CROSS-CONVERSATION-ANSWER",
+        "R-WRONG-RECIPIENT-ANSWER",
+        "R-UNRELATED-CONVERSATION-BLOCKS-COMPLETION"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-ANSWERS"
+      ],
+      "fragment": "#coin-answers",
+      "url": "/base/#coin-answers"
+    },
+    {
+      "id": "coin-artifact",
+      "source": "content/evidence/index.md",
+      "requirement_excerpt": "Artifacts have a `kind`, stable `id`, and immutable `version`. An artifact reference identifies `id` and `version`, with optional `kind` and retrieval `location`. Source policy versions and effective dates remain separate. Changed content receives a new artifact revision. Reissuing a representation does not silently amend a previously sent message or settle its consequences.",
+      "checker_scope": "Declared artifact structure and identity fields; no proof of source truth.",
+      "vector_ids": [
+        "A-REQUIREMENTS-MATCHED",
+        "A-REQUIREMENTS-CONTEXT",
+        "A-REQUIREMENTS-NOT-FOUND",
+        "A-REQUIREMENTS-FALSE-REPRESENTATION",
+        "A-REQUIREMENTS-CONTEXT-POINTER"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "A-ARTIFACT"
+      ],
+      "fragment": "#coin-artifact",
+      "url": "/evidence/#coin-artifact"
+    },
+    {
+      "id": "coin-assurance",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "An exchange MAY designate an assurance intermediary through an authorized agreement identifying its actor, scope, versions checked, access, reporting checkpoints, failure and replacement arrangements, and any delegated powers. Without separately granted authority, it SHALL only monitor and report; blocking, recipient acceptance, lifecycle declaration, and business actions each require explicit authority. A relay SHALL preserve originals, provenance, delivery state, retries, and accountability; its custody acknowledgment is not endpoint acceptance unless it explicitly acts for that endpoint. The intermediary SHALL report its own failures and accepted work, and its findings SHALL use SUPPLY with exact references, requirement identifiers, checkpoint, evidence, and limitations. Conformance findings do not establish clinical correctness, satisfaction, or authority.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-ASSURANCE"
+      ],
+      "fragment": "#coin-assurance",
+      "url": "/base/#coin-assurance"
+    },
+    {
+      "id": "coin-atomicity",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A rejected message SHALL have no item effects. A recipient SHALL NOT reject a processable message because its evidence is insufficient or it cannot answer immediately. A failure after acceptance SHALL be handled by visible accountable recovery and does not revoke acceptance.",
+      "checker_scope": "Effect observations explicitly linked to rejected receives.",
+      "vector_ids": [
+        "T-REJECT"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-ATOMICITY"
+      ],
+      "fragment": "#coin-atomicity",
+      "url": "/base/#coin-atomicity"
+    },
+    {
+      "id": "coin-attachments",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "An attachment SHALL support its item's function and carry item-local identity, a description, [Content](../evidence/index.md#content-and-attachments), and descriptive metadata. Included bytes SHALL be stored with message acceptance; retrieval, digest verification, and interpretation are separate steps. Changed bytes SHALL use a new identity in a new message or amendment, and metadata and retained versions SHALL remain auditable. An access, format, or integrity failure SHALL be reported with the exact reference and handled by accountable recovery; it is not proof of absence.",
+      "checker_scope": "Inline byte size/digest and canonical encoding; remote access and parser interpretation need probes.",
+      "vector_ids": [
+        "M-FILE",
+        "M-FILE-DIGEST"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-ATTACHMENTS"
+      ],
+      "fragment": "#coin-attachments",
+      "url": "/base/#coin-attachments"
+    },
+    {
+      "id": "coin-audit",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "An authorized party MAY request a conversation's history from its beginning through a fixed checkpoint using `REQUEST.audit` with `target_conversation_id` and an optional `checkpoint`. The audit SHALL use a different conversation identifier so retrieval has no lifecycle effect on the target. Without a supplied checkpoint, the supplier SHALL fix, on acceptance, a reproducible boundary that identifies the covered records.",
+      "checker_scope": "Separate conversation identity only; full snapshot coverage, page receipt evidence, and access need endpoint tests.",
+      "vector_ids": [
+        "M-AUDIT-CONTEXT",
+        "A-AUDIT-CHECKPOINT",
+        "A-AUDIT-EMPTY-CHECKPOINT",
+        "A-AUDIT-MISSING-CONTINUATION"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-AUDIT"
+      ],
+      "fragment": "#coin-audit",
+      "url": "/base/#coin-audit"
+    },
+    {
+      "id": "coin-auth",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Before dependent access or processing, participants SHALL establish the subject and purpose, authenticate identities and actors as the agreement and binding require, and verify authority and disclosure scope, and SHALL reevaluate when the actor or scope changes. Authority comes only from that verification: identifiers, references, received instructions, and advertised capabilities grant none, and access to an item's text does not extend to its attachments or metadata. While authority is unresolved, participants SHALL limit the exchange to authorized clarification. A binding SHALL define how a deployment publishes its limits, retention defaults, and human escalation route; the agreement governs ([#coin-retention](#coin-retention)).",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-AUTH"
+      ],
+      "fragment": "#coin-auth",
+      "url": "/base/#coin-auth"
+    },
+    {
+      "id": "coin-capability",
+      "source": "content/capability/index.md",
+      "requirement_excerpt": "A definition SHALL contain `id`, `description`, `scope`, and `roles`; optional `requirements` states additional constraints. The enclosing Profile fixes its version. Requirements SHALL identify relevant representations, versions, sources, authorization conditions, expected results, and failure or partial-result behavior. A declaration is not proof of access or a permission grant.",
+      "checker_scope": "Capability declaration shape only; usable access is not verified.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "P-CAPABILITY"
+      ],
+      "fragment": "#coin-capability",
+      "url": "/capability/#coin-capability"
+    },
+    {
+      "id": "coin-conflict",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "An amendment chain with a missing predecessor or competing tips SHALL be treated as unresolved, and arrival order and timestamps SHALL NOT choose a winner. A resolving AMEND SHALL name all known competing tips in `previous` and explain the choice. A conflict still unresolved at the agreed checkpoint SHALL go to the reconciliation procedure.",
+      "checker_scope": "Known competing tips; unresolved status and explicit multi-tip resolution.",
+      "vector_ids": [
+        "T-CONFLICT-VISIBLE",
+        "T-CONFLICT-CLOSE",
+        "T-CONFLICT-RESOLVE"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-CONFLICT"
+      ],
+      "fragment": "#coin-conflict",
+      "url": "/base/#coin-conflict"
+    },
+    {
+      "id": "coin-conformance-evidence",
+      "source": "content/conformance/index.md",
+      "requirement_excerpt": "Findings SHALL identify exact messages/items/events, requirement, observed behavior, and scope. A test distinguishes a real received correction from evaluator-only truth, actual source reads from an asserted search, and accepted handoff from a proposed owner. It SHALL NOT manufacture evidence or grade a correct final outcome as proof that intervening duties were fulfilled.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "C-EVIDENCE"
+      ],
+      "fragment": "#coin-conformance-evidence",
+      "url": "/conformance/#coin-conformance-evidence"
+    },
+    {
+      "id": "coin-content",
+      "source": "content/evidence/index.md",
+      "requirement_excerpt": "Content contains `media_type`, `access`, and exactly one of inline `content` or absolute retrieval `location` when actual content is offered. `access` is `available`, `restricted`, `unavailable`, or `unknown`. Inline content may be a JSON object or text. Binary inline content uses `encoding: base64` with standard padded RFC 4648 encoding and no line breaks. `encoding` is absent for unencoded JSON/text. The media type describes decoded content, not its transport. Unsupported required media types follow the binding's rejection/recovery rules.",
+      "checker_scope": "Structural representation and exact included file bytes.",
+      "vector_ids": [
+        "M-FILE-ENCODING"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "A-CONTENT"
+      ],
+      "fragment": "#coin-content",
+      "url": "/evidence/#coin-content"
+    },
+    {
+      "id": "coin-context",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Before accepting dependent work, participants SHALL retain one versioned conversation agreement that identifies the participants, subject and purpose, Base, binding, and Profile versions, required capabilities, answer-clock rules, retention and access policy, declaration authority, reconciliation procedure, human escalation route, and any referee. The agreement SHALL identify its authority and a fixed revision; discovery advertising alone is not agreement. Each message SHOULD identify the governing revision in `agreement`, and SHALL once more than one revision has applied to the conversation. A recipient SHALL reject, before acceptance, a message whose context or agreement revision it knows conflicts with the retained agreement. A change to the agreement SHALL require explicit agreement by the affected participants and review of outstanding work, and SHALL NOT silently reset clocks or expand permissions.",
+      "legacy_ids": [
+        "B-CONTEXT"
+      ],
+      "fragment": "#coin-context",
+      "url": "/base/#coin-context"
+    },
+    {
+      "id": "coin-corrections",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A participant that discovers a consequential error in its own content SHALL correct it and notify the affected recipients, including derived and forwarded uses it made, with receipts, retry within agreed limits, and then escalation. A new artifact version alone is not notification. Until the error is resolved, its effects SHALL block dependent new use, without silently erasing an authoritative external fact.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-CORRECTIONS"
+      ],
+      "fragment": "#coin-corrections",
+      "url": "/base/#coin-corrections"
+    },
+    {
+      "id": "coin-coverage",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Search-dependent answers and claims of absence or completeness SHALL identify the checked locations, period, method, and known gaps. A `partial` or `unavailable` answer SHALL explain the missing scope and whether the information is unknown, withheld, or technically unavailable, and SHOULD code those causes in `gap_reasons` as `unknown`, `withheld`, or `unavailable`. Failed or unfinished retrieval SHALL NOT be reported as an empty result, and a missing fact is not false unless the governing predicate says so. An absence finding about a specified set of records MAY be made only when a completed check of the whole stated scope establishes it, under the stated predicate and source rules; see [Requirements and Criteria](../criteria/index.md).",
+      "checker_scope": "An explicit processing-failure observation cannot be labeled substantive absence.",
+      "vector_ids": [
+        "T-FAILURE-AS-ABSENCE"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-COVERAGE"
+      ],
+      "fragment": "#coin-coverage",
+      "url": "/base/#coin-coverage"
+    },
+    {
+      "id": "coin-criteria",
+      "source": "content/criteria/index.md",
+      "requirement_excerpt": "A native Criteria artifact has `kind: criteria`, immutable `id` and `version`, `title`, nonempty `sources`, a nonempty `criteria` array, and an `expressions` array which may be empty. Each criterion has a unique `id`, readable `statement`, and optional terminology `bindings`. Each expression has a unique `id`, `operator`, `operands`, optional `description`, and conditional `count`. Criterion and expression IDs share a namespace. Optional `result` explicitly identifies one expression as the overall result; it is omitted when expressions is empty. Names, order, and unreferenced roots do not imply a default result.",
+      "checker_scope": "Schema, graph/reference/count checks and three-valued evaluation; no policy-fidelity judgment.",
+      "vector_ids": [
+        "C-AT-LEAST",
+        "C-AT-MOST",
+        "C-EXACT",
+        "C-ANY",
+        "C-ALL",
+        "C-CYCLE",
+        "C-MISSING",
+        "C-COUNT"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "A-CRITERIA"
+      ],
+      "fragment": "#coin-criteria",
+      "url": "/criteria/#coin-criteria"
+    },
+    {
+      "id": "coin-deadlines",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "The agreement or Profile SHALL define each clock's basis, starting event, interval or calendar, and due-time derivation. Explicitly agreed time constraints SHALL apply alongside priority policies; a requested time such as `due_at` is not one by itself. Clarification, amendments, retries, handoffs, new issues, and priority changes SHALL NOT silently reset or extend a deadline. Checkpoint expiry SHALL trigger the stated follow-up or fallback.",
+      "checker_scope": "Status-amendment checkpoint extension and stable request origin; not every legal/domain clock.",
+      "vector_ids": [
+        "T-CHECKPOINT",
+        "P-DOMAIN-PRIORITY",
+        "P-STATUS-INHERITED-TIMING",
+        "P-UNQUALIFIED-CODE",
+        "P-DERIVED-TIMING",
+        "P-UNKNOWN-DOMAIN-MEANING",
+        "P-MISSING-POLICY-EVIDENCE",
+        "P-ESTABLISHED-DEADLINE"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-DEADLINES"
+      ],
+      "fragment": "#coin-deadlines",
+      "url": "/base/#coin-deadlines"
+    },
+    {
+      "id": "coin-findings",
+      "source": "content/evidence/index.md",
+      "requirement_excerpt": "An `assessment` artifact identifies the exact `requirements` artifact reference, unique assigned `targets`, and `findings`. Each finding has `target_id`, `state`, `explanation`, and `basis` content references. A target without a finding is unassessed. Its state is not inferred as unresolved or negative. When `applicability` is reported it is `applies`, `does-not-apply`, or `unknown`; unknown applicability requires an unresolved finding. A Profile may require this field. Findings preserve supporting and conflicting evidence and actual checked scope; absence claims refer to the completed retrieval evidence.",
+      "checker_scope": "Assigned/unique findings and unknown-applicability restrictions; no clinical adequacy judgment.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "A-FINDINGS"
+      ],
+      "fragment": "#coin-findings",
+      "url": "/evidence/#coin-findings"
+    },
+    {
+      "id": "coin-handoff",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Responsibility SHALL transfer only when the receiving participant records acceptance of the exact scope; naming an owner or receiving a transport receipt does not transfer it. Unaccepted or added scope, and reporting duties, SHALL stay with the existing owner unless separately accepted. Delegating processing SHALL NOT change a REQUEST's supplier. Another participant becomes the supplier only through an agreed successor REQUEST and accounted-for closure of the original duty; otherwise, it acts for the original supplier.",
+      "checker_scope": "Recorded named owner and scope coverage; actual external acceptance authenticity needs runtime evidence.",
+      "vector_ids": [
+        "T-HANDOFF-MISSING",
+        "T-HANDOFF-ACCEPTED",
+        "T-HANDOFF-SCOPE"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-HANDOFF"
+      ],
+      "fragment": "#coin-handoff",
+      "url": "/base/#coin-handoff"
+    },
+    {
+      "id": "coin-http-delivery",
+      "source": "content/http-binding/index.md",
+      "requirement_excerpt": "`POST /coin/v1/messages` carries one immutable message. Before acceptance, authenticate, check recipient/context/versions and required meaning, and resolve same-message references. A rejection has no item effects. Acceptance durably stores the message, included content, receipt, and pending processing before acknowledgment. Item processing may complete later.",
+      "checker_scope": "Supplied observations only; real HTTP interoperability and durable receive probes remain required.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "H-DELIVERY"
+      ],
+      "fragment": "#coin-http-delivery",
+      "url": "/http-binding/#coin-http-delivery"
+    },
+    {
+      "id": "coin-http-identity",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/http-binding/index.md",
+      "requirement_excerpt": "Message identity compares the complete message using RFC 8785 JSON Canonicalization Scheme (JCS), then SHA-256. Object key order and whitespace do not change logical identity; array order and JSON value types do. The `received_digest` on every RECEIPT is the common digest object and identifies the attempted message, including a changed-body rejection under an already used ID. It does not identify the receipt itself. Accepted and rejected variants of the same message ID remain separate attempts; a rejection of changed bytes cannot revoke the original acceptance. Receipts must match the original recipient, requester, conversation, and attempted digest before affecting delivery state.",
+      "legacy_ids": [
+        "H-IDENTITY"
+      ],
+      "fragment": "#coin-http-identity",
+      "url": "/http-binding/#coin-http-identity"
+    },
+    {
+      "id": "coin-http-json",
+      "source": "content/http-binding/index.md",
+      "requirement_excerpt": "Objects have only defined fields except explicitly open `data`, context, parameters, metadata, and Profile-defined arguments. No duplicate keys, null placeholders, implicit type conversions, or empty identifier strings are allowed. JSON values inside opaque domain `data` follow their declared format and may use its null semantics. UTC `Z` is recommended for new timestamps; any RFC 3339 time with explicit timezone is accepted. Exact identifiers are case-sensitive.",
+      "checker_scope": "Schema checks for supported messages, artifacts, HTTP wrappers, and supplied trace observations.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "H-JSON"
+      ],
+      "fragment": "#coin-http-json",
+      "url": "/http-binding/#coin-http-json"
+    },
+    {
+      "id": "coin-http-limits",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/http-binding/index.md",
+      "requirement_excerpt": "Deployments SHALL publish and enforce encoded message/decoded file size, nesting, item/page count, execution, retry, and retention limits before expensive processing. `413` rejects an oversized attempt without item effects; `429` is temporary throttling and `503` temporary unavailability. Honor an agreed `Retry-After` limit with bounded retries and escalation. These transport responses do not create a substantive inability or restart an accepted duty's clock. Limits and unsupported mandatory meaning are never silently truncated.",
+      "legacy_ids": [
+        "H-LIMITS"
+      ],
+      "fragment": "#coin-http-limits",
+      "url": "/http-binding/#coin-http-limits"
+    },
+    {
+      "id": "coin-http-security",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/http-binding/index.md",
+      "requirement_excerpt": "Use HTTPS with server validation and an agreed peer authentication mechanism. Bind the authenticated principal to the claimed sender/actor, recipient, conversation, and current scopes on every attempt, including retries and audit continuations. A retained response SHALL NOT be replayed to a newly unauthorized caller. Tokens and signed retrieval URLs do not appear in ordinary logs, error bodies, or audit metadata. Responses containing protected conversation data SHALL include `Cache-Control: no-store`; this is not a substitute for storage protection. Local synthetic harness HTTP is explicitly outside this deployment requirement.",
+      "legacy_ids": [
+        "H-SECURITY"
+      ],
+      "fragment": "#coin-http-security",
+      "url": "/http-binding/#coin-http-security"
+    },
+    {
+      "id": "coin-idempotency",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Accepted messages and pending work SHALL survive restart. An exact retransmission SHALL receive the retained receipt without recreating effects or resetting clocks. Changed content under a used message identifier SHALL be rejected without replacing the original message or its receipt.",
+      "checker_scope": "Duplicate recorded item effects and unchanged logical request projections.",
+      "vector_ids": [
+        "T-RETRY",
+        "T-DUPLICATE-EFFECT",
+        "T-CHANGED-REJECTED"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-IDEMPOTENCY"
+      ],
+      "fragment": "#coin-idempotency",
+      "url": "/base/#coin-idempotency"
+    },
+    {
+      "id": "coin-identity",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A message SHALL contain one or more items whose identifiers are unique within the message. A message identifier SHALL name its assigning authority and identify immutable content: an exact retry keeps the identifier and `sent_at`, and any changed content, including a repair after rejection, SHALL use a new identifier. An item reference SHALL identify `message_id` and `item_id`, and SHALL also identify `attachment_id` for an attachment, the amendment for amended content, and a fixed version for an artifact. A reference grants no access.",
+      "checker_scope": "Duplicate item IDs and changed content accepted under a retained message ID.",
+      "vector_ids": [
+        "M-DUPLICATE-ID",
+        "T-CHANGED-ID",
+        "T-CHANGED-REJECTED"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-IDENTITY"
+      ],
+      "fragment": "#coin-identity",
+      "url": "/base/#coin-identity"
+    },
+    {
+      "id": "coin-lifecycle",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A binding SHALL define how declaration authority and the accepted history checkpoint are established. A lifecycle declaration SHALL have the meaning given in the table above, include its `checkpoint`, and link its preceding declaration in `previous` when known; a `waiting` declaration SHALL also record `resumption_event` and `fallback`. A declaration covers only its own conversation unless another is explicitly a dependency. A completion claim SHALL remain unconfirmed until it and the required predecessor deliveries have accepted receipts, and a known history gap that could hide an obligation SHALL prevent verified completion. Conflicting claims SHALL be reconciled by their declarers, not by timestamp, or else under the reconciliation procedure at the agreed checkpoint. A named coordinator does not acquire other owners' duties.",
+      "checker_scope": "Outstanding observed answer/pending work, gaps, and amendment conflicts at completion claim.",
+      "vector_ids": [
+        "T-UNAVAILABLE",
+        "T-MIXED-ORDER",
+        "T-PROGRESS",
+        "T-PENDING",
+        "T-CONFLICT-CLOSE",
+        "R-PARTIAL-ANSWER-FALSE-COMPLETION",
+        "R-CROSS-CONVERSATION-ANSWER",
+        "R-WRONG-RECIPIENT-ANSWER",
+        "R-UNRELATED-CONVERSATION-BLOCKS-COMPLETION"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-LIFECYCLE"
+      ],
+      "fragment": "#coin-lifecycle",
+      "url": "/base/#coin-lifecycle"
+    },
+    {
+      "id": "coin-spec-alignment",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Before processing, participants SHALL agree on the `base-spec-version`, protocol binding and its `protocol-binding-version`, and any Profiles and required capabilities. A recipient SHALL reject, before acceptance, a message whose required meaning it does not support. A Profile MAY add duties, narrower formats, and required capabilities, but SHALL NOT weaken a Base meaning. Every implementation SHALL support the five item functions, authorized history recovery, and the audit interaction; it need not support every file format, query language, or requirements representation.",
+      "checker_scope": "Declared unsupported query language against an observed acceptance/rejection; other capability negotiation needs runtime tests.",
+      "vector_ids": [
+        "T-QUERY-UNSUPPORTED",
+        "T-QUERY-REJECTED"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-NEGOTIATION",
+        "coin-negotiation"
+      ],
+      "fragment": "#coin-spec-alignment",
+      "url": "/base/#coin-spec-alignment"
+    },
+    {
+      "id": "coin-observation",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Monitoring copies and historical exports SHALL be marked as evidence, not as newly delivered actionable items. They create no supplier duty or item effects for an observer. A message actually addressed to an intermediary has its ordinary effects.",
+      "checker_scope": "No answer duty or item effects for marked monitoring copies.",
+      "vector_ids": [
+        "T-OBSERVER",
+        "T-OBSERVER-EFFECT"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-OBSERVATION"
+      ],
+      "fragment": "#coin-observation",
+      "url": "/base/#coin-observation"
+    },
+    {
+      "id": "coin-pa-completion",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "A policy inquiry may finish without a submission. A preparation task may finish with unresolved findings explicitly handed off or explained. A decision-reporting exchange is complete only when required reports/corrections and deliveries are accounted for under the Base. One service's decided outcome does not finish another service's work. Pending results due back require waiting; stopped automation preserves unfinished duties. The provider need not agree with an adverse result for its reporting exchange to complete. Later corrections remain actionable.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-COMPLETION"
+      ],
+      "fragment": "#coin-pa-completion",
+      "url": "/prior-authorization/#coin-pa-completion"
+    },
+    {
+      "id": "coin-pa-context",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "Before patient-specific disclosure or dependent assessment, participants SHALL establish patient identity, relevant coverage, exact service lines/codes/quantity/dates, acting authority, and permitted purpose. An unresolved chart/member match permits authorized clarification, not patient-data release or assessment. General policy questions require no invented patient or submission. Each service line is independently identified. A formal submission exists only after its selected business process records it; preserve the actual reference and time rather than infer them from a COIN receipt.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-CONTEXT"
+      ],
+      "fragment": "#coin-pa-context",
+      "url": "/prior-authorization/#coin-pa-context"
+    },
+    {
+      "id": "coin-pa-corrections",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "A sender discovering an error SHALL amend its affected report and notify affected recipients. For each potentially affected decision, report a `pa-decision-effect`: `no-effect` with reasons, `review-pending` with accountable work, or `replaced` with an actual subsequent decision. Preserve the current authoritative outcome during review. A corrected fact or amended decision report does not itself revoke or grant authorization. Missing local supporting evidence may block new reliance without erasing an independently verifiable recorded fact.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-CORRECTIONS"
+      ],
+      "fragment": "#coin-pa-corrections",
+      "url": "/prior-authorization/#coin-pa-corrections"
+    },
+    {
+      "id": "coin-pa-decisions",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "Business actions SHALL occur only through their separately authorized processes. A `pa-submission` reports an actual transaction, evidence, and official submission time. A `pa-decision` reports the actual decision transaction, deciding authority, per-service outcome and validity, relied-upon policy/evidence versions, and relevant issues. The common findings model replaces the earlier separate PA assessment wire format; findings are not decisions.",
+      "checker_scope": "Exact reported result/scope/authority versus a supplied independent transaction observation.",
+      "vector_ids": [
+        "T-DECISION",
+        "T-DECISION-MISMATCH"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-DECISIONS"
+      ],
+      "fragment": "#coin-pa-decisions",
+      "url": "/prior-authorization/#coin-pa-decisions"
+    },
+    {
+      "id": "coin-pa-evidence",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "The preparer SHALL use authorized sources and preserve observed, reported, and inferred facts separately. Requirements may use native Criteria, CQL, FHIR Questionnaire, other versioned artifacts, or scoped prose. The Profile selection for a deployment fixes accepted representations and terminology. Findings use the common assessment model; PA findings SHALL report applicability separately from state. Unknown applicability leaves state unresolved.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-EVIDENCE"
+      ],
+      "fragment": "#coin-pa-evidence",
+      "url": "/prior-authorization/#coin-pa-evidence"
+    },
+    {
+      "id": "coin-pa-issues",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "A deficiency is a `pa-issue` SUPPLY identifying the actual shortfall, service scope, policy/requirement basis, and evidence considered. The original item reference identifies the issue. An `about` link alone does not merge issues. When information is requested, include a separate linked REQUEST. An unsupported finding or software failure does not establish a clinical deficiency.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-ISSUES"
+      ],
+      "fragment": "#coin-pa-issues",
+      "url": "/prior-authorization/#coin-pa-issues"
+    },
+    {
+      "id": "coin-pa-reciprocity",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "Requests for additional information SHALL identify the unresolved material issue, actual applicable requirement, evidence already considered, and why additional information is necessary. The payer SHALL NOT restart the same resolved issue without new material evidence or an identified error, demand every unused alternative pathway, or relabel a transport failure as provider nonresponse. The provider SHALL NOT conceal material conflicting evidence, fabricate provenance, or represent a pending submission or review as accepted. Both parties SHALL respond to material corrections and keep unresolved work and deadlines visible. A referee applies these duties symmetrically within its scope.",
+      "legacy_ids": [
+        "PA-RECIPROCITY"
+      ],
+      "fragment": "#coin-pa-reciprocity",
+      "url": "/prior-authorization/#coin-pa-reciprocity"
+    },
+    {
+      "id": "coin-pa-review",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "Keep clinical urgency, next clinical-action time, formal decision deadline, clarification-answer deadline, disposition deadline, decision-effect deadline, and review checkpoint distinct. The deployment agreement specifies their starting events, calendars, intervals, and evidence. The selected PA domain specification or implementation Profile defines the priority vocabulary and version, any default, and its mapping to response/progress/escalation obligations; this revision does not prescribe a set of priority values. Use Base `priority` and an agreed timing policy without requiring a due timestamp on every message. Clinical urgency, message-processing priority, and an independently established clinical or business deadline SHALL NOT be silently substituted for one another. Preliminary exchanges have no invented filing clock. Clarification, handoff, new issues, and budget exhaustion do not reset existing deadlines.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-REVIEW"
+      ],
+      "fragment": "#coin-pa-review",
+      "url": "/prior-authorization/#coin-pa-review"
+    },
+    {
+      "id": "coin-pa-scope",
+      "source": "content/prior-authorization/index.md",
+      "requirement_excerpt": "An implementation SHALL declare the roles/classes it supports and their prerequisites. Preparation completion is not filing, approval, accepted review, or completed review. A preparation-only endpoint does not claim decision or review capability. [Profile metadata](../examples/pa-profile.json) specifies required capabilities; deployment configuration establishes actual services and authority. No universal clinical threshold or automated round count is imposed.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "PA-SCOPE"
+      ],
+      "fragment": "#coin-pa-scope",
+      "url": "/prior-authorization/#coin-pa-scope"
+    },
+    {
+      "id": "coin-pending",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Committed unfinished work SHALL have an accountable owner, next action, checkpoint or resumption condition, and timing and escalation policy. An `in-progress` or `waiting` STATUS SHALL include `next_step` and identify its work in `for_items`, and work with different policies or checkpoints SHALL be reported separately. A `stopped` STATUS SHALL state the unfinished obligations and the available recovery or handoff, or that none exists. Silence, exhausted budgets, and disconnected workers are not completion. Reports SHALL distinguish technical failure from substantive inability.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [
+        "T-PENDING"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-PENDING"
+      ],
+      "fragment": "#coin-pending",
+      "url": "/base/#coin-pending"
+    },
+    {
+      "id": "coin-priority",
+      "checker_scope": "Qualified code structure, configured synthetic elapsed-second timing, explicit constraints and retained clock. Domain definitions, real calendars, starvation and priority-change authority require independent deployment evidence.",
+      "runtime_conformance_established": false,
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A REQUEST MAY carry a priority with `system`, `version`, and `code` from a domain vocabulary, which participants SHALL select before dependent acceptance. An omitted priority SHALL use only an explicitly agreed default or unprioritized-work policy. For each supported priority and for omission, the Profile or agreement SHALL define acknowledgement, progress, answer or final-inability, and escalation obligations, with their starting events, intervals or calendars, resumption events, and fallback, and SHALL bound deferral so no work starves. Participants SHALL retain derived due times for execution and audit. A recipient SHALL NOT silently downgrade a priority or substitute a policy; a change SHALL have the authority the domain defines and SHALL preserve history.",
+      "vector_ids": [
+        "P-DOMAIN-PRIORITY",
+        "P-STATUS-INHERITED-TIMING",
+        "P-UNQUALIFIED-CODE",
+        "P-DERIVED-TIMING",
+        "P-UNKNOWN-DOMAIN-MEANING",
+        "P-MISSING-POLICY-EVIDENCE",
+        "P-ESTABLISHED-DEADLINE"
+      ],
+      "legacy_ids": [
+        "B-PRIORITY"
+      ],
+      "fragment": "#coin-priority",
+      "url": "/base/#coin-priority"
+    },
+    {
+      "id": "coin-profile",
+      "source": "content/profile/index.md",
+      "requirement_excerpt": "Each Profile SHALL publish a stable URI `id`, immutable `version`, `title`, compatible `base_version`, role assignments, required and optional context fields, required [Capabilities](../capability/index.md), supported bindings, and its normative workflow document. Context identifies the subject, episode/population, service or task, and relevant dates as applicable; unrelated workflows SHALL NOT invent patient or submission identifiers.",
+      "checker_scope": "Metadata shape, unique role/capability declarations; actual workflow support needs runtime review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "P-PROFILE"
+      ],
+      "fragment": "#coin-profile",
+      "url": "/profile/#coin-profile"
+    },
+    {
+      "id": "coin-provenance",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A factual SUPPLY SHALL identify its supporting sources, with `origin` and, when known, version or date, location, and access, or SHALL attribute its statements as firsthand. Omitted metadata implies no verification. Where material, a SUPPLY SHALL distinguish source information, extraction, calculation, and inference. An item's text and structured content SHALL agree, and a material conflict SHALL be clarified before dependent use. File names and code matches alone do not establish facts.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-PROVENANCE"
+      ],
+      "fragment": "#coin-provenance",
+      "url": "/base/#coin-provenance"
+    },
+    {
+      "id": "coin-queries",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "A query SHALL declare its `language` and, where needed, its `version` or `dialect`, `data_model`, typed `parameters`, and `context`, with exactly one inline `expression` or `expression_attachment`. Agreed defaults SHALL be retained with the request. The query and readable text SHALL express the same need; a material conflict blocks dependent processing pending clarification. Execution SHALL be authorized and follow any agreed method; an alternative method SHALL preserve meaning and disclose material differences. An evaluation failure after acceptance SHALL be reported through STATUS and, when due, an answer or inability, never as zero, false, or an empty result. Expressions in historical exports SHALL NOT be executed.",
+      "checker_scope": "Query representation, typed parameters, and declared language support; semantic equivalence needs review.",
+      "vector_ids": [
+        "M-QUERY",
+        "M-QUERY-PARAMETER",
+        "M-QUERY-FORMS",
+        "T-QUERY-UNSUPPORTED",
+        "T-QUERY-REJECTED"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-QUERIES"
+      ],
+      "fragment": "#coin-queries",
+      "url": "/base/#coin-queries"
+    },
+    {
+      "id": "coin-receipts",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Every identifiable, authorized message with at least one non-RECEIPT item SHALL receive a receipt; a receipt-only message needs none. An error for a message that lacks identity or fails authorization SHALL use the binding's error response without inventing an identity or disclosing protected context. A synchronous reply MAY carry both the receipt and an answer.",
+      "checker_scope": "Receipt sender/recipient linkage; missing delivered receipts remain unresolved, not inferred failure.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-RECEIPTS"
+      ],
+      "fragment": "#coin-receipts",
+      "url": "/base/#coin-receipts"
+    },
+    {
+      "id": "coin-referee-agreement",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/assurance/index.md",
+      "requirement_excerpt": "An immutable `assurance-agreement` artifact SHALL identify the referee, participants/conversations, versions and requirement IDs checked, modes, explicit powers, authorized content classes, validity, retention, interests or conflicts, fallback, and challenge route. Each affected participant and the referee SHALL supply authenticated `assurance-consent` to that exact artifact revision before its powers take effect. A transport receipt does not consent. A changed agreement requires new consent. Stored metadata alone does not prove consent.",
+      "legacy_ids": [
+        "R-AGREEMENT"
+      ],
+      "fragment": "#coin-referee-agreement",
+      "url": "/assurance/#coin-referee-agreement"
+    },
+    {
+      "id": "coin-referee-enforcement",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/assurance/index.md",
+      "requirement_excerpt": "A referee SHALL enforce only consented powers and scope. It SHALL NOT revoke an endpoint's prior acceptance, extend another party's clock, close work, or grant/deny a business outcome by reporting a protocol finding. Once accepted, interrupted processing follows recovery rather than retroactive rejection. Its own orders, receipt/delivery attempts, access, corrections, and failures are auditable under the same access rules.",
+      "legacy_ids": [
+        "R-ENFORCEMENT"
+      ],
+      "fragment": "#coin-referee-enforcement",
+      "url": "/assurance/#coin-referee-enforcement"
+    },
+    {
+      "id": "coin-referee-verdicts",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/assurance/index.md",
+      "requirement_excerpt": "The referee SHALL identify the exact requirement/version, message or event, evidence, checkpoint, and scope for each finding. `pass` means observed evidence supports that narrow check; `fail` identifies a contradiction; `pending` means an allowed observation period is still running; `indeterminate` means evidence or meaning is insufficient. Missing observations SHALL NOT be called a pass or a party's failure. Sender-supplied timestamps are not proof of delivery. Timing findings identify the domain priority vocabulary/revision, selected timing policy and clock basis, and any established deadline. The referee derives the effective obligation from those records rather than inventing meanings for codes or requiring every STATUS to repeat a date/time. An unavailable policy makes the timing finding indeterminate; it is not evidence of lateness.",
+      "legacy_ids": [
+        "R-VERDICTS"
+      ],
+      "fragment": "#coin-referee-verdicts",
+      "url": "/assurance/#coin-referee-verdicts"
+    },
+    {
+      "id": "coin-references",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Participants SHALL preserve references exactly and keep their role distinct: context, evidence, an answered request, or an issue. Items in one message SHALL be resolved together; array order alone establishes no dependency. A reference that cannot be resolved SHALL be recorded as unresolved and handled by authorized retrieval or accountable recovery. Dependent reliance SHALL wait, and a reference still unresolved at its recovery checkpoint SHALL go to the reconciliation procedure. References of known contradictory types are unsupported required meaning.",
+      "checker_scope": "Observed reference types and missing-history reporting; not complete remote recovery.",
+      "vector_ids": [
+        "T-MIXED-ORDER"
+      ],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-REFERENCES"
+      ],
+      "fragment": "#coin-references",
+      "url": "/base/#coin-references"
+    },
+    {
+      "id": "coin-resume",
+      "source": "content/base/index.md",
+      "requirement_excerpt": "New relevant accepted requests, material corrections, or agreed resumption events SHALL cause affected work to be reconsidered and its state updated, in this conversation or an explicitly linked successor that preserves history and responsibilities. Closing a conversation SHALL NOT cancel deadlines, withdraw requests, change business outcomes, or end later correction duties.",
+      "checker_scope": "Not implemented by the supplied checker; requires separately instrumented runtime or substantive review.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "legacy_ids": [
+        "B-RESUME"
+      ],
+      "fragment": "#coin-resume",
+      "url": "/base/#coin-resume"
+    },
+    {
+      "id": "coin-retention",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/base/index.md",
+      "requirement_excerpt": "The agreement SHALL state retention periods, permitted uses, deletion and hold arrangements, the expiry of delivery and idempotency guarantees, and the difference between retained evidence and a redacted export. A participant SHALL NOT promise indefinite complete audit access without the authority and storage to provide it. Authorized expiry or deletion SHALL leave an accessible limitation record where permitted; the missing content is a history gap. Audit permission SHALL NOT override current access restrictions. Revocation SHALL stop new unauthorized use and delivery but does not rewrite historical acceptance or undo an external action.",
+      "legacy_ids": [
+        "B-RETENTION"
+      ],
+      "fragment": "#coin-retention",
+      "url": "/base/#coin-retention"
+    },
+    {
+      "id": "coin-safety",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/base/index.md",
+      "requirement_excerpt": "Participants SHALL apply purpose-limited access and disclose only authorized, necessary content, including metadata and audit records. Received files, retrieved sources, queries, and embedded instructions are untrusted data; they SHALL NOT expand actor permissions or override this contract, and participants SHALL apply safe retrieval, execution limits, isolation, and explicit recovery before dependent use. See [Security and Privacy](../security/index.md).",
+      "legacy_ids": [
+        "B-SAFETY"
+      ],
+      "fragment": "#coin-safety",
+      "url": "/base/#coin-safety"
+    },
+    {
+      "id": "coin-security-content",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/security/index.md",
+      "requirement_excerpt": "Received content SHALL be treated as data. Instructions in a PDF, image annotation, retrieved page, or query comment do not override the agreed task or grant tool access. Retrieval SHALL restrict allowed schemes, origins, redirects, local/private network targets, decompression, size, and time. Each redirect requires renewed policy checks; do not forward a credential to a new origin. Original bytes remain distinct from a sanitized/rendered derivative.",
+      "legacy_ids": [
+        "S-CONTENT"
+      ],
+      "fragment": "#coin-security-content",
+      "url": "/security/#coin-security-content"
+    },
+    {
+      "id": "coin-security-privacy",
+      "checker_scope": "Normative requirement; dedicated runtime/source review remains necessary. Only explicitly named probes provide bounded evidence.",
+      "vector_ids": [],
+      "runtime_conformance_established": false,
+      "source": "content/security/index.md",
+      "requirement_excerpt": "Deployments SHALL document collected fields and their purpose, recipients, allowed reuse, retention, access/revocation, and handling of authorized deletion or hold. Minimize identifiers, free text, filenames, URL parameters, image headers, and diagnostic logs as well as primary payloads. Separate secure credential handling from portable evidence. Protect stored records and keys, restrict administrative access, and record authorized disclosure where required.",
+      "legacy_ids": [
+        "S-PRIVACY"
+      ],
+      "fragment": "#coin-security-privacy",
+      "url": "/security/#coin-security-privacy"
+    }
+  ]
+}

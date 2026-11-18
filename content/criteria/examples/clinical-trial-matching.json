@@ -1,10 +1,5 @@
 {
-  "id": "hypothetical-migraine-trial",
-  "metadata": {
-    "version": "draft",
-    "title": "Hypothetical clinical trial matching",
-    "source": "Hypothetical trial of an educational program for adults with migraine. The requirements are invented for this teaching example."
-  },
+  "id": "urn:coin:criteria:hypothetical-migraine-trial",
   "criteria": [
     {
       "id": "adult",
@@ -23,14 +18,28 @@
     {
       "id": "no-other-trial-intervention",
       "operator": "not",
-      "operands": ["other-trial-intervention"]
+      "operands": [
+        "other-trial-intervention"
+      ]
     },
     {
       "id": "potential-match",
       "description": "The patient meets the stated criteria for research-team review. The research team confirms eligibility and manages informed consent and enrollment.",
       "operator": "all",
-      "operands": ["adult", "migraine-diagnosis", "no-other-trial-intervention"]
+      "operands": [
+        "adult",
+        "migraine-diagnosis",
+        "no-other-trial-intervention"
+      ]
     }
   ],
-  "result": "potential-match"
+  "result": "potential-match",
+  "kind": "criteria",
+  "version": "unified-draft-4",
+  "title": "Hypothetical clinical trial matching",
+  "sources": [
+    {
+      "origin": "Hypothetical trial of an educational program for adults with migraine. The requirements are invented for this teaching example."
+    }
+  ]
 }

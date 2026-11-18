@@ -1,10 +1,5 @@
 {
-  "id": "bariatric-surgery",
-  "metadata": {
-    "version": "draft",
-    "title": "Laparoscopic Roux-en-Y gastric bypass: Medicare NCD criteria",
-    "source": "CMS NCD 100.1, version 5, section B"
-  },
+  "id": "urn:coin:criteria:bariatric-surgery",
   "criteria": [
     {
       "id": "bmi-threshold",
@@ -28,6 +23,14 @@
         "obesity-related-comorbidity",
         "prior-treatment-unsuccessful"
       ]
+    }
+  ],
+  "kind": "criteria",
+  "version": "unified-draft-4",
+  "title": "Laparoscopic Roux-en-Y gastric bypass: Medicare NCD criteria",
+  "sources": [
+    {
+      "origin": "CMS NCD 100.1, version 5, section B"
     }
   ]
 }

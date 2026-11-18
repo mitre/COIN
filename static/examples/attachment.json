@@ -1,0 +1,46 @@
+{
+  "version": "unified-draft-4",
+  "message_id": "A:file",
+  "conversation_id": "urn:coin:test:conversation",
+  "sender": "urn:coin:test:A",
+  "recipient": "urn:coin:test:B",
+  "sent_at": "2026-11-15T14:00:00Z",
+  "subject": "Synthetic dataset review",
+  "purpose": "conformance-example",
+  "items": [
+    {
+      "item_id": "S",
+      "type": "SUPPLY",
+      "text": "Synthetic file supplied for integrity testing.",
+      "sources": [
+        {
+          "origin": "Synthetic test author"
+        }
+      ],
+      "attachments": [
+        {
+          "attachment_id": "F1",
+          "description": "Synthetic text fixture used to check content identity.",
+          "filename": "synthetic.txt",
+          "body": {
+            "media_type": "text/plain",
+            "access": "available",
+            "content": "U3ludGhldGljIGF0dGFjaG1lbnQuIE5vIHBhdGllbnQgaW5mb3JtYXRpb24uCg==",
+            "encoding": "base64",
+            "size_bytes": 46,
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
+            }
+          },
+          "metadata": {
+            "urn:coin:test:metadata": {
+              "language": "en",
+              "synthetic": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

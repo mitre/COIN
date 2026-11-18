@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coin.pages.mitre.org/schemas/trace.schema.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "unified-draft-4"
+    },
+    "answer_interval_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "kind": {
+                "const": "receive"
+              },
+              "message": {
+                "$ref": "message.schema.json"
+              },
+              "result": {
+                "enum": [
+                  "accepted",
+                  "rejected"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "delivery",
+                  "observation"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "kind",
+              "message",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "kind": {
+                "const": "effect"
+              },
+              "for_event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "item_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "kind",
+              "for_event",
+              "item_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "kind": {
+                "const": "handoff"
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "for_items": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/item_ref"
+                },
+                "minItems": 1
+              },
+              "accepted": {
+                "type": "boolean"
+              },
+              "due_at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "timing_policy": {
+                "$ref": "common.schema.json#/$defs/artifact_ref"
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "kind",
+              "owner",
+              "for_items",
+              "accepted"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "kind": {
+                "const": "business"
+              },
+              "transaction_ref": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "service_lines": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authority": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "kind",
+              "transaction_ref",
+              "service_lines",
+              "result",
+              "authority"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "kind": {
+                "const": "clock"
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "kind": {
+                "const": "failure"
+              },
+              "for_items": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/item_ref"
+                },
+                "minItems": 1
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reported_as": {
+                "enum": [
+                  "processing-failure",
+                  "substantive-absence"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "kind",
+              "for_items",
+              "cause",
+              "reported_as"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "history_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "supported_query_languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "default_timing_policy": {
+      "$ref": "common.schema.json#/$defs/artifact_ref"
+    },
+    "timing_policies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default_priority": {
+            "$ref": "common.schema.json#/$defs/priority"
+          },
+          "priority_rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "priority": {
+                  "$ref": "common.schema.json#/$defs/priority"
+                },
+                "answer_interval_seconds": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "priority",
+                "answer_interval_seconds"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "priority_rules"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "agreed_deadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "due_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          }
+        },
+        "required": [
+          "request",
+          "due_at"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "answer_interval_seconds",
+    "events"
+  ],
+  "additionalProperties": false
+}

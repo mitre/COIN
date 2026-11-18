@@ -1,0 +1,83 @@
+{
+  "note": "Illustrative synthetic domain only. The code and elapsed-second rule are not COIN Base or PA priority values. This example ends with open work, not a completion claim.",
+  "agreement": {
+    "answer_interval_seconds": 600,
+    "default_timing_policy": {
+      "id": "urn:coin:example:maintenance-timing",
+      "version": "example-1"
+    },
+    "timing_policies": [
+      {
+        "id": "urn:coin:example:maintenance-timing",
+        "version": "example-1",
+        "priority_rules": [
+          {
+            "priority": {
+              "system": "urn:coin:example:maintenance-priority",
+              "version": "example-1",
+              "code": "example-code"
+            },
+            "answer_interval_seconds": 90
+          }
+        ]
+      }
+    ]
+  },
+  "messages": [
+    {
+      "version": "unified-draft-4",
+      "message_id": "example:request",
+      "conversation_id": "urn:coin:example:maintenance",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Synthetic maintenance task",
+      "purpose": "conformance example",
+      "items": [
+        {
+          "item_id": "Q",
+          "type": "REQUEST",
+          "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+          "priority": {
+            "system": "urn:coin:example:maintenance-priority",
+            "version": "example-1",
+            "code": "example-code"
+          },
+          "timing_policy": {
+            "id": "urn:coin:example:maintenance-timing",
+            "version": "example-1"
+          }
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "example:status",
+      "conversation_id": "urn:coin:example:maintenance",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Synthetic maintenance task",
+      "purpose": "conformance example",
+      "items": [
+        {
+          "item_id": "W",
+          "type": "STATUS",
+          "for_items": [
+            {
+              "message_id": "example:request",
+              "item_id": "Q"
+            }
+          ],
+          "state": "in-progress",
+          "text": "The record is being retrieved.",
+          "next_step": "Retrieve the authorized record and report the result.",
+          "timing_policy": {
+            "id": "urn:coin:example:maintenance-timing",
+            "version": "example-1"
+          }
+        }
+      ]
+    }
+  ]
+}

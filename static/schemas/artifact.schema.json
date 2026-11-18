@@ -1,0 +1,1409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coin.pages.mitre.org/schemas/artifact.schema.json",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/criteria"
+    },
+    {
+      "$ref": "#/$defs/requirements"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    },
+    {
+      "$ref": "#/$defs/assessment"
+    },
+    {
+      "$ref": "#/$defs/interpretation"
+    },
+    {
+      "$ref": "#/$defs/activity-record"
+    },
+    {
+      "$ref": "#/$defs/assurance-report"
+    },
+    {
+      "$ref": "#/$defs/audit-history"
+    },
+    {
+      "$ref": "#/$defs/pa-submission"
+    },
+    {
+      "$ref": "#/$defs/pa-issue"
+    },
+    {
+      "$ref": "#/$defs/pa-disposition"
+    },
+    {
+      "$ref": "#/$defs/pa-decision"
+    },
+    {
+      "$ref": "#/$defs/pa-decision-effect"
+    },
+    {
+      "$ref": "#/$defs/assurance-agreement"
+    },
+    {
+      "$ref": "#/$defs/assurance-consent"
+    },
+    {
+      "$ref": "#/$defs/assurance-action"
+    }
+  ],
+  "$defs": {
+    "criteria": {
+      "$ref": "criteria.schema.json"
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "requirements"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "representation": {
+          "$ref": "common.schema.json#/$defs/content"
+        },
+        "expires_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "outcome": {
+          "enum": [
+            "matched",
+            "needs-context",
+            "not-found"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "context": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "request_ref": {
+          "$ref": "common.schema.json#/$defs/item_ref"
+        },
+        "needed_context": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "^(?:/(?:[^~/]|~[01])*)+$"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "field",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "scope",
+        "authority",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "context"
+          ]
+        },
+        {
+          "required": [
+            "request_ref"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "matched"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sources",
+              "representation"
+            ]
+          },
+          "else": {
+            "required": [
+              "explanation"
+            ],
+            "not": {
+              "required": [
+                "representation"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "needs-context"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "needed_context"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "needed_context"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "evidence"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/source"
+          },
+          "minItems": 1
+        },
+        "representation": {
+          "$ref": "common.schema.json#/$defs/content"
+        },
+        "requirements": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "scope",
+        "sources",
+        "representation"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assessment"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirements": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "enum": [
+                  "satisfied",
+                  "not-satisfied",
+                  "unresolved"
+                ]
+              },
+              "applicability": {
+                "enum": [
+                  "applies",
+                  "does-not-apply",
+                  "unknown"
+                ]
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "target_id",
+              "state",
+              "explanation",
+              "basis"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "applicability": {
+                      "const": "unknown"
+                    }
+                  },
+                  "required": [
+                    "applicability"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "state": {
+                      "const": "unresolved"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 0
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "requirements",
+        "targets",
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "interpretation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "interpretation"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirements": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "object"
+        },
+        "outcome": {
+          "enum": [
+            "clarified",
+            "unresolved"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valid_until": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "requirements",
+        "targets",
+        "scope",
+        "authority",
+        "outcome",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "activity-record": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "activity-record"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "participant": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "profile": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "context": {
+          "type": "object"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1,
+                "format": "uri"
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "exchange": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "actor",
+              "action",
+              "outcome",
+              "inputs",
+              "outputs"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "participant",
+        "context",
+        "activities"
+      ],
+      "additionalProperties": false
+    },
+    "assurance-report": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assurance-report"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint": {
+          "$ref": "common.schema.json#/$defs/checkpoint"
+        },
+        "versions": {
+          "type": "object"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "requirement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "pending",
+                  "indeterminate"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "requirement",
+              "subjects",
+              "result",
+              "evidence",
+              "limitations"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "agreement": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "checkpoint",
+        "versions",
+        "scope",
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    "audit-history": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "audit-history"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint": {
+          "$ref": "common.schema.json#/$defs/checkpoint"
+        },
+        "custodians": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          },
+          "minItems": 1
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "attachment_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "$ref": "common.schema.json#/$defs/attachment_ref"
+              },
+              "checked_at": {
+                "type": "string",
+                "minLength": 1,
+                "format": "date-time",
+                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+              },
+              "current": {
+                "$ref": "common.schema.json#/$defs/content"
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reference",
+              "checked_at",
+              "current",
+              "explanation"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "activity_records": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/artifact_ref"
+          },
+          "minItems": 0
+        },
+        "page": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "last": {
+              "type": "boolean"
+            },
+            "continuation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "delivered_pages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "number",
+            "last"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "last": {
+                    "const": false
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "continuation"
+                ]
+              },
+              "else": {
+                "required": [
+                  "delivered_pages"
+                ],
+                "not": {
+                  "required": [
+                    "continuation"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "excluded_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "oneOf": [
+                  {
+                    "$ref": "common.schema.json#/$defs/message_ref"
+                  },
+                  {
+                    "$ref": "common.schema.json#/$defs/item_ref"
+                  },
+                  {
+                    "$ref": "common.schema.json#/$defs/attachment_ref"
+                  }
+                ]
+              },
+              "reason": {
+                "enum": [
+                  "restricted",
+                  "expired",
+                  "deleted",
+                  "unavailable"
+                ]
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reason",
+              "explanation"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "target_conversation_id",
+        "checkpoint",
+        "custodians",
+        "messages"
+      ],
+      "additionalProperties": false
+    },
+    "pa-submission": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "pa-submission"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "submitted_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "service_lines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "transaction_ref",
+        "evidence",
+        "submitted_at",
+        "service_lines"
+      ],
+      "additionalProperties": false
+    },
+    "pa-issue": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "pa-issue"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "service_lines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "policy": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "considered": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 0
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "service_lines",
+        "policy",
+        "considered",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "pa-disposition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "pa-disposition"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue": {
+          "$ref": "common.schema.json#/$defs/item_ref"
+        },
+        "considered": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "result": {
+          "enum": [
+            "resolved",
+            "maintained",
+            "withdrawn",
+            "review-pending"
+          ]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "issue",
+        "considered",
+        "result",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "pa-decision": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "pa-decision"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transaction_ref": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "authority": {
+          "type": "object"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "service_line": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  "approved",
+                  "denied",
+                  "partially-approved"
+                ]
+              },
+              "validity": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "date-time",
+                    "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                  },
+                  "through": {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "date-time",
+                    "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                  }
+                },
+                "required": [
+                  "from",
+                  "through"
+                ],
+                "additionalProperties": false
+              },
+              "approved_scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              "review_route": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "service_line",
+              "result",
+              "validity"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "basis": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/artifact_ref"
+          },
+          "minItems": 1
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "transaction_ref",
+        "authority",
+        "outcomes",
+        "basis",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "pa-decision-effect": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "pa-decision-effect"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "$ref": "common.schema.json#/$defs/item_ref"
+        },
+        "amendments": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "minItems": 1
+        },
+        "effect": {
+          "enum": [
+            "no-effect",
+            "review-pending",
+            "replaced"
+          ]
+        },
+        "current_decision": {
+          "$ref": "common.schema.json#/$defs/item_ref"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "decision",
+        "amendments",
+        "effect",
+        "current_decision",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "assurance-agreement": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assurance-agreement"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referee": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "conversation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "base_version": {
+          "const": "unified-draft-4"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "observe",
+              "relay",
+              "gate",
+              "delegated-receiver"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "powers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "observe",
+              "report",
+              "block-preacceptance",
+              "request-recovery",
+              "accept-as-recipient"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "content_classes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "messages",
+              "attachments",
+              "metadata",
+              "activity-records"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "valid_from": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "valid_until": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "retention": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failure_policy": {
+          "enum": [
+            "stop-with-escalation",
+            "bypass-with-notice"
+          ]
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 1
+        },
+        "challenge_route": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "interests": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/artifact_ref"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "referee",
+        "participants",
+        "conversation_ids",
+        "base_version",
+        "requirement_ids",
+        "modes",
+        "powers",
+        "content_classes",
+        "valid_from",
+        "valid_until",
+        "retention",
+        "failure_policy",
+        "fallback",
+        "challenge_route",
+        "interests",
+        "binding",
+        "profiles"
+      ],
+      "additionalProperties": false
+    },
+    "assurance-consent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assurance-consent"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agreement": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "participant": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "accepted_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "agreement",
+        "participant",
+        "accepted_at"
+      ],
+      "additionalProperties": false
+    },
+    "assurance-action": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assurance-action"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agreement": {
+          "$ref": "common.schema.json#/$defs/artifact_ref"
+        },
+        "for_message": {
+          "$ref": "common.schema.json#/$defs/message_ref"
+        },
+        "received_digest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "decision": {
+          "enum": [
+            "allow",
+            "block"
+          ]
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "agreement",
+        "for_message",
+        "received_digest",
+        "decision",
+        "requirement_ids",
+        "evidence",
+        "explanation",
+        "decided_at"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

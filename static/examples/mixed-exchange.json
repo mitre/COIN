@@ -1,0 +1,133 @@
+{
+  "description": "Informative synthetic exchange; archive work and the clarification answer remain outstanding.",
+  "messages": [
+    {
+      "version": "unified-draft-4",
+      "message_id": "A:1",
+      "conversation_id": "urn:coin:test:conversation",
+      "sender": "urn:coin:test:A",
+      "recipient": "urn:coin:test:B",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Synthetic dataset review",
+      "purpose": "conformance-example",
+      "items": [
+        {
+          "item_id": "Q",
+          "type": "REQUEST",
+          "text": "What records are available, and what remains unchecked?"
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "B:r1",
+      "conversation_id": "urn:coin:test:conversation",
+      "sender": "urn:coin:test:B",
+      "recipient": "urn:coin:test:A",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Synthetic dataset review",
+      "purpose": "conformance-example",
+      "items": [
+        {
+          "item_id": "R",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "A:1"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "8f6d1d699f39569da6947a61b884c69a4be43c90c31ba335d98aa532160e531c"
+          }
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "B:1",
+      "conversation_id": "urn:coin:test:conversation",
+      "sender": "urn:coin:test:B",
+      "recipient": "urn:coin:test:A",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Synthetic dataset review",
+      "purpose": "conformance-example",
+      "items": [
+        {
+          "item_id": "S",
+          "type": "SUPPLY",
+          "text": "One checked record is available; archive retrieval remains pending.",
+          "answers": [
+            {
+              "message_id": "A:1",
+              "item_id": "Q"
+            }
+          ],
+          "completeness": "partial",
+          "sources": [
+            {
+              "origin": "Synthetic custodian"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "primary"
+            ],
+            "period": "fixed synthetic snapshot",
+            "method": "record read",
+            "gaps": [
+              "archive unchecked"
+            ]
+          }
+        },
+        {
+          "item_id": "Q2",
+          "type": "REQUEST",
+          "text": "Which archive period is needed?"
+        },
+        {
+          "item_id": "W",
+          "type": "STATUS",
+          "for_items": [
+            {
+              "message_id": "A:1",
+              "item_id": "Q"
+            }
+          ],
+          "state": "waiting",
+          "text": "Archive retrieval is committed.",
+          "next_step": "Retrieve the authorized archive after clarification.",
+          "resumption_event": "The scoped review or retrieval returns.",
+          "fallback": "Report inability and escalate to the recorded owner at the checkpoint.",
+          "timing_policy": {
+            "id": "urn:coin:example:conversation-timing",
+            "version": "1"
+          }
+        }
+      ]
+    },
+    {
+      "version": "unified-draft-4",
+      "message_id": "A:r1",
+      "conversation_id": "urn:coin:test:conversation",
+      "sender": "urn:coin:test:A",
+      "recipient": "urn:coin:test:B",
+      "sent_at": "2026-11-15T14:00:00Z",
+      "subject": "Synthetic dataset review",
+      "purpose": "conformance-example",
+      "items": [
+        {
+          "item_id": "R",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "B:1"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "efa18fbe7620ff661c3a803aec710785ff00d13112a0b63dbaec8360aae6cc16"
+          }
+        }
+      ]
+    }
+  ]
+}

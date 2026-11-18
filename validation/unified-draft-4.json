@@ -1,0 +1,81 @@
+{
+  "version": "unified-draft-4",
+  "validated_at": "2026-11-16T02:27:58.924982+00:00",
+  "checks": "passed",
+  "canonical_fingerprint": "864667bea03eaead3a7f6be7190958d9c0412aec1032ea177c0d9b6d69f6bfc1",
+  "change": "Base editorial revision: every normative statement in a labeled requirement with BCP 14 keywords; normative Terms; minimal example; optional message agreement reference; gap_reasons codes (unknown, withheld, unavailable); reconciliation procedure for unresolved references, conflicts, and lifecycle claims; separate deadline for expanded REQUEST scope; retraction effective on acceptance; propagated to the PA Profile, HTTP binding, guide, status, and migration notes. Normative behavior intentionally changed as listed in the migration notes.",
+  "source_state": "Local unified-spec working trees; no commit, push, or publication performed.",
+  "package": {
+    "version": "unified-draft-4",
+    "checks": "passed",
+    "schemas": 7,
+    "examples": 11,
+    "vectors": 65,
+    "requirements": 55,
+    "criteria_sources_preserved": 5,
+    "legacy_test_methods": 889,
+    "legacy_dispositions": {
+      "portable-intent": 542,
+      "retain-research": 225,
+      "pa-specific": 77,
+      "binding-choice": 42,
+      "superseded": 1,
+      "review-before-port": 2
+    },
+    "package_lock_verified": true,
+    "runtime_conformance_established": false,
+    "local_links": 90,
+    "tables": 19,
+    "sidebar_pages": 18
+  },
+  "checker_unit_tests": 30,
+  "sandbox_unit_tests": 3,
+  "sandbox": {
+    "checks": "passed",
+    "specification": "unified-draft-4",
+    "package_fingerprint": "8626cf285b9669ba1c2e0d563c08529e89776b68f4ab66efd85c8c740e22b3e0",
+    "canonical_comparison": true,
+    "scenario_json_files": 103,
+    "source_file_urls": 52,
+    "cql_links": 6,
+    "integration_scenarios": 3,
+    "runtime_conformance_established": false
+  },
+  "reference_acid": {
+    "checks": "passed",
+    "assertion_count": 64,
+    "http_attempts_recorded": 169,
+    "conversations_generated": 10,
+    "readable_scenarios": 8,
+    "generated_boundary_cases": 48,
+    "scope": "Same-author deterministic roleplay, actual loopback HTTP, separate processes/SQLite stores, three real crash boundaries, bounded reference referee. Test-control authenticated clearance installation models trusted referee lookup; no production proof/key mechanism is claimed. Not independent-vendor, production, or clinical conformance.",
+    "bounded_trace": {
+      "violations": [],
+      "unresolved": [],
+      "open_durability_probe_duties": 4,
+      "scope": "Open requests intentionally demonstrate retained unfinished receiver work; no completion claim is made for them."
+    }
+  },
+  "reference_evidence": "reviews/acid-unified-draft-4/base-editorial/",
+  "rendered_site": {
+    "html_documents": 21,
+    "internal_links": 819,
+    "errors": []
+  },
+  "prior_contract": {
+    "file": "reviews/baselines/unified-draft-4-pre-editorial.zip",
+    "sha256": "622d4b1d6f22d0ef51e9e8c0a3ba919d1a311e64ebc1ffba80bfebb3ba0a0a18",
+    "canonical_fingerprint": "5bfda3fd39c3a292facd80fa2d66bdb16b5fa8292f39cd9805670f4ba66a7f64",
+    "scope": "Superseded validation record and its byte-verified wire contracts (schemas, examples, registry, vectors). The normative prose of that package was not archived before editing."
+  },
+  "preservation": {
+    "sandbox_package_refreshed": true,
+    "not_repeated": "Research-repository and sandbox fixture/service byte-preservation checks have no script in this repository and were not repeated for this record."
+  },
+  "runtime_conformance_established": false,
+  "limitations": [
+    "Reference experiments share the same implementation and author; they do not establish independent implementation, clinical, or production conformance.",
+    "Remote CI and publication were not executed.",
+    "The acid runner allows receivers about 3 seconds to start; two attempts timed out at startup under concurrent machine load before a clean run passed. No partial run is counted as evidence."
+  ]
+}

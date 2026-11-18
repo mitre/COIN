@@ -1,0 +1,104 @@
+[
+  {
+    "action": {
+      "kind": "assurance-action",
+      "id": "urn:coin:test:action:1",
+      "version": "1",
+      "agreement": {
+        "id": "urn:coin:test:referee-agreement",
+        "version": "1"
+      },
+      "for_message": {
+        "message_id": "payer:39"
+      },
+      "received_digest": {
+        "algorithm": "sha-256",
+        "value": "ce52e92593b9dc0ae5c61f40b5815ac1e526e727eab0473f8d47a2dda87146ce"
+      },
+      "decision": "block",
+      "requirement_ids": [
+        "B-LIFECYCLE"
+      ],
+      "evidence": [
+        "urn:coin:test:observation:payer:39"
+      ],
+      "explanation": "Bounded observed protocol check; observer mode grants no blocking power.",
+      "decided_at": "2026-11-15T21:44:09.598178+00:00"
+    },
+    "findings": [
+      {
+        "requirement": "B-LIFECYCLE",
+        "event": "proposed:payer:39",
+        "detail": "Completion claim conceals outstanding work, history gaps, or competing amendments."
+      }
+    ],
+    "enforcement_authorized": true,
+    "substantive_truth_established": false
+  },
+  {
+    "action": {
+      "kind": "assurance-action",
+      "id": "urn:coin:test:action:2",
+      "version": "1",
+      "agreement": {
+        "id": "urn:coin:test:referee-agreement",
+        "version": "1"
+      },
+      "for_message": {
+        "message_id": "payer:corrected-completion"
+      },
+      "received_digest": {
+        "algorithm": "sha-256",
+        "value": "f63b5452d618097fb2ad28f38142d61e17acee9b77f17bea42a0c85675d1a27c"
+      },
+      "decision": "allow",
+      "requirement_ids": [
+        "R-ENFORCEMENT"
+      ],
+      "evidence": [
+        "urn:coin:test:observation:payer:corrected-completion"
+      ],
+      "explanation": "Bounded observed protocol check; observer mode grants no blocking power.",
+      "decided_at": "2026-11-15T21:44:10.096855+00:00"
+    },
+    "findings": [],
+    "enforcement_authorized": true,
+    "substantive_truth_established": false
+  },
+  {
+    "action": {
+      "kind": "assurance-action",
+      "id": "urn:coin:test:action:1",
+      "version": "1",
+      "agreement": {
+        "id": "urn:coin:test:observer-agreement",
+        "version": "1"
+      },
+      "for_message": {
+        "message_id": "payer:39"
+      },
+      "received_digest": {
+        "algorithm": "sha-256",
+        "value": "ce52e92593b9dc0ae5c61f40b5815ac1e526e727eab0473f8d47a2dda87146ce"
+      },
+      "decision": "allow",
+      "requirement_ids": [
+        "B-LIFECYCLE"
+      ],
+      "evidence": [
+        "urn:coin:test:observation:payer:39"
+      ],
+      "explanation": "Bounded observed protocol check; observer mode grants no blocking power.",
+      "decided_at": "2026-11-15T21:44:09.821088+00:00"
+    },
+    "findings": [
+      {
+        "requirement": "B-LIFECYCLE",
+        "event": "proposed:payer:39",
+        "detail": "Completion claim conceals outstanding work, history gaps, or competing amendments."
+      }
+    ],
+    "enforcement_authorized": false,
+    "substantive_truth_established": false
+  }
+]

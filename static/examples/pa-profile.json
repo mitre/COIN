@@ -1,0 +1,50 @@
+{
+  "id": "https://coin.pages.mitre.org/prior-authorization/",
+  "profile-version": "unified-draft-4",
+  "title": "Prior Authorization",
+  "base-spec-version": "unified-draft-4",
+  "roles": [
+    "provider",
+    "payer",
+    "review-service"
+  ],
+  "capabilities": [
+    {
+      "id": "pa.prepare",
+      "description": "Prepare scoped evidence and accountable handoff.",
+      "scope": "Established patient, service, policy version, and evidence sources.",
+      "roles": [
+        "provider"
+      ],
+      "requirements": [
+        "Retain provenance, coverage, and unresolved findings."
+      ]
+    },
+    {
+      "id": "pa.decisions",
+      "description": "Report authorized submissions and decisions.",
+      "scope": "Actually recorded transactions and delegated authority.",
+      "roles": [
+        "payer"
+      ],
+      "requirements": [
+        "Do not infer authority or business action from conversation completion."
+      ]
+    },
+    {
+      "id": "pa.review",
+      "description": "Accept and perform scoped delegated review.",
+      "scope": "Explicitly accepted work with an owner, checkpoint, and reporting route.",
+      "roles": [
+        "review-service"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "id": "urn:coin:binding:http-json",
+      "protocol-binding-version": "unified-draft-4"
+    }
+  ],
+  "document": "https://coin.pages.mitre.org/prior-authorization/"
+}

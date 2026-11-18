@@ -1,147 +1,48 @@
 ---
-title: Capability
+title: Capabilities
 weight: 40
-category: Specification
-subcategory: Artifacts
+category: Shared Components
 ---
 
-# Capability
+# Capabilities
 
-A Capability specifies an ability or data access guarantee that an
-implementation must provide to an agent. A [Profile](../profile/index.md)
-defines the required Capabilities and identifies the participant roles that
-need them.
+A Capability specifies an ability or scoped data access that an implementation
+must provide for a role. It may concern a FHIR API, document collection, query
+mechanism, submission service, audit access, or another operation. Capabilities
+are technology-neutral unless a Profile explicitly selects an interface.
 
-A Capability can require access to a particular API or collection of documents,
-or an ability such as submitting a FHIR Bundle to a designated endpoint. Its
-definition states what the agent must be able to do or access, the scope of
-that requirement, and the conditions under which it applies.
+## Definitions and availability
 
-Implementations choose how to provide the required ability or access unless
-the Profile specifies an interface.
+{{< requirement "coin-capability" >}} A definition SHALL contain `id`, `description`, `scope`, and
+`roles`; optional `requirements` states additional constraints. The enclosing
+Profile fixes its version. Requirements SHALL identify relevant representations,
+versions, sources, authorization conditions, expected results, and failure or
+partial-result behavior. A declaration is not proof of access or a permission grant.
 
-## Defining a Capability
+Implementations SHALL publish supported capabilities through the binding and
+establish actual availability and authorization for the task before dependent
+processing. Distinguish support in principle, configured access, permitted scope,
+and successful use. An unavailable required capability triggers the Profile's
+partial-result, recovery, stopping, or review rules; it does not create a negative
+domain finding.
 
-A Profile gives each Capability an identifier and specifies:
+## Data access
 
-| Area | Required description |
-| --- | --- |
-| Requirement | The ability or data access that must be available to the agent. |
-| Participant roles | The roles whose agents require the Capability and the tasks it supports. |
-| Scope | The tasks, information, sources, subjects or populations, and time periods covered, or how these are established for a task. |
-| Standards and interfaces | Any required standards, certifications, APIs, formats, or interfaces, including applicable versions and constraints. |
-| Conditions of use | Authorization and configuration requirements, permitted actions, and when the Capability must be available. |
-| Results and limitations | Expected results and how unavailable abilities, restricted access, failures, or incomplete work are reported and handled. |
+A data-access guarantee identifies sources, subjects/populations, period, query
+limits, and retention or retrieval boundaries. Returned information SHALL retain
+source identity, versions, actual coverage, and access limitations. A successful
+empty search differs from restricted, failed, or unfinished retrieval. Access to
+an index is not review of every underlying record. A counterpart's citation does
+not grant access to its private sources.
 
-Capability definitions are part of the fixed content identified by the
-Profile's version. Their requirements and meanings remain consistent across
-implementations of that version. Deployment-specific connection details are
-supplied through configuration under the Profile's rules.
-
-A Profile can reference an existing API or standard to establish a requirement.
-It can also define specific operations, inputs, or outputs when the workflow
-requires them.
-
-## Data access guarantees
-
-A data access guarantee specifies the information or service an agent must be
-able to access. It identifies the required sources and data coverage, or how
-these are established for a task. For example, a Capability can require access
-to a FHIR API, patient documents, or a dataset used for quality measurement.
-
-The Profile specifies any required representations and the source references
-and context needed to interpret the information. It defines how retrieval scope,
-limits, and incomplete results are reported. When a retrieval returns part of a
-collection, its results must make the extent of retrieval clear under those rules.
-
-The guarantee concerns access within the defined scope. Whether retrieved
-information satisfies an evaluation requirement is assessed separately.
-A completed retrieval with no matching records remains distinguishable from
-restricted, unavailable, or unfinished retrieval.
-
-## JSON representation
-
-The Profile includes Capability definitions in the
-[`capabilities` array](../profile/index.md#identification-and-versioning) of its
-JSON metadata.
-
-The [JSON conventions](../conventions/index.md#json-conventions) apply to the
-Capability object. Requirements are expressed in prose within a small set of
-fields.
-
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `id` | string | Yes | Identifier unique within the Profile. |
-| `description` | string | Yes | The required ability or data access guarantee. |
-| `scope` | string | Yes | The boundaries of the requirement, or a reference to the relevant scope within the same Profile. |
-| `requirements` | string[] | No | One or more additional requirements, such as applicable standards, expected results, or conditions of use. |
-
-The `description` states the requirement that applies within the `scope`.
-Every entry in `requirements`, when present, must also be met. Role assignments
-and surrounding workflow policies are specified in the enclosing Profile.
-The Capability inherits the Profile's version.
-
-The following example requires access to the FHIR API of a Health IT Module
-certified to
-[45 CFR 170.315(g)(10)](https://healthit.gov/test-method/standardized-api-for-patient-and-population-services-acb-atl/).
-The hypothetical Profile assigns this Capability to the Preparer and selects
-the standard versions shown.
+## Example
 
 ```json
-{
-  "id": "fhir-patient-data",
-  "description": "Authorized access to the FHIR API of a Health IT Module certified to 45 CFR 170.315(g)(10).",
-  "scope": "The patient identified by the task context, within the implementing organization's clinical system.",
-  "requirements": [
-    "Provide read and search access using FHIR R4 (4.0.1) and US Core 6.1.0.",
-    "Preserve source references and report restricted, unavailable, or incomplete retrieval."
-  ]
-}
+{"id":"clinical-record-read","description":"Read authorized clinical records and source documents.","scope":"The established patient and episode under this Profile.","roles":["provider"],"requirements":["Use the selected FHIR R4 and document interfaces.","Retain source versions and distinguish unavailable from empty results."]}
 ```
 
-Implementing this guarantee includes establishing usable access for the Preparer
-under the Profile's authorization rules.
-
-An ability can use the same structure. For example, a Profile could require
-submission of a [FHIR Bundle](https://hl7.org/fhir/R4/bundle.html). The Profile
-specifies the Bundle's required content, submission interaction, and meaning of
-the response. Deployment configuration supplies the endpoint address.
-
-```json
-{
-  "id": "bundle-submission",
-  "description": "Submit a FHIR Bundle to the designated endpoint.",
-  "scope": "Bundles prepared for the assigned workflow and the receiving service configured under the Profile.",
-  "requirements": [
-    "Use the FHIR version, Bundle type, and submission interaction specified by the Profile.",
-    "Follow the Profile's authorization and review requirements before submission.",
-    "Report the submission outcome, including any response, failure, or uncertainty."
-  ]
-}
-```
-
-Validation checks the field structure, identifier uniqueness, and consistency
-with the enclosing Profile. Implementation checks establish whether the agent
-has the required ability or access.
-
-## Providing a Capability
-
-An implementation must provide each required Capability to the agents
-performing the corresponding participant role. This includes configuring the
-agent's environment and establishing authorized access to any required systems
-and data sources. The agent must be able to use the provided ability or access
-for its assigned task.
-
-Implementations can use different tools and integration methods while meeting
-the same requirements. Conformance checks exercise the required abilities and
-access under the Profile's conditions, including any specified interfaces,
-expected results, and data coverage.
-
-When a required ability or access is unavailable, the implementation
-identifies the affected Capability and scope and follows the Profile's rules
-for continuing, stopping, or returning work for review. Incomplete or failed
-work must remain visible in the results and related workflow records.
-
-Relevant actions, sources, results, and limitations are documented in
-the participant's [Activity Record](../activity-record/index.md), linked to the
-applicable Profile and Capability definitions.
+The complete [PA metadata](../examples/pa-profile.json) uses this same format.
+Deployment configuration supplies addresses, credentials, and delegated scopes;
+these are not portable Profile definitions. Tests SHALL exercise actual access,
+limits, failures, and expected results. Relevant actions are recorded in the
+[Activity Record](../activity-record/index.md).

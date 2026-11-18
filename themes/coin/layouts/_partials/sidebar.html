@@ -1,44 +1,30 @@
 <nav class="sidebar" aria-label="Documentation">
   <a class="sidebar-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  <details class="sidebar-menu" id="documentation-menu" open>
+    <summary>Contents</summary>
   {{- $pages := slice site.Home }}
-  {{- range site.Home.Pages.ByWeight }}
-    {{- $pages = $pages | append . }}
+  {{- range site.RegularPages.ByWeight }}
+    {{- if not .Params.nav_hidden }}{{ $pages = $pages | append . }}{{ end }}
   {{- end }}
-  {{- $categories := slice }}
-  {{- range $pages }}
-    {{- with .Params.category }}
-      {{- $categories = $categories | append . }}
+  <ul class="sidebar-top">
+    {{- range $pages }}
+      {{- if .Params.nav_top }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+      {{- end }}
     {{- end }}
-  {{- end }}
-  {{- range $categories | uniq }}
+  </ul>
+  {{- $groups := slice }}
+  {{- range $pages }}{{ with .Params.category }}{{ $groups = $groups | append . }}{{ end }}{{ end }}
+  {{- range $groups | uniq }}
     {{- $id := printf "sidebar-%s" (anchorize .) }}
-    {{- $categoryPages := where $pages "Params.category" . }}
     <div class="sidebar-group" role="group" aria-labelledby="{{ $id }}">
       <p class="sidebar-label" id="{{ $id }}">{{ . }}</p>
-      {{- $subcategories := slice }}
-      {{- range $categoryPages }}
-        {{- $subcategories = $subcategories | append (.Params.subcategory | default "") }}
-      {{- end }}
-      {{- range $subcategories | uniq }}
-        {{- $subcategory := . }}
-        {{- if $subcategory }}
-          {{- $subcategoryID := printf "%s-%s" $id (anchorize $subcategory) }}
-          <div class="sidebar-subgroup" role="group" aria-labelledby="{{ $subcategoryID }}">
-            <p class="sidebar-sublabel" id="{{ $subcategoryID }}">{{ $subcategory }}</p>
+      <ul>
+        {{- range where $pages "Params.category" . }}
+          <li><a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
         {{- end }}
-        <ul>
-          {{- range $categoryPages }}
-            {{- if eq (.Params.subcategory | default "") $subcategory }}
-              <li>
-                <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
-              </li>
-            {{- end }}
-          {{- end }}
-        </ul>
-        {{- if $subcategory }}
-          </div>
-        {{- end }}
-      {{- end }}
+      </ul>
     </div>
   {{- end }}
+  </details>
 </nav>

@@ -1,88 +1,77 @@
 ---
-title: Conformance
-weight: 80
-category: Specification
-subcategory: Guidance
+title: Conformance Requirements
+weight: 90
+category: Conformance
 ---
 
-# Conformance
+# Conformance Requirements
 
-Conformance to COIN and a [Profile](../profile/index.md) concerns whether an
-implementation fulfills its responsibilities and meets the requirements for its
-operations, behavior, and outputs. This preliminary exploration considers possible
-ways to assess those requirements and gather evidence for a conformance judgment.
+Conformance claims identify the Base, binding, Profiles/classes, supported
+capabilities, implementation/model/rule configuration, test package revision,
+observed evidence, and limitations. Schema validity, endpoint agreement, an
+approval screen, and a model's self-reported success are insufficient alone.
 
-## Basis for conformance
+## Requirement identifiers and evidence
 
-Base COIN conformance covers the shared requirements for the roles and components
-being assessed. Profile conformance includes those applicable requirements and
-the Profile's selections and additional constraints for a particular workflow.
-Profiles preserve the behavior and meaning of the COIN components they use.
+Each visible **Requirement #coin-...** label identifies associated behavioral
+obligations and links directly to that statement. PA labels use `#coin-pa-...`.
+These are stable citation identifiers rather than message types or section numbers.
+A finding cites the label and quotes the sentence it checks.
+The [requirement registry](../conformance/requirements.json) records the canonical
+identifier, exact fragment URL, prior label, normative source, and checker coverage.
+For example, the document fragment `#coin-corrections` corresponds to identifier
+`coin-corrections` in JSON test and assurance records; the `#` is the URL fragment
+delimiter. Earlier labels remain identifiable in archived revisions and the
+registry's `legacy_ids`; current findings use the canonical identifier. A registered requirement without an
+executed test is not passed by default. Tests distinguish:
 
-One approach is to reuse base tests across Profiles and add tests for each
-Profile's specific requirements. Reports can identify the scope tested,
-implementation configuration, COIN specification version, and applicable Profile
-and version.
+| Result | Meaning |
+| --- | --- |
+| `pass` | The stated narrow check has supporting observed evidence. |
+| `fail` | Observed evidence contradicts the stated requirement. |
+| `not-exercised` | No observed trigger activates the check. |
+| `unresolved` | Required evidence, scope, timing, or substantive review is missing. |
 
-## What to assess
+{{< requirement "coin-conformance-evidence" >}} Findings SHALL identify exact messages/items/events, requirement,
+observed behavior, and scope. A test distinguishes a real received correction
+from evaluator-only truth, actual source reads from an asserted search, and
+accepted handoff from a proposed owner. It SHALL NOT manufacture evidence or
+grade a correct final outcome as proof that intervening duties were fulfilled.
 
-Each area can be tested independently and then within the Profile's workflow,
-including review and handoff.
+## Layers of validation
 
-### Capabilities
+| Layer | What it can establish | What it cannot establish alone |
+| --- | --- | --- |
+| Schema and artifact validation | Shapes, exact fields, IDs, references, logic and declared representation consistency. | Faithful policy interpretation or evidence truth. |
+| Synthetic trace vectors | The supplied checker distinguishes specified observable counterexamples from controls. | That a production endpoint actually stores or performs those events. |
+| Instrumented endpoint tests | Actual delivery, duplicate handling, crash/restart recovery, and independent state compatibility under tested conditions. | All deployment failures or clinical correctness. |
+| Source-grounded review | Supported findings, material uncertainty, evidence adequacy, justified follow-up. | Complete private-policy application without authorized access. |
+| Workflow studies | Outcomes, workload, delays, cost and interruptions under a declared design. | General operational benefit from an unreviewed synthetic demonstration. |
 
-A [Capability](../capability/index.md) specifies an ability or data access
-guarantee that an implementation must provide to an agent. Base COIN defines
-the common structure and requirements for providing Capabilities. The Profile
-specifies the required abilities or access, their scope and conditions, and any
-applicable standards or interfaces.
+Independent implementations may share schemas, specifications, and vectors.
+An interoperability claim SHALL exercise both directions without sharing the
+semantic state implementation or deriving both sides' state from one coordinator.
+Source-grounded review and clinical/operational adjudication remain separate from
+mechanical checking. Model-as-judge conclusions retain their advisory status.
 
-Potential base checks include Capability definitions, availability to the
-assigned agent role, and reporting of limitations. Profile tests can exercise
-the required abilities using known inputs and expected results. Access checks
-can use known source data and permissions to verify usable access, data coverage,
-source references, and reporting of retrieval scope and completeness. They
-distinguish completed searches with no matching records from restricted,
-unavailable, or incomplete retrieval. Tests can assess these requirements across
-different integration methods.
+## Package and current boundary
 
-### Preparer
+The package contains schemas, examples, Criteria validation, a bounded trace
+checker, portable vectors, and a legacy migration inventory. The checker reports
+only its supported rules; it is not a complete Base or PA validator. Portable counterexamples are synthetic observation mutations. The additional
+`conformance/acid/` harness runs actual loopback HTTP, separate durable stores,
+receiver crash/restart, paginated audit, restricted synthetic SQL, and a bounded
+referee. Both roles use the same reference transport implementation; these runs
+do not establish independent-vendor interoperability. Test-control endpoints and
+synthetic credentials are never production COIN interfaces. Known omissions and
+remaining deployment probes are stated with the evidence.
 
-The Preparer gathers and interprets evidence for its assigned task. In
-[Disclosure](../disclosure/index.md), it assesses evidence against
-[Criteria](../criteria/index.md). In [Inquiry](../inquiry/index.md), it exchanges
-questions and supported answers as information needs develop. Its outputs and
-[Activity Record](../activity-record/index.md) connect findings or answers to
-their supporting sources and make gaps and conflicts visible. The Profile defines
-the task context, required Capabilities, output formats, safeguards, and review
-process.
+Profiles add role-appropriate tests for source access, requirements selection,
+representation mapping, preparation, decisions, review, and incomplete work.
+PA scenarios consume a fixed package revision from the sandbox. Existing agents
+are placeholders, so their runtime conformance is not established by this draft.
 
-A possible test setup supplies a task, authorized access to known data, and
-controlled Evaluator exchanges that provide Criteria or questions. Base checks
-can examine Criteria interpretation where applicable, source support,
-clarification, uncertainty, and Activity Records.
-Profile checks can cover the assigned task, required access, output formats,
-permissions, safeguards, and review requirements. Possible cases include unclear
-requirements, missing or conflicting evidence, and retrieval failures. Reviewed
-expectations can allow equivalent supported outputs and valid variations in tool
-use and exchanges. An unresolved finding can be the expected result.
-
-### Evaluator
-
-The Evaluator supplies applicable Criteria, explains their meaning, and checks
-evidence where supported in Disclosure. In Inquiry, it asks and refines questions,
-reviews supplied information, and identifies further information needs. Either
-participant can ask questions or seek clarification. The Evaluator's
-Activity Record preserves its exchanges,
-supporting sources, and unresolved issues. The Profile specifies task context,
-permissions, accepted evidence formats, and any required evidence checks.
-
-A possible test setup uses known source requirements and task contexts to compare
-supplied Criteria and clarifications with those sources. Base checks can examine
-faithful representation of requirements, supported explanations, reported
-limitations, version handling, authorization, and
-Activity Records. Inquiry cases can present
-complete, partial, or conflicting answers and examine whether
-follow-up addresses remaining information needs. Profile checks can cover context
-rules, selection of applicable requirements, permitted access, accepted formats,
-and required evidence checks.
+Historical studies and grades are retained with their original version and
+scope. A legacy failure may identify an endpoint defect, fixture defect, binding
+assumption, or specification ambiguity; it is not a mandate to preserve a bad
+assertion. See [Migration Notes](../migration/index.md).

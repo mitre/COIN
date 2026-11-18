@@ -5,7 +5,7 @@ theme = 'coin'
 disableKinds = ['taxonomy', 'term', 'RSS']
 
 [params]
-  notice = 'This is an early proposal for community discussion, with the specification still being developed. To share feedback, ask questions, or get involved, contact [coin@mitre.org](mailto:coin@mitre.org).'
+  notice = 'Unified working draft (`unified-draft-4`) for review. See the [migration and validation scope](/migration/). Earlier publication and experimental results do not establish conformance to this revision.'
 
 [markup.goldmark.renderHooks.link]
   useEmbedded = 'always'

@@ -1,10 +1,5 @@
 {
-  "id": "hypothetical-home-monitor-training",
-  "metadata": {
-    "version": "draft",
-    "title": "Hypothetical quality measure: home monitor training",
-    "source": "Original illustrative scenario created for the COIN proposal. Not a validated clinical measure. The enrollment period, time windows, device models, codes, and code-system URI are invented for this example."
-  },
+  "id": "urn:coin:criteria:hypothetical-home-monitor-training",
   "criteria": [
     {
       "id": "program-enrollment",
@@ -101,31 +96,53 @@
       "id": "remote-training",
       "description": "The remote pathway requires a coaching call and a subsequent practice upload linked to that same call and device.",
       "operator": "all",
-      "operands": ["coaching-call", "practice-upload"]
+      "operands": [
+        "coaching-call",
+        "practice-upload"
+      ]
     },
     {
       "id": "training-confirmed",
       "description": "Either an observed demonstration or the complete remote pathway establishes training confirmation in this hypothetical example.",
       "operator": "any",
-      "operands": ["observed-demonstration", "remote-training"]
+      "operands": [
+        "observed-demonstration",
+        "remote-training"
+      ]
     },
     {
       "id": "initial-population",
       "description": "Program episodes with a documented enrollment in the illustrative reporting period.",
       "operator": "all",
-      "operands": ["program-enrollment"]
+      "operands": [
+        "program-enrollment"
+      ]
     },
     {
       "id": "denominator",
       "description": "Episodes in the initial population with timely documented receipt of a supported monitor. Count each episode once.",
       "operator": "all",
-      "operands": ["initial-population", "monitor-received"]
+      "operands": [
+        "initial-population",
+        "monitor-received"
+      ]
     },
     {
       "id": "numerator",
       "description": "Denominator episodes with confirmed training. Count each episode once even if both training pathways are satisfied.",
       "operator": "all",
-      "operands": ["denominator", "training-confirmed"]
+      "operands": [
+        "denominator",
+        "training-confirmed"
+      ]
+    }
+  ],
+  "kind": "criteria",
+  "version": "unified-draft-4",
+  "title": "Hypothetical quality measure: home monitor training",
+  "sources": [
+    {
+      "origin": "Original illustrative scenario created for the COIN proposal. Not a validated clinical measure. The enrollment period, time windows, device models, codes, and code-system URI are invented for this example."
     }
   ]
 }

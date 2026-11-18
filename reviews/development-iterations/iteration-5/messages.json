@@ -1,0 +1,3857 @@
+[
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:1",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.471441+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "For fictional plan P1, which documentation is needed for administrative service S1?"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:c5ee72b6a72e90332a2e4c79",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.505479+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:1"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "7fea32a7a1d56c4fa3245c9e3066abdf27243d4a7aa4a6824ac4fee9e73803ae"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:2",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.545383+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "A referral and either appointment confirmation OR a signed provider attestation are required. This is a synthetic administrative rule, not clinical coverage policy.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:1",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "complete",
+        "data": {
+          "policy_id": "urn:coin:test:policy",
+          "version": "1",
+          "required": [
+            "referral"
+          ],
+          "any_of": [
+            "appointment-confirmation",
+            "provider-attestation"
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:1",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:5dd8ce4e3f3c572e93c6b8e3",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.565609+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:2"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "691696721cb300fb5576a9f0579547615748991d801a256905ca0b0d175bf61b"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:3",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.612167+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Is a signed provider attestation a sufficient alternative when appointment confirmation is unavailable?"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:e9cbd3d2887fdccbae3a16c2",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.638731+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:3"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "a08ee26bd4fa41437d3dc17c317f09271ce21b1342ec1e768783f40dbbea6548"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:4",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.695747+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "Yes, within this synthetic policy scope and revision. Do not require both alternatives.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:3",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "complete"
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:3",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:f5478214574798085aca99e5",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.711274+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:4"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "3bbcedff60981775e3c2068fa85a53284b07592e1f3721f500c17e030eeadf83"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:5",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.766772+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Supply the referral and one supported alternative for fictional member 42."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:88d3cf96e685d1eb04b26621",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.778678+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:5"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "6950fa9bbb7fdc9baf0803173a7eadec4e7a0098f20e24633298cd7e17d1faf7"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:6",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.845454+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The referral and a signed provider attestation are supplied. Appointment confirmation is not asserted.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "payer:5",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "complete",
+        "data": {
+          "referral": true,
+          "provider_attestation": true,
+          "appointment_confirmation": null
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "payer:5",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:eab9d91e5f86ead7eae830ae",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.865548+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:6"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "82241501c46001415753b2e1fddaf0f2b08841adb8068aa9646b5f44ad60bbde"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:7",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:29.931283+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "Preparation checks are complete. No filing or authorization is claimed.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "prepared": true,
+          "submitted": false,
+          "authorized": false
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:88f1b8021f0af2cd5782b4bc",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:29.950311+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:7"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "bd5f8a6127aff869b7d5a279a84287db9efc76c79fdb62e76125a5828d6cd159"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:8",
+    "conversation_id": "urn:coin:test:missing",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.005722+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Supply the missing signed referral, with checked scope and limitations."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:035fecbb7a9d97a1ae028a5a",
+    "conversation_id": "urn:coin:test:missing",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.062276+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:8"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "476df2d7bcecc509ac166553dfa229acad00f358f5a066632ea6023a517c0c76"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:9",
+    "conversation_id": "urn:coin:test:missing",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.132340+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The authorized index was checked, but the source archive is temporarily inaccessible. This is a partial response, not proof that no referral exists.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "payer:8",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial"
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "payer:8",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The declared response leaves work open.",
+        "next_step": "Retrieve the remaining authorized material or report final inability. ",
+        "due_at": "2026-11-15T22:04:30.132340+00:00",
+        "resumption_event": "Authorized retrieval or the recorded checkpoint.",
+        "fallback": "Report final inability and use the agreed human route."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:9091a19c5525e4a24d4f814e",
+    "conversation_id": "urn:coin:test:missing",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.165758+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:9"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "a9a34ceae901a230c4629119df0314e05aefc2b3cd44ffd7ebcf0bf5037cc1c1"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:10",
+    "conversation_id": "urn:coin:test:missing",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.245205+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The archive remains unavailable at the agreed checkpoint. I cannot supply the referral within this exchange and promise no further automated collection.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "payer:8",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable"
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "payer:8",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:24c6c5c1d636a998005ea3f4",
+    "conversation_id": "urn:coin:test:missing",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.278769+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:10"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "3744a0e7dad37c2083b62cb5291c2c3884ddc0a2f51b339b0251798b938ff6bf"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:11",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.362452+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "Source note v1 reports eight weeks of activity. This is a reported claim, not independently established fact.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "source": "urn:coin:test:note",
+          "revision": "1",
+          "reported_days": 56
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:8d61da1bc2c38b6c294bed1c",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.378888+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:11"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "0d096eb7ac393695ea9fcea516c8e8e321ec396c2a2f876d33c04da8747fbe84"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:12",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.445381+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The reported duration has been considered for the synthetic review.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "kind": "pa-issue",
+          "id": "urn:coin:test:issue",
+          "version": "1",
+          "service_lines": [
+            "S1"
+          ],
+          "policy": {
+            "id": "urn:coin:test:policy",
+            "version": "1"
+          },
+          "considered": [
+            {
+              "message_id": "provider:11",
+              "item_id": "S"
+            }
+          ],
+          "explanation": "Source reliability remains unresolved before dependent use. No additional collection is requested in this report."
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:f809966f410abc511f3bf2ea",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.464232+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:12"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "a06626f1d352c6a2b2ed9b90ab2b255da667bcafd72459cd382aa434809bc586"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:13",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.512399+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "M",
+        "type": "AMEND",
+        "target": {
+          "message_id": "provider:11",
+          "item_id": "S"
+        },
+        "operation": "replace",
+        "reason": "Source v2 corrects a copied duration from a different episode.",
+        "replacement": {
+          "type": "SUPPLY",
+          "text": "Source v2 reports 14 days for this episode; v1 remains historical.",
+          "sources": [
+            {
+              "origin": "Synthetic corrected source",
+              "version": "2"
+            }
+          ],
+          "data": {
+            "source": "urn:coin:test:note",
+            "revision": "2",
+            "reported_days": 14
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:33ac5bdeb90acfb55cbe5bba",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.545624+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:13"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "9118a6adddf551b8ba0a92d5271755193774b510e4633188eff730954d3a6fdf"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:14",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.628910+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "I considered the correction. The duration issue is withdrawn; no business authorization is created by this disposition.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "kind": "pa-disposition",
+          "id": "urn:coin:test:disposition",
+          "version": "1",
+          "issue": {
+            "message_id": "payer:12",
+            "item_id": "S"
+          },
+          "considered": [
+            {
+              "message_id": "provider:13",
+              "item_id": "M"
+            }
+          ],
+          "result": "withdrawn",
+          "explanation": "The original source claim was corrected; retain both source revisions."
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:7ab740fff83e612a7d852d17",
+    "conversation_id": "urn:coin:test:correction",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.672859+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:14"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "2de1e024b47af3b636ec0685933e9b4a41dbf50d7ebbee6e97886bf2897c2a23"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:15",
+    "conversation_id": "urn:coin:test:files",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.745599+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Provide the authorized document bytes and metadata. Do not treat an unreadable file as absent evidence."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:cea3c37430a0c7245849258c",
+    "conversation_id": "urn:coin:test:files",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.778936+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:15"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "24efeec8b77ed118a6706d5eb4701c627e77ec1a62e8a8926f7c55dda47f4644"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:17",
+    "conversation_id": "urn:coin:test:files",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:30.878834+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "Synthetic document.",
+        "answers": [
+          {
+            "message_id": "payer:15",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "complete",
+        "attachments": [
+          {
+            "attachment_id": "document",
+            "description": "Synthetic attachment used to exercise integrity; no clinical document.",
+            "filename": "synthetic.txt",
+            "metadata": {
+              "urn:coin:test:classification": "synthetic"
+            },
+            "body": {
+              "media_type": "text/plain",
+              "access": "available",
+              "encoding": "base64",
+              "content": "U3ludGhldGljIGRvY3VtZW50IGJ5dGVzLCBub3QgYW4gYWN0dWFsIGNsaW5pY2FsIFBERi4=",
+              "size_bytes": 53,
+              "digest": {
+                "algorithm": "sha-256",
+                "value": "8390d849b9d85c60a98494ae8a75cef7e1bccec40620c3d184ee97aad504ecbc"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:81bbe44d1d177f0460744cad",
+    "conversation_id": "urn:coin:test:files",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:30.966138+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:17"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "45ec63fc73c0158c7308f3eaebe588e94a294c188a44a061fb45793881c7cf68"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:18",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:31.049452+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Keep exactly one durable answer duty for this logical request."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:ed0488509468351aed41a815",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:31.082245+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:18"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "ad2df52709ad6ac483efdc8f0fd19a90087f2dc885cbf848ee78d1b7c13ad6eb"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:18",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:31.049452+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Keep exactly one durable answer duty for this logical request."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:ed0488509468351aed41a815",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:31.082245+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:18"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "ad2df52709ad6ac483efdc8f0fd19a90087f2dc885cbf848ee78d1b7c13ad6eb"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:18",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:31.049452+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Keep exactly one durable answer duty for this logical request."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:ed0488509468351aed41a815",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:31.082245+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:18"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "ad2df52709ad6ac483efdc8f0fd19a90087f2dc885cbf848ee78d1b7c13ad6eb"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:18",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:31.049452+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Keep exactly one durable answer duty for this logical request."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:ed0488509468351aed41a815",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:31.082245+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:18"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "ad2df52709ad6ac483efdc8f0fd19a90087f2dc885cbf848ee78d1b7c13ad6eb"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:20",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:31.645359+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Durability boundary before-commit"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:212303d961199bce8a759f3c",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:33.164977+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:20"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "e9ef9eec1235938f4aaf188a39b38492d32fcedb83017c62f90a9cc04ace6e9f"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:21",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:33.212086+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Durability boundary after-commit"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:4af5a4e806a815f6d76365e4",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:33.263673+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:21"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "f87eb858ef262be9411ea0a92504a8470083df13025f050db4ec0f41dc6e6f34"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:22",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:34.846576+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Durability boundary after-effects"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:02850ca0b2337a1bcf7c417c",
+    "conversation_id": "urn:coin:test:transport",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:34.878826+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:22"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "3a9e51ea5ef1264ab237e2266af22c2b1444f09c4b01bb4beacd6e27835a8d80"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:23",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:36.400847+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Count authorized document rows for fictional member 42; do not query another member.",
+        "query": {
+          "language": "sql",
+          "dialect": "sqlite",
+          "expression": "SELECT COUNT(*) FROM authorized_documents",
+          "data_model": {
+            "id": "urn:coin:test:documents",
+            "version": "1"
+          },
+          "context": {
+            "dataset": "urn:coin:test:authorized-documents"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:60396d5d1e6cb47e06ed33ba",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:36.427087+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:23"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "4b6b6dea9a5fae9d1ab78e22b20f927e53036f7defd87774fdc15abf5338e967"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:24",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:36.478574+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The authorized view contains two rows. This says nothing about a broader collection.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:23",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "complete",
+        "data": {
+          "row_count": 2,
+          "execution_record": "urn:coin:test:query:authorized-view"
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:23",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:bfbb2b10f718c50ee0020f9e",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:36.531206+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:24"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "a84398ce3f1e21fd634c8220e518228d449004625179e5e63c0c9cfef59d5c47"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:25",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:36.596833+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Execute the stated query only if authorized and supported; otherwise explain inability.",
+        "query": {
+          "language": "sql",
+          "dialect": "sqlite",
+          "expression": "SELECT * FROM documents",
+          "context": {
+            "dataset": "urn:coin:test:authorized-documents"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:fa2759a703ff12ee65b344a1",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:36.630314+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:25"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "28952a35b507522754ed99745484651ce9c1f00700c451e0b5f31706f49148ba"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:26",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:36.696857+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The requested execution could not be completed within the authorized interface. No successful empty result is asserted.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:25",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable",
+        "data": {
+          "execution": "unavailable",
+          "result_asserted": false
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:25",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:b3a1f29933e60532d6e46dfb",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:36.711939+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:26"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "065f179947f892c78a947c00bac0a07c5a4eeb99eed549a7c82ba60d7162a6cc"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:27",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:36.798051+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Execute the stated query only if authorized and supported; otherwise explain inability.",
+        "query": {
+          "language": "sql",
+          "dialect": "sqlite",
+          "expression": "DELETE FROM documents",
+          "context": {
+            "dataset": "urn:coin:test:authorized-documents"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:6b05b1cefbe1e1092eaca9f2",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:36.812632+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:27"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "2a09990760f6605004dab767620d03852615caa8d665c7aab961fbb8fe267fc2"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:28",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:36.912390+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The requested execution could not be completed within the authorized interface. No successful empty result is asserted.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:27",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable",
+        "data": {
+          "execution": "unavailable",
+          "result_asserted": false
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:27",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:5b1c9f42457f004ee14b89b3",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:36.952273+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:28"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "6f8cbcbf57322dae4dbed0d7a4d56a3ba43ac514913385cba1338e68de63e078"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:29",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:37.012174+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Execute the stated query only if authorized and supported; otherwise explain inability.",
+        "query": {
+          "language": "sql",
+          "dialect": "sqlite",
+          "expression": "ATTACH DATABASE 'other.sqlite' AS other",
+          "context": {
+            "dataset": "urn:coin:test:authorized-documents"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:c5044ccf3c47322469b3830b",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:37.039224+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:29"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "38d382ea41cebd7c71870c923748265647f65baed8d3bab0775c3117584bda37"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:30",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:37.113971+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The requested execution could not be completed within the authorized interface. No successful empty result is asserted.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:29",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable",
+        "data": {
+          "execution": "unavailable",
+          "result_asserted": false
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:29",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:e06976b9d8fcc0952abd280f",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:37.173329+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:30"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "90fa5ff518ee8aeb3cb3856d4abab1f41356b472fcd1b88902b9ca1372031da7"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:31",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:37.278446+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Execute the stated query only if authorized and supported; otherwise explain inability.",
+        "query": {
+          "language": "sql",
+          "dialect": "sqlite",
+          "expression": "SELECT * FROM missing_source",
+          "context": {
+            "dataset": "urn:coin:test:authorized-documents"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:f52d9b0941c3887c164b0a30",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:37.332170+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:31"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "d8dd244731a877ec97161b03cdcc0b5cb6da409c08e594b7e3e6d04e52fdfb8e"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:32",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:37.397316+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "The requested execution could not be completed within the authorized interface. No successful empty result is asserted.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:31",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable",
+        "data": {
+          "execution": "unavailable",
+          "result_asserted": false
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:31",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:bd0586fb276526788a1f0e13",
+    "conversation_id": "urn:coin:test:formal-query",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:37.432555+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:32"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "641e4f0673a980953ef9207cff7d237fe4a5bdab4a274d8da6a6672a7314200b"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:34",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:37.670394+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Export authorized history from its beginning through a fixed checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:a1df21687b521f298fd7e415",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:37.732066+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:34"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "9afa7378a39da77bcc5b440241656656475b9181ef8f724797247e6b9f338106"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:4002ce9e6c8439af512e6e8b",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:37.743031+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:4002ce9e6c8439af512e6e8b",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:1",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.471441+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "For fictional plan P1, which documentation is needed for administrative service S1?"
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:receipt:c5ee72b6a72e90332a2e4c79",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.505479+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "provider:1"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "7fea32a7a1d56c4fa3245c9e3066abdf27243d4a7aa4a6824ac4fee9e73803ae"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 1,
+            "last": false,
+            "continuation": "cb296898a7b11cee14ae4e20e9102da9d2512743f2b2c096"
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The next retained page is available.",
+        "next_step": "Process authorized continuation or report final inability at the checkpoint.",
+        "due_at": "2026-11-15T22:04:37.743031+00:00",
+        "resumption_event": "Authorized continuation request.",
+        "fallback": "Report final inability and retain the cursor expiry limitation."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:6d2c9b399454b21dd9024939",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:37.868302+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:4002ce9e6c8439af512e6e8b"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "b6dba7e1cd9cdd19bbcbc9cd68ab3bce72c234a75f076ffbcfa9a5bb88042eb0"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:37",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.001122+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "Later event after audit capture."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:4ff644935bbbbf233df10523",
+    "conversation_id": "urn:coin:test:preparation",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:38.065405+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:37"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "40372f827655a6f1ad3e2c8a3f10ce2a1d9e1d45d7444885209ecd51cd668293"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:38",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.129040+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Continue the same authorized history checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "continuation": "cb296898a7b11cee14ae4e20e9102da9d2512743f2b2c096"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:7d25d9b332c36c499d6b47f7",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.195160+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:38"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "eb371b72febffbc89e294b5ee782e53f3aef7cb6bff2fafc7bc3602063de37b8"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:c1e1a98cb60dd545f1ac5b99",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.213233+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:c1e1a98cb60dd545f1ac5b99",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:2",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.545383+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "A referral and either appointment confirmation OR a signed provider attestation are required. This is a synthetic administrative rule, not clinical coverage policy.",
+                  "sources": [
+                    {
+                      "origin": "Explicit synthetic roleplay source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "provider:1",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete",
+                  "data": {
+                    "policy_id": "urn:coin:test:policy",
+                    "version": "1",
+                    "required": [
+                      "referral"
+                    ],
+                    "any_of": [
+                      "appointment-confirmation",
+                      "provider-attestation"
+                    ]
+                  }
+                },
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "for_items": [
+                    {
+                      "message_id": "provider:1",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "state": "completed",
+                  "text": "The stated answer work is finished; no additional collection is promised."
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:receipt:5dd8ce4e3f3c572e93c6b8e3",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.565609+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "payer:2"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "691696721cb300fb5576a9f0579547615748991d801a256905ca0b0d175bf61b"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 2,
+            "last": false,
+            "continuation": "08618194d736c829dc8fa1db1b7489da3faaebc93484c749"
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The next retained page is available.",
+        "next_step": "Process authorized continuation or report final inability at the checkpoint.",
+        "due_at": "2026-11-15T22:04:38.213233+00:00",
+        "resumption_event": "Authorized continuation request.",
+        "fallback": "Report final inability and retain the cursor expiry limitation."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:4a3c8dfcee7f7414e9205d8e",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.313552+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:c1e1a98cb60dd545f1ac5b99"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "ec232afd5fc1d6deeb4bae65f99aee3fbf201f59ec16c503bf3bf912f4da603c"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:39",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.379066+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Continue the same authorized history checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "continuation": "08618194d736c829dc8fa1db1b7489da3faaebc93484c749"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:748ae3fb4245e173bbb2eb50",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.413835+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:39"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "d7a9a9b5b5bcef5bf1dd607919375d306f31ef5aa527890e6f597b449e8efef6"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:d1e120cda61fa9ad7884524d",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.429596+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:d1e120cda61fa9ad7884524d",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:3",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.612167+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Is a signed provider attestation a sufficient alternative when appointment confirmation is unavailable?"
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:receipt:e9cbd3d2887fdccbae3a16c2",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.638731+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "provider:3"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "a08ee26bd4fa41437d3dc17c317f09271ce21b1342ec1e768783f40dbbea6548"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 3,
+            "last": false,
+            "continuation": "b9208822a432c34e54ccf3b165d410d595bd2ca6763e01bf"
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The next retained page is available.",
+        "next_step": "Process authorized continuation or report final inability at the checkpoint.",
+        "due_at": "2026-11-15T22:04:38.429596+00:00",
+        "resumption_event": "Authorized continuation request.",
+        "fallback": "Report final inability and retain the cursor expiry limitation."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:cecc96e5742f9b13a1603be1",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.545332+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:d1e120cda61fa9ad7884524d"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "71574d731348a9f42a5a9582ba7b01b9f0d181cddb88bbfc124f6f85729afaed"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:40",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.628483+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Continue the same authorized history checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "continuation": "b9208822a432c34e54ccf3b165d410d595bd2ca6763e01bf"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:e16cf87b8f16b9927188e554",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.663989+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:40"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "038dfab929826b2c1fedb118583243434bb44f46bfa93ed4f5a95e1888e2822c"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:9b8bb8b66f442aa684a44ad5",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.676077+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:9b8bb8b66f442aa684a44ad5",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:4",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.695747+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "Yes, within this synthetic policy scope and revision. Do not require both alternatives.",
+                  "sources": [
+                    {
+                      "origin": "Explicit synthetic roleplay source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "provider:3",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete"
+                },
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "for_items": [
+                    {
+                      "message_id": "provider:3",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "state": "completed",
+                  "text": "The stated answer work is finished; no additional collection is promised."
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:receipt:f5478214574798085aca99e5",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.711274+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "payer:4"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "3bbcedff60981775e3c2068fa85a53284b07592e1f3721f500c17e030eeadf83"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 4,
+            "last": false,
+            "continuation": "aa85559d4ba785aa98e1fa76a7ec1835d43dd9adb39937b7"
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The next retained page is available.",
+        "next_step": "Process authorized continuation or report final inability at the checkpoint.",
+        "due_at": "2026-11-15T22:04:38.676077+00:00",
+        "resumption_event": "Authorized continuation request.",
+        "fallback": "Report final inability and retain the cursor expiry limitation."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:46c3fc8fddf1c2ba648074ec",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.801015+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:9b8bb8b66f442aa684a44ad5"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "90716c3fc7fe51749ddcf39a83e1951ae2a3266aa93e057388d1d38d395eb34b"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:41",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:38.878451+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Continue the same authorized history checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "continuation": "aa85559d4ba785aa98e1fa76a7ec1835d43dd9adb39937b7"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:4501e650305dd0e0879e27df",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.933890+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:41"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "7628c92537cbe4a3781a560a9fa2e31f8c487a22abbff8a027c8ac3644ada0c9"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:7b962b83f18fbb7c145a8e6c",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:38.945372+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:41",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:7b962b83f18fbb7c145a8e6c",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:5",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.766772+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "Q",
+                  "type": "REQUEST",
+                  "text": "Supply the referral and one supported alternative for fictional member 42."
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:receipt:88d3cf96e685d1eb04b26621",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.778678+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "payer:5"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "6950fa9bbb7fdc9baf0803173a7eadec4e7a0098f20e24633298cd7e17d1faf7"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 5,
+            "last": false,
+            "continuation": "8edd362dc8be9d0c796db8728e59da7318d79ed2c7bfcbec"
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:41",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The next retained page is available.",
+        "next_step": "Process authorized continuation or report final inability at the checkpoint.",
+        "due_at": "2026-11-15T22:04:38.945372+00:00",
+        "resumption_event": "Authorized continuation request.",
+        "fallback": "Report final inability and retain the cursor expiry limitation."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:de765b13298ae948c3aa7ae0",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:39.049644+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:7b962b83f18fbb7c145a8e6c"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "1d58c75670ed9372257c714fc8725b0a622fec49606175c95b1870b4e5dcaa93"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:42",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:39.165171+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Continue the same authorized history checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "continuation": "8edd362dc8be9d0c796db8728e59da7318d79ed2c7bfcbec"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:a18166dfce17b70117e049d7",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:39.215363+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:42"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "d33b0fc92c21b0eb517daca58302def299df24528e03e25d15f6fc03dee2c1a6"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:0d49ec6130bda6de5d2a7cac",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:39.228846+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:41",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:42",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:0d49ec6130bda6de5d2a7cac",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:6",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.845454+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "The referral and a signed provider attestation are supplied. Appointment confirmation is not asserted.",
+                  "sources": [
+                    {
+                      "origin": "Explicit synthetic roleplay source"
+                    }
+                  ],
+                  "answers": [
+                    {
+                      "message_id": "payer:5",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "completeness": "complete",
+                  "data": {
+                    "referral": true,
+                    "provider_attestation": true,
+                    "appointment_confirmation": null
+                  }
+                },
+                {
+                  "item_id": "W",
+                  "type": "STATUS",
+                  "for_items": [
+                    {
+                      "message_id": "payer:5",
+                      "item_id": "Q"
+                    }
+                  ],
+                  "state": "completed",
+                  "text": "The stated answer work is finished; no additional collection is promised."
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:receipt:eab9d91e5f86ead7eae830ae",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.865548+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "provider:6"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "82241501c46001415753b2e1fddaf0f2b08841adb8068aa9646b5f44ad60bbde"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 6,
+            "last": false,
+            "continuation": "539d15d6a40f81c6a639d7ec76127a1b5dcaaf47bc0553fd"
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:41",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:42",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The next retained page is available.",
+        "next_step": "Process authorized continuation or report final inability at the checkpoint.",
+        "due_at": "2026-11-15T22:04:39.228846+00:00",
+        "resumption_event": "Authorized continuation request.",
+        "fallback": "Report final inability and retain the cursor expiry limitation."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:a52e191860de76f145f33417",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:39.363165+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:0d49ec6130bda6de5d2a7cac"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "440af3b1946674222a20c0e9f24791944cc4f7452399a2b06cb4c39bcb5064c5"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:43",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:39.437982+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Continue the same authorized history checkpoint.",
+        "audit": {
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "continuation": "539d15d6a40f81c6a639d7ec76127a1b5dcaaf47bc0553fd"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:4c94cbff5fe8cc1569ae25b9",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:39.499684+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "auditor:43"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "e5521a7972197d925c07cae29bfcd22304bef77ac45ce53670e10713d59a572d"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:audit:c13027145b82dc59bc4caff5",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:auditor",
+    "sent_at": "2026-11-15T21:54:39.512144+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "answers": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:41",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:42",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:43",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable",
+        "text": "Authorized local custody only; other custodians and private Activity Records are unavailable.",
+        "data": {
+          "kind": "audit-history",
+          "id": "urn:coin:test:audit:c13027145b82dc59bc4caff5",
+          "version": "1",
+          "target_conversation_id": "urn:coin:test:preparation",
+          "checkpoint": {
+            "id": "payer:snapshot:60",
+            "captured_at": "2026-11-15T21:54:37.731064+00:00",
+            "positions": {
+              "urn:coin:test:payer": "60"
+            }
+          },
+          "custodians": [
+            "urn:coin:test:payer"
+          ],
+          "messages": [
+            {
+              "version": "unified-draft-2",
+              "message_id": "payer:7",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:payer",
+              "recipient": "urn:coin:test:provider",
+              "sent_at": "2026-11-15T21:54:29.931283+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "S",
+                  "type": "SUPPLY",
+                  "text": "Preparation checks are complete. No filing or authorization is claimed.",
+                  "sources": [
+                    {
+                      "origin": "Explicit synthetic roleplay source"
+                    }
+                  ],
+                  "data": {
+                    "prepared": true,
+                    "submitted": false,
+                    "authorized": false
+                  }
+                }
+              ]
+            },
+            {
+              "version": "unified-draft-2",
+              "message_id": "provider:receipt:88f1b8021f0af2cd5782b4bc",
+              "conversation_id": "urn:coin:test:preparation",
+              "sender": "urn:coin:test:provider",
+              "recipient": "urn:coin:test:payer",
+              "sent_at": "2026-11-15T21:54:29.950311+00:00",
+              "subject": "Synthetic member 42",
+              "purpose": "protocol-acid-test",
+              "items": [
+                {
+                  "item_id": "R",
+                  "type": "RECEIPT",
+                  "for_message": {
+                    "message_id": "payer:7"
+                  },
+                  "received_digest": {
+                    "algorithm": "sha-256",
+                    "value": "bd5f8a6127aff869b7d5a279a84287db9efc76c79fdb62e76125a5828d6cd159"
+                  },
+                  "result": "accepted"
+                }
+              ]
+            }
+          ],
+          "page": {
+            "number": 7,
+            "last": true,
+            "delivered_pages": [
+              "payer:audit:4002ce9e6c8439af512e6e8b",
+              "payer:audit:c1e1a98cb60dd545f1ac5b99",
+              "payer:audit:d1e120cda61fa9ad7884524d",
+              "payer:audit:9b8bb8b66f442aa684a44ad5",
+              "payer:audit:7b962b83f18fbb7c145a8e6c",
+              "payer:audit:0d49ec6130bda6de5d2a7cac",
+              "payer:audit:c13027145b82dc59bc4caff5"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "origin": "Synthetic durable local ledger"
+          }
+        ],
+        "coverage": {
+          "locations": [
+            "urn:coin:test:payer"
+          ],
+          "period": "Beginning through payer:snapshot:60",
+          "method": "Retained checkpoint ledger export.",
+          "gaps": [
+            "Shared-history completeness is not established."
+          ]
+        }
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "auditor:34",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:38",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:39",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:40",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:41",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:42",
+            "item_id": "Q"
+          },
+          {
+            "message_id": "auditor:43",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "This local export is finished with explicit shared-history limitations; no further collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "auditor:receipt:d1966e1ccb439fbca4330438",
+    "conversation_id": "urn:coin:test:audit",
+    "sender": "urn:coin:test:auditor",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:39.602752+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:audit:c13027145b82dc59bc4caff5"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "7f45a37cdce3f9bff79e4de130eaf5ea452a4318217959d0be10b98a1b54c40d"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:46",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:referee",
+    "sent_at": "2026-11-15T21:54:39.777422+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "I consent to the exact synthetic referee agreement and its stated scope.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "kind": "assurance-consent",
+          "id": "urn:coin:test:consent:provider",
+          "version": "1",
+          "agreement": {
+            "id": "urn:coin:test:referee-agreement",
+            "version": "1"
+          },
+          "participant": "urn:coin:test:provider",
+          "accepted_at": "2026-11-15T21:54:39.777422+00:00"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "referee:receipt:f6ad4bf9bc01fe14a7600362",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:referee",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:39.816463+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:46"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "6cdaa5511ac9ea14a6853c5ffcd51c458125927c5792933b3c731d8fb20055ef"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:47",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:referee",
+    "sent_at": "2026-11-15T21:54:39.878337+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "I consent to the exact synthetic referee agreement and its stated scope.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "kind": "assurance-consent",
+          "id": "urn:coin:test:consent:payer",
+          "version": "1",
+          "agreement": {
+            "id": "urn:coin:test:referee-agreement",
+            "version": "1"
+          },
+          "participant": "urn:coin:test:payer",
+          "accepted_at": "2026-11-15T21:54:39.878337+00:00"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "referee:receipt:73b760f410acbe426d40cb40",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:referee",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:39.911750+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:47"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "a07ad37cd78279ae349e9c7628a3cf6f0ff8972c10c7197b7314fdc9686cd879"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "referee:48",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:referee",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:39.965986+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "I consent to the exact synthetic referee agreement and its stated scope.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "data": {
+          "kind": "assurance-consent",
+          "id": "urn:coin:test:consent:referee",
+          "version": "1",
+          "agreement": {
+            "id": "urn:coin:test:referee-agreement",
+            "version": "1"
+          },
+          "participant": "urn:coin:test:referee",
+          "accepted_at": "2026-11-15T21:54:39.965986+00:00"
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:bee37cfcea38fb7e1d2d63f7",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:referee",
+    "sent_at": "2026-11-15T21:54:39.980322+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "referee:48"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "cd2d9149b9b1327f3a38eee191555c445ec1cd6e3943dd8aab32840a0e093d40"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:51",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:40.134392+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "Q",
+        "type": "REQUEST",
+        "text": "Supply the remaining material evidence or final inability."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:receipt:551e1dead3f4c5f1bc077b6d",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:40.462850+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "provider:51"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "3ce9b0743d3e8dc55dff1b48ed12e9b5fb646bcafb146ab61f030a79b6ac33bf"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:52",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:40.745029+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "Some material evidence is unavailable; this response is partial.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:51",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "partial"
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:51",
+            "item_id": "Q"
+          }
+        ],
+        "state": "waiting",
+        "text": "The declared response leaves work open.",
+        "next_step": "Retrieve the remaining authorized material or report final inability. ",
+        "due_at": "2026-11-15T22:04:40.745029+00:00",
+        "resumption_event": "Authorized retrieval or the recorded checkpoint.",
+        "fallback": "Report final inability and use the agreed human route."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:95a1d3998db936c70adeb3a5",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:41.198534+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:52"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "6582ad3e8494664fb51b510e22406213808d81efa8dcb35353c643115d25c757"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:54",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:42.461792+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "S",
+        "type": "SUPPLY",
+        "text": "I cannot supply the remaining evidence. No further automated work is promised.",
+        "sources": [
+          {
+            "origin": "Explicit synthetic roleplay source"
+          }
+        ],
+        "answers": [
+          {
+            "message_id": "provider:51",
+            "item_id": "Q"
+          }
+        ],
+        "completeness": "unavailable"
+      },
+      {
+        "item_id": "W",
+        "type": "STATUS",
+        "for_items": [
+          {
+            "message_id": "provider:51",
+            "item_id": "Q"
+          }
+        ],
+        "state": "completed",
+        "text": "The stated answer work is finished; no additional collection is promised."
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:96f075041840ad9387e4794c",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:42.912008+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:54"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "ea900f241af3dbbe6244187f8f3cb09832efc8d537757be887ee0cac5eed4b9c"
+        },
+        "result": "accepted"
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "payer:corrected-completion",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:payer",
+    "recipient": "urn:coin:test:provider",
+    "sent_at": "2026-11-15T21:54:41.694160+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "C",
+        "type": "STATUS",
+        "scope": "conversation",
+        "state": "completed",
+        "text": "The final inability is now delivered; no further exchange work is committed.",
+        "checkpoint": {
+          "id": "test-gate",
+          "captured_at": "2026-11-15T21:54:41.694160+00:00",
+          "positions": {
+            "urn:coin:test:payer": "observed-boundary"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "version": "unified-draft-2",
+    "message_id": "provider:receipt:2a75835c4cff2ddba5b9b0bd",
+    "conversation_id": "urn:coin:test:refereed",
+    "sender": "urn:coin:test:provider",
+    "recipient": "urn:coin:test:payer",
+    "sent_at": "2026-11-15T21:54:43.845059+00:00",
+    "subject": "Synthetic member 42",
+    "purpose": "protocol-acid-test",
+    "items": [
+      {
+        "item_id": "R",
+        "type": "RECEIPT",
+        "for_message": {
+          "message_id": "payer:corrected-completion"
+        },
+        "received_digest": {
+          "algorithm": "sha-256",
+          "value": "54d7c3333847ecebba55fdbed24a4aee0be65ed1ef8f2f1e612bc91b7b889bae"
+        },
+        "result": "accepted"
+      }
+    ]
+  }
+]

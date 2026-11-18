@@ -1,188 +1,66 @@
 ---
-title: Activity Record
-weight: 60
-category: Specification
-subcategory: Artifacts
+title: Activity Records
+weight: 70
+category: Shared Components
 ---
 
-# Activity Record
+# Activity Records
 
-An Activity Record documents the work a participant performs as part of a COIN
-task, including supporting work outside COIN exchanges. It connects actions and
-exchanges to the information used, outputs produced, and limitations encountered.
-Its primary purpose is audit and transparency, enabling authorized reviewers to
-examine what was done and the basis for the results.
+An Activity Record preserves work supporting a COIN task, including retrieval,
+tool calls, transformations, messages, assessments, external transactions, review,
+and handoffs. The conversation and activity views use linked evidence; neither
+should become an independently rewritten account of the same events.
 
-## Scope
+## Record contents
 
-Each participant maintains an Activity Record of its work. The
-[Profile](../profile/index.md) defines how the record links to supporting
-information and outputs and is made available to authorized reviewers.
+{{< requirement "coin-activity" >}} An `activity-record` artifact identifies `id`, `version`, the
+maintaining `participant`, `context`, `activities`, and an optional selected
+`profile`. Each activity has stable `id`, recorded `at`, `actor`, readable `action`
+and `outcome`, and `inputs`/`outputs` content references. `exchange`, when present,
+retains actual request/response or message content. Failed and incomplete attempts
+remain visible. Concise explanations are sufficient; private model reasoning
+traces are not required.
 
-## Expected content
+| Evidence | Required distinction |
+| --- | --- |
+| Message or tool attempt | Attempted, delivered, accepted, rejected, or unresolved. |
+| Retrieval | Actual source/version and returned scope; empty differs from unavailable or unfinished. |
+| Transformation | Input, output, method, and material limitations. |
+| External action | Actual transaction, authority, scope, acceptance, and outcome when established. |
+| Assessment | Requirements revision, target, finding, basis, and uncertainty. |
 
-An Activity Record is intended to include:
+## Exchanges, versions, and references
 
-- The assigned work, applicable Profile and version, and participants involved.
-- Relevant actions, who performed them, when, and their outcomes, including
-  failed or incomplete work. This includes use of abilities and data access
-  required by [Capabilities](../capability/index.md).
-- Information and supporting sources used, with references that connect outputs
-  to their basis.
-- Requests, responses, and related exchanges.
-- Outputs and concise explanations, including conflicting information,
-  uncertainty, and unresolved issues.
+HTTP exchanges retain method, configured service identity, authorized route/body,
+response status/body when available, and the observed attempt identity. MCP
+exchanges retain request IDs, methods, and authorized parameters/results. Credentials
+and unnecessary sensitive fields are excluded from ordinary operational logs.
+Where exact originals are necessary and authorized, retain them in separately
+protected custody and link a labeled sanitized derivative for ordinary review.
+Redaction and omitted scope remain explicit; do not claim the derivative is the
+complete original. Invalid or non-JSON bodies remain inspectable within authorized
+scope as text or exact Content references. A timeout is not an
+application finding; an unavailable response is omitted with a stated limitation.
 
-## Use with interaction models
+Use exact COIN message/item references for inter-participant obligations. Activity
+input/output references may be JSON Pointers within the immutable record revision
+or absolute fixed-content URIs. Array position is not a durable identity across
+reordered or revised records. Stable activity IDs and versioned record references
+preserve that relationship. Capture mutable inputs or reference fixed revisions;
+an unversioned live URL alone does not preserve an earlier assessment basis.
 
-In [Disclosure](../disclosure/index.md#outputs-and-review), the Preparer's record
-connects the [Criteria](../criteria/index.md) set and version to gathered evidence,
-assessment findings, and clarifications retained within the record. The evidence
-payload is a workflow output derived from the captured information. The
-Evaluator's record documents the requirements supplied, explanations and checks
-provided, and their supporting sources.
+Corrections append superseding evidence or create a new record revision while
+retaining original inputs and findings. Recording order and actor timestamps are
+not proof of shared acceptance order. A local log claiming delivery is not a
+counterparty receipt. The binding identifies acceptance and recovery evidence.
 
-In [Inquiry](../inquiry/index.md), the Preparer's record would connect supported
-answers and evidence to retrieved information and sources. The Evaluator's record
-would document questions, follow-up requests, and unresolved information needs.
-The common content supports recording work under either interaction model.
+## Access and audit
 
-## JSON representation
-
-An Activity Record is a JSON object. The following fields provide a common
-representation of the content described above.
-
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `profile` | [Profile reference](../conventions/index.md#profile-reference) | Yes | The Profile and version used for the recorded work. |
-| `participant` | [Participant](../conventions/index.md#participant) | Yes | The participant maintaining the record. The Profile identifies its role. |
-| `context` | object | Yes | Actual context values supplied for this participant's work, using the fields and meanings defined by the [Profile](../profile/index.md#use-of-coin). |
-| `activities` | [Activity](#activity)[] | Yes | Activities in their recording order. May be empty before work begins. |
-| `assessments` | [Assessment](#assessment)[] | When criteria are assigned | One or more Disclosure assessments, identifying assigned entries and their findings. |
-
-The [JSON conventions](../conventions/index.md#json-conventions) apply to the record
-structure. The `context` preserves the Profile-defined inputs supplied to the
-participant. Under Disclosure, the Evaluator's `context` contains the values
-received in the requirements request. Derived information and results are
-recorded in activities, exchanges, and assessments. Embedded protocol messages
-and HTTP bodies preserve their original content under their own format rules.
-
-### Activity
-
-An Activity records an action and its outcome. It can describe a tool call,
-protocol exchange, assessment, review, or handoff. Action and outcome descriptions
-are plain text. Exchanges are retained within the activity; supporting sources and
-separate outputs are linked through references.
-
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `at` | [Timestamp](../conventions/index.md#timestamp) | Yes | When the action's outcome was recorded. |
-| `actor` | string (URI) | Yes | The person or service that performed the action. |
-| `action` | string | Yes | What was done. For work using a Capability, identify it and any relevant operation or service. |
-| `outcome` | string | Yes | What resulted, including failed or incomplete work and any remaining limitation. |
-| `inputs` | [Content reference](../conventions/index.md#content-reference)[] | Yes | Information used, including supporting sources and earlier exchanges. May be empty. |
-| `outputs` | [Content reference](../conventions/index.md#content-reference)[] | Yes | Information produced, including findings and payloads. May be empty. |
-| `exchange` | [Exchange object](#exchange) | When recording an exchange | The request and any response sent or received as part of this action. |
-
-The `inputs` and `outputs` need not repeat references to messages already held
-in the activity's `exchange`. Relevant questions, conflicts, and limitations must
-remain visible even when they do not prevent completion of the task.
-
-### Exchange
-
-Each participant retains the exchanges it took part in within its own Activity
-Record. An Exchange preserves one request and its response, when available.
-Record each attempt separately, including retries.
-
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `protocol` | string | Yes | The protocol used. Use `http` for HTTP or `mcp` for MCP. The Profile defines identifiers for other protocols. |
-| `request` | object or string | Yes | The actual request sent, received, or attempted, in the representation below. |
-| `response` | object or string | When available | The actual response sent or received, including errors. |
-
-For HTTP, `request` has required string fields `method` and `path`, with `path`
-relative to the service origin configured under the Profile. It also has `body`
-when a body was sent or received. The `response` has a required integer `status`
-containing the HTTP status code, and `body` when a body was sent or received.
-JSON bodies retain their parsed values; non-JSON bodies are retained as text.
-The request and response wrappers follow the record's JSON conventions.
-
-For MCP, `request` and `response` preserve the complete JSON-RPC message objects,
-including their method, parameters, identifiers, results, and errors as present.
-The request identifies the operation, such as `tools/call` and its tool name.
-A message that cannot be parsed as a JSON object is retained as text.
-
-For other protocols, the Profile defines distinct `protocol` values and the
-object or text representations used to retain requests and responses. These
-representations preserve the actual message contents for review.
-
-If no response is available, omit `response` and explain the timeout,
-interruption, or other failure in the activity's `outcome`. Retain an invalid
-response when available and explain the problem there.
-
-### References
-
-Reference fields use the shared
-[Content reference](../conventions/index.md#content-reference) type.
-
-An assessment's `requirements` and each finding's `basis` use fragment-only
-references to content within the Activity Record. Retain the information needed
-to inspect findings, including supporting and conflicting evidence, within the
-record. Content already captured in an exchange need not be copied elsewhere
-in the record.
-
-Referenced content must preserve the information actually used or produced,
-including its source and version where applicable. Save a copy or use a reference
-to fixed content when the original can change. The Profile defines how referenced
-content is retained and made available for review. Earlier findings and their
-inputs remain inspectable when work is revised.
-
-### Assessment
-
-An Assessment records the Preparer's assigned criteria and expressions under
-one requirements response. Different requirements responses have separate
-assessments.
-
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `requirements` | [Content reference](../conventions/index.md#content-reference) | Yes | The complete matched requirements response body within this record, preserving the Evaluator, response ID, Criteria set, and version. Its request and context are retained in the record's activities. |
-| `targets` | string[] | Yes | One or more unique criterion or expression IDs assigned for assessment from that Criteria set. |
-| `findings` | [Finding](#finding)[] | Yes | Findings for assessed targets. May be empty before assessment. |
-
-Each finding's `targetId` must appear in `targets` and must not repeat within
-the assessment. A target without a finding has not been assessed. It is distinct
-from a target assessed as unresolved. The Profile establishes which targets
-must have findings before preparation is complete.
-
-### Finding
-
-| Field | Type | Required | Meaning |
-| --- | --- | --- | --- |
-| `targetId` | string | Yes | The assessed criterion or expression ID. |
-| `state` | string | Yes | Exactly one of `satisfied`, `not-satisfied`, or `unresolved`, following the [Criteria interpretation rules](../criteria/index.md#operator-meaning). |
-| `explanation` | string | Yes | The basis for the finding, including interpretation, conflicting information, and remaining uncertainty. |
-| `basis` | [Content reference](../conventions/index.md#content-reference)[] | Yes | Supporting or conflicting evidence, relevant exchanges, retrieval results, or operand findings within this record. May be empty when no supporting information is available; explain that limitation. |
-
-Evidence references identify the supporting content retained within the record.
-A finding about missing evidence refers to the retrieval result that establishes
-what was searched and whether retrieval completed. A finding for an expression
-references the operand findings used to assess it. Findings must preserve the
-subject, event, and timing relationships required by the Criteria.
-
-## Example
-
-For example, an orientation note and a clarification can support a finding
-about a live orientation requirement. The `basis` references identify the note
-and clarification response retained in the same Activity Record.
-
-```json
-{
-  "targetId": "live-orientation",
-  "state": "satisfied",
-  "explanation": "The note records a completed live video orientation for this enrollment episode. The program's clarification confirms that real-time video qualifies.",
-  "basis": [
-    "#/activities/2/exchange/response/body",
-    "#/activities/3/exchange/response/body"
-  ]
-}
-```
+Each participant retains its authorized operational record. Profiles define
+retention and which evidence must be shared for review. Private operations,
+source permissions, and protected metadata are not automatically public.
+The [audit interaction](../base/index.md#audit-interaction) returns conversation
+history and explicitly scoped supporting activity evidence, identifying gaps and
+restrictions. Embedded historical messages or tool requests SHALL NOT execute
+again. An auditor or assurance intermediary reports what its evidence supports
+and what remains unverified.

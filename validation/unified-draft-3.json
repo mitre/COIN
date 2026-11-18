@@ -1,0 +1,81 @@
+{
+  "version": "unified-draft-3",
+  "validated_at": "2026-11-15T23:49:34.372767+00:00",
+  "checks": "passed",
+  "canonical_fingerprint": "38acf10c189061f145f7c3470e440f91e36985933ce1f59184c7dab7b08e4fe8",
+  "change": "Domain-defined priorities and policy-derived timing; optional per-message due_at; explicit established deadlines remain binding.",
+  "source_state": "Local unified-spec working trees; no commit, push, or publication performed.",
+  "package": {
+    "version": "unified-draft-3",
+    "checks": "passed",
+    "schemas": 7,
+    "examples": 11,
+    "vectors": 65,
+    "requirements": 55,
+    "criteria_sources_preserved": 5,
+    "legacy_test_methods": 889,
+    "legacy_dispositions": {
+      "portable-intent": 542,
+      "retain-research": 225,
+      "pa-specific": 77,
+      "binding-choice": 42,
+      "superseded": 1,
+      "review-before-port": 2
+    },
+    "package_lock_verified": true,
+    "runtime_conformance_established": false,
+    "local_links": 72,
+    "tables": 17,
+    "sidebar_pages": 18
+  },
+  "checker_unit_tests": 30,
+  "sandbox_unit_tests": 3,
+  "sandbox": {
+    "checks": "passed",
+    "specification": "unified-draft-3",
+    "package_fingerprint": "6e949b8af218420a65d880314ce926d2f2e785b7cd919ec84c344bfc528906cb",
+    "canonical_comparison": true,
+    "scenario_json_files": 103,
+    "source_file_urls": 52,
+    "cql_links": 6,
+    "integration_scenarios": 3,
+    "runtime_conformance_established": false
+  },
+  "reference_acid": {
+    "checks": "passed",
+    "assertion_count": 64,
+    "http_attempts_recorded": 169,
+    "conversations_generated": 10,
+    "readable_scenarios": 8,
+    "generated_boundary_cases": 48,
+    "scope": "Same-author deterministic roleplay, actual loopback HTTP, separate processes/SQLite stores, three real crash boundaries, bounded reference referee. Test-control authenticated clearance installation models trusted referee lookup; no production proof/key mechanism is claimed. Not independent-vendor, production, or clinical conformance.",
+    "bounded_trace": {
+      "violations": [],
+      "unresolved": [],
+      "open_durability_probe_duties": 4,
+      "scope": "Open requests intentionally demonstrate retained unfinished receiver work; no completion claim is made for them."
+    }
+  },
+  "reference_evidence": "reviews/acid-unified-draft-3/final/",
+  "rendered_site": {
+    "html_documents": 21,
+    "internal_links": 694,
+    "errors": []
+  },
+  "prior_contract": {
+    "file": "reviews/baselines/unified-draft-2-contract.zip",
+    "sha256": "e09188cb822d1666b1273821044d93bc21dc6e8ddd8f988eeb44e08b548f25ab"
+  },
+  "preservation": {
+    "research_files_verified": 20,
+    "research_working_tree_unchanged": true,
+    "sandbox_fixture_service_files_verified": 179,
+    "installed_files_byte_verified": 107
+  },
+  "runtime_conformance_established": false,
+  "limitations": [
+    "Synthetic test domains define their own example codes and elapsed-second policies; no priority values are standardized by the Base or this PA revision.",
+    "Real calendars, scheduling fairness, change authority, clinical priority mappings, production authentication, and independent-vendor conformance need separate deployment evidence.",
+    "Remote CI and publication were not executed."
+  ]
+}
