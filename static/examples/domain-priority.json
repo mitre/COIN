@@ -1,80 +1,437 @@
 {
-  "note": "Illustrative synthetic domain only. The code and elapsed-second rule are not COIN Base or PA priority values. This example ends with open work, not a completion claim.",
-  "agreement": {
-    "answer_interval_seconds": 600,
-    "default_timing_policy": {
-      "id": "urn:coin:example:maintenance-timing",
-      "version": "example-1"
-    },
-    "timing_policies": [
-      {
-        "id": "urn:coin:example:maintenance-timing",
-        "version": "example-1",
-        "priority_rules": [
-          {
-            "priority": {
-              "system": "urn:coin:example:maintenance-priority",
-              "version": "example-1",
-              "code": "example-code"
-            },
-            "answer_interval_seconds": 90
-          }
-        ]
+  "description": "Synthetic priority and timing sequence. Assume the first request is durably accepted at 14:00:01Z; its 90-second answer deadline is 14:01:31Z. Times illustrate the stated scenario, not measured endpoint behavior.",
+  "agreements": [
+    {
+      "id": "urn:coin:example:agreement:priority",
+      "conversation-agreement-version": "1",
+      "authority": "urn:coin:example:authority:exchange-program",
+      "scope": "Warehouse 17 maintenance records Retrieve a scoped maintenance record.",
+      "roles": {
+        "requester": "State scoped information needs, answer clarification, and acknowledge delivered messages.",
+        "supplier": "Retrieve authorized records, answer accepted requests or explain inability, and report unfinished work."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+      "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work.",
+      "timing_policy": {
+        "id": "urn:coin:example:policy:maintenance-timing",
+        "timing-policy-version": "1",
+        "vocabulary": {
+          "system": "urn:coin:example:vocabulary:maintenance-priority",
+          "priority-vocabulary-version": "1",
+          "codes": {
+            "expedite": "Use the 90-second answer interval."
+          },
+          "omission": "No default priority. Unprioritized work has a 120-second answer interval.",
+          "change_authority": "Both participants must explicitly agree to changes; existing commitments remain."
+        },
+        "receipt": "Return receipts within 5 seconds of delivery.",
+        "answer": "For expedite, deliver an answer or final explicit inability within 90 elapsed seconds of durable acceptance. For unprioritized work, use 120 seconds.",
+        "progress": "Report committed unfinished work at least every 30 seconds, or at the earlier explicit checkpoint. Clarification and progress do not reset the original answer deadline.",
+        "escalation": "At a missed checkpoint notify the operations contacts. Continue to account for the original deadline. Retry a missing receipt after 5 seconds and escalate after 15 seconds."
       }
-    ]
-  },
+    }
+  ],
+  "contexts": [
+    {
+      "id": "https://example.org/setup/contexts/priority/1",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "agreement": {
+        "id": "urn:coin:example:agreement:priority",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:coin:example:requester",
+        "urn:coin:example:supplier"
+      ],
+      "role_assignments": {
+        "requester": [
+          "urn:coin:example:requester"
+        ],
+        "supplier": [
+          "urn:coin:example:supplier"
+        ]
+      },
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "contacts": {
+        "urn:coin:example:requester": "mailto:operations-1@example.org",
+        "urn:coin:example:supplier": "mailto:operations-2@example.org"
+      },
+      "confirmations": [
+        {
+          "participant": "urn:coin:example:requester",
+          "actor": "urn:coin:example:requester:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/priority/1"
+          }
+        },
+        {
+          "participant": "urn:coin:example:supplier",
+          "actor": "urn:coin:example:supplier:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/priority/2"
+          }
+        }
+      ]
+    }
+  ],
+  "setup_records": [
+    {
+      "id": "https://example.org/setup/acceptances/priority/1",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "e8a8d07657dc83e9eb427eef1654d7b95f090bd802851ab35f982f958f18d993"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:requester",
+        "actor": "urn:coin:example:requester:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/priority/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/priority/2",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "e8a8d07657dc83e9eb427eef1654d7b95f090bd802851ab35f982f958f18d993"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:supplier",
+        "actor": "urn:coin:example:supplier:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/priority/2"
+        }
+      }
+    }
+  ],
   "messages": [
     {
-      "version": "unified-draft-4",
-      "message_id": "example:request",
-      "conversation_id": "urn:coin:example:maintenance",
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:request",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
       "sender": "urn:coin:example:requester",
       "recipient": "urn:coin:example:supplier",
-      "sent_at": "2026-11-15T14:00:00Z",
-      "subject": "Synthetic maintenance task",
-      "purpose": "conformance example",
+      "sent_at": "2026-11-18T14:00:00Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
       "items": [
         {
-          "item_id": "Q",
+          "item_id": "record",
           "type": "REQUEST",
-          "text": "Supply the maintenance record using the agreed example-domain timing policy.",
+          "text": "Supply the warehouse 17 maintenance record for the inspection in question.",
           "priority": {
-            "system": "urn:coin:example:maintenance-priority",
-            "version": "example-1",
-            "code": "example-code"
+            "system": "urn:coin:example:vocabulary:maintenance-priority",
+            "priority-vocabulary-version": "1",
+            "code": "expedite"
           },
           "timing_policy": {
-            "id": "urn:coin:example:maintenance-timing",
-            "version": "example-1"
+            "id": "urn:coin:example:policy:maintenance-timing",
+            "timing-policy-version": "1"
           }
         }
       ]
     },
     {
-      "version": "unified-draft-4",
-      "message_id": "example:status",
-      "conversation_id": "urn:coin:example:maintenance",
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:request:receipt",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
       "sender": "urn:coin:example:supplier",
       "recipient": "urn:coin:example:requester",
-      "sent_at": "2026-11-15T14:00:00Z",
-      "subject": "Synthetic maintenance task",
-      "purpose": "conformance example",
+      "sent_at": "2026-11-18T14:00:01Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
       "items": [
         {
-          "item_id": "W",
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:priority:request"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "14c674b51f9163475ed8885efec75c1998d164561832b390fffeae3cc059299b"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:clarification",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T14:00:10Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "period",
+          "type": "REQUEST",
+          "about": [
+            {
+              "message_id": "urn:coin:example:priority:request",
+              "item_id": "record"
+            }
+          ],
+          "text": "Which inspection date is intended?"
+        },
+        {
+          "item_id": "waiting",
           "type": "STATUS",
+          "scope": "work",
           "for_items": [
             {
-              "message_id": "example:request",
-              "item_id": "Q"
+              "message_id": "urn:coin:example:priority:request",
+              "item_id": "record"
+            }
+          ],
+          "state": "waiting",
+          "owner": "urn:coin:example:supplier",
+          "text": "The inspection date is needed to retrieve the requested record. The original answer deadline remains 14:01:31Z.",
+          "next_step": "Retrieve the record after the inspection date is supplied.",
+          "due_at": "2026-11-18T14:00:40Z",
+          "resumption_event": "The requester supplies the inspection date.",
+          "fallback": "Notify the operations contacts at the checkpoint if the date is still missing; deliver final inability by the original deadline if necessary.",
+          "timing_policy": {
+            "id": "urn:coin:example:policy:maintenance-timing",
+            "timing-policy-version": "1"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:clarification:receipt",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T14:00:11Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:priority:clarification"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "b5b83cbfd8412f3568481dbabe9a32e35027c5770b54e65adf26459d9a1cecba"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:date",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T14:00:25Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "date",
+          "type": "SUPPLY",
+          "answers": [
+            {
+              "message_id": "urn:coin:example:priority:clarification",
+              "item_id": "period"
+            }
+          ],
+          "completeness": "complete",
+          "text": "The intended inspection date is 2026-11-17.",
+          "sources": [
+            {
+              "origin": "Firsthand clarification by the requesting participant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:date:receipt",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T14:00:26Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:priority:date"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "9fbb52d431b0b96ca14ff434cf162e56e0a35e7ed4a8cf2e2a640f96ea6abce0"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:progress",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T14:00:40Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "retrieving",
+          "type": "STATUS",
+          "scope": "work",
+          "for_items": [
+            {
+              "message_id": "urn:coin:example:priority:request",
+              "item_id": "record"
             }
           ],
           "state": "in-progress",
-          "text": "The record is being retrieved.",
-          "next_step": "Retrieve the authorized record and report the result.",
+          "owner": "urn:coin:example:supplier",
+          "text": "The requested date is known. The archive is not responding; retrieval remains in progress.",
+          "next_step": "Retry the authorized archive lookup and report the result or final inability.",
+          "due_at": "2026-11-18T14:01:10Z",
           "timing_policy": {
-            "id": "urn:coin:example:maintenance-timing",
-            "version": "example-1"
+            "id": "urn:coin:example:policy:maintenance-timing",
+            "timing-policy-version": "1"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:progress:receipt",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T14:00:41Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:priority:progress"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "bdbbb5bf1f4a8ac98a6d34514af575e6922a0b307697332ecb6f912437782d0e"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:answer",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T14:01:10Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "inability",
+          "type": "SUPPLY",
+          "answers": [
+            {
+              "message_id": "urn:coin:example:priority:request",
+              "item_id": "record"
+            }
+          ],
+          "completeness": "unavailable",
+          "gap_reasons": [
+            "unavailable"
+          ],
+          "text": "The archive lookup failed after the retry. The inspection record cannot be supplied within this exchange. Its existence and contents remain unknown. No further retrieval is promised.",
+          "sources": [
+            {
+              "origin": "Supplier archive retrieval attempts for this synthetic example.",
+              "access": "unavailable"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "urn:coin:example:archive:warehouse-17"
+            ],
+            "period": "Inspection date 2026-11-17",
+            "method": "Authorized lookup and one retry, both unsuccessful.",
+            "gaps": [
+              "The archive contents could not be checked."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:priority:answer:receipt",
+      "conversation_id": "urn:coin:example:conversation:priority",
+      "context": "https://example.org/setup/contexts/priority/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T14:01:11Z",
+      "subject": "Warehouse 17 maintenance records",
+      "purpose": "Retrieve a scoped maintenance record.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:priority:answer"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "595f18dbddbd6aa5c0b7f28f5a7a099b06a8d19c45c18b6921124de3a7876410"
           }
         }
       ]

@@ -1,8 +1,8 @@
 {
-  "id": "https://coin.pages.mitre.org/prior-authorization/",
-  "profile-version": "unified-draft-4",
+  "id": "https://mitre.github.io/COIN/prior-authorization/",
+  "profile-version": "draft-3",
   "title": "Prior Authorization",
-  "base-spec-version": "unified-draft-4",
+  "exchange-protocol-version": "draft-3",
   "roles": [
     "provider",
     "payer",
@@ -11,23 +11,29 @@
   "capabilities": [
     {
       "id": "pa.prepare",
-      "description": "Prepare scoped evidence and accountable handoff.",
+      "description": "Identify requirements, prepare evidence and findings, and account for the output or handoff.",
       "scope": "Established patient, service, policy version, and evidence sources.",
       "roles": [
         "provider"
       ],
       "requirements": [
-        "Retain provenance, coverage, and unresolved findings."
+        "Use applicable requirements and authorized source information in the representations selected for the task.",
+        "Preserve exact requirements revisions, evidence provenance, search coverage, and findings with separate applicability and state.",
+        "Report unavailable sources, conflicting evidence, and unresolved work without treating missing evidence as a negative clinical finding.",
+        "Provide the agreed preparation output or account for an accepted handoff or inability to continue; preparation does not establish filing or approval."
       ]
     },
     {
       "id": "pa.decisions",
-      "description": "Report authorized submissions and decisions.",
+      "description": "Report authorized submissions and decisions, documentation issues and dispositions, and correction effects.",
       "scope": "Actually recorded transactions and delegated authority.",
       "roles": [
         "payer"
       ],
       "requirements": [
+        "Use authoritative transaction and decision records, verified reporting authority, and the selected healthcare interface versions.",
+        "Report actual transaction references, official times, service outcomes, policy and evidence basis, and decision validity.",
+        "Account for substantive issue responses, potentially affected decisions after corrections, required review, and report delivery.",
         "Do not infer authority or business action from conversation completion."
       ]
     },
@@ -37,14 +43,20 @@
       "scope": "Explicitly accepted work with an owner, checkpoint, and reporting route.",
       "roles": [
         "review-service"
+      ],
+      "requirements": [
+        "Verify authority and access for the delegated scope and use a confirmed context covering the review service.",
+        "Explicitly accept the actual review scope before responsibility transfers; preserve ownership of unaccepted work.",
+        "Report an accountable owner, next action, checkpoint, results, and limitations through the agreed reporting route.",
+        "Preserve existing deadlines and separately account for any original request's answer duty."
       ]
     }
   ],
   "bindings": [
     {
       "id": "urn:coin:binding:http-json",
-      "protocol-binding-version": "unified-draft-4"
+      "protocol-binding-version": "draft-3"
     }
   ],
-  "document": "https://coin.pages.mitre.org/prior-authorization/"
+  "document": "https://mitre.github.io/COIN/prior-authorization/"
 }

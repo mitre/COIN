@@ -1,17 +1,17 @@
 {
-  "base_versions": [
-    "unified-draft-4"
+  "exchange-protocol-versions": [
+    "draft-3"
   ],
   "bindings": [
     {
       "id": "urn:coin:binding:http-json",
-      "version": "unified-draft-4"
+      "protocol-binding-version": "draft-3"
     }
   ],
   "profiles": [
     {
-      "id": "https://coin.pages.mitre.org/prior-authorization/",
-      "version": "unified-draft-4"
+      "id": "https://mitre.github.io/COIN/prior-authorization/",
+      "profile-version": "draft-3"
     }
   ],
   "capabilities": [

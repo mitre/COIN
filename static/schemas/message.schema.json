@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://coin.pages.mitre.org/schemas/message.schema.json",
+  "$id": "https://mitre.github.io/COIN/schemas/message.schema.json",
   "type": "object",
   "properties": {
-    "version": {
-      "const": "unified-draft-4"
+    "exchange-protocol-version": {
+      "const": "draft-3"
     },
     "message_id": {
       "type": "string",
@@ -15,7 +15,7 @@
       "minLength": 1
     },
     "agreement": {
-      "$ref": "common.schema.json#/$defs/artifact_ref"
+      "$ref": "common.schema.json#/$defs/agreement_ref"
     },
     "sender": {
       "type": "string",
@@ -36,7 +36,7 @@
       "type": "string",
       "minLength": 1,
       "format": "date-time",
-      "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+      "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
     },
     "subject": {
       "anyOf": [
@@ -75,12 +75,18 @@
         ]
       },
       "minItems": 1
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
     }
   },
   "required": [
-    "version",
+    "exchange-protocol-version",
     "message_id",
     "conversation_id",
+    "context",
     "sender",
     "recipient",
     "sent_at",
@@ -122,7 +128,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "query": {
           "$ref": "common.schema.json#/$defs/query"
@@ -165,7 +171,7 @@
           "$ref": "common.schema.json#/$defs/operation"
         },
         "timing_policy": {
-          "$ref": "common.schema.json#/$defs/artifact_ref"
+          "$ref": "common.schema.json#/$defs/timing_policy_ref"
         },
         "priority": {
           "$ref": "common.schema.json#/$defs/priority"
@@ -404,7 +410,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "checkpoint": {
           "$ref": "common.schema.json#/$defs/checkpoint"
@@ -421,7 +427,7 @@
           "minLength": 1
         },
         "timing_policy": {
-          "$ref": "common.schema.json#/$defs/artifact_ref"
+          "$ref": "common.schema.json#/$defs/timing_policy_ref"
         }
       },
       "required": [
@@ -488,10 +494,17 @@
         {
           "if": {
             "properties": {
+              "scope": {
+                "const": "conversation"
+              },
               "state": {
                 "const": "waiting"
               }
-            }
+            },
+            "required": [
+              "scope",
+              "state"
+            ]
           },
           "then": {
             "required": [
@@ -642,7 +655,7 @@
                   "type": "string",
                   "minLength": 1,
                   "format": "date-time",
-                  "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                  "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
                 },
                 "query": {
                   "$ref": "common.schema.json#/$defs/query"
@@ -685,7 +698,7 @@
                   "$ref": "common.schema.json#/$defs/operation"
                 },
                 "timing_policy": {
-                  "$ref": "common.schema.json#/$defs/artifact_ref"
+                  "$ref": "common.schema.json#/$defs/timing_policy_ref"
                 },
                 "priority": {
                   "$ref": "common.schema.json#/$defs/priority"
@@ -914,7 +927,7 @@
                   "type": "string",
                   "minLength": 1,
                   "format": "date-time",
-                  "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                  "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
                 },
                 "checkpoint": {
                   "$ref": "common.schema.json#/$defs/checkpoint"
@@ -931,7 +944,7 @@
                   "minLength": 1
                 },
                 "timing_policy": {
-                  "$ref": "common.schema.json#/$defs/artifact_ref"
+                  "$ref": "common.schema.json#/$defs/timing_policy_ref"
                 }
               },
               "required": [
@@ -997,10 +1010,17 @@
                 {
                   "if": {
                     "properties": {
+                      "scope": {
+                        "const": "conversation"
+                      },
                       "state": {
                         "const": "waiting"
                       }
-                    }
+                    },
+                    "required": [
+                      "scope",
+                      "state"
+                    ]
                   },
                   "then": {
                     "required": [

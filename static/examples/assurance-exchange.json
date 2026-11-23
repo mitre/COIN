@@ -1,0 +1,795 @@
+{
+  "description": "Synthetic consented observation. Consent SUPPLY messages are authenticated and accepted before observation begins. Their receipts confirm delivery; the consent artifacts express agreement. Original delivery copies remain evidence, not new deliveries.",
+  "agreements": [
+    {
+      "id": "urn:coin:example:agreement:observed",
+      "conversation-agreement-version": "1",
+      "authority": "urn:coin:example:authority:exchange-program",
+      "scope": "Warehouse 17 record availability Exchange information about one maintenance record.",
+      "roles": {
+        "requester": "State scoped information needs, answer clarification, and acknowledge delivered messages.",
+        "supplier": "Retrieve authorized records, answer accepted requests or explain inability, and report unfinished work."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+      "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work.",
+      "referee": "An explicitly consented observer may inspect the two participants' authorized delivery evidence and report findings. No blocking or decision power is granted."
+    },
+    {
+      "id": "urn:coin:example:agreement:assurance-reporting",
+      "conversation-agreement-version": "1",
+      "authority": "urn:coin:example:authority:exchange-program",
+      "scope": "Consent and findings for the warehouse 17 observation Record assurance consent and report scoped protocol observations.",
+      "roles": {
+        "requester": "State scoped information needs, answer clarification, and acknowledge delivered messages.",
+        "supplier": "Retrieve authorized records, answer accepted requests or explain inability, and report unfinished work.",
+        "observer": "Inspect only consented evidence and report scoped protocol findings to the authorized participants."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+      "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work."
+    }
+  ],
+  "contexts": [
+    {
+      "id": "https://example.org/setup/contexts/observed/1",
+      "conversation_id": "urn:coin:example:conversation:observed",
+      "agreement": {
+        "id": "urn:coin:example:agreement:observed",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:coin:example:requester",
+        "urn:coin:example:supplier"
+      ],
+      "role_assignments": {
+        "requester": [
+          "urn:coin:example:requester"
+        ],
+        "supplier": [
+          "urn:coin:example:supplier"
+        ]
+      },
+      "subject": "Warehouse 17 record availability",
+      "purpose": "Exchange information about one maintenance record.",
+      "contacts": {
+        "urn:coin:example:requester": "mailto:operations-1@example.org",
+        "urn:coin:example:supplier": "mailto:operations-2@example.org"
+      },
+      "confirmations": [
+        {
+          "participant": "urn:coin:example:requester",
+          "actor": "urn:coin:example:requester:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/observed/1"
+          }
+        },
+        {
+          "participant": "urn:coin:example:supplier",
+          "actor": "urn:coin:example:supplier:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/observed/2"
+          }
+        }
+      ],
+      "referee": {
+        "participant": "urn:coin:example:observer",
+        "authority": "https://example.org/observer/agreements/observation/1"
+      }
+    },
+    {
+      "id": "https://example.org/setup/contexts/assurance-reporting/1",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "agreement": {
+        "id": "urn:coin:example:agreement:assurance-reporting",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:coin:example:requester",
+        "urn:coin:example:supplier",
+        "urn:coin:example:observer"
+      ],
+      "role_assignments": {
+        "requester": [
+          "urn:coin:example:requester"
+        ],
+        "supplier": [
+          "urn:coin:example:supplier"
+        ],
+        "observer": [
+          "urn:coin:example:observer"
+        ]
+      },
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "contacts": {
+        "urn:coin:example:requester": "mailto:operations-1@example.org",
+        "urn:coin:example:supplier": "mailto:operations-2@example.org",
+        "urn:coin:example:observer": "mailto:operations-3@example.org"
+      },
+      "confirmations": [
+        {
+          "participant": "urn:coin:example:requester",
+          "actor": "urn:coin:example:requester:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/assurance-reporting/1"
+          }
+        },
+        {
+          "participant": "urn:coin:example:supplier",
+          "actor": "urn:coin:example:supplier:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/assurance-reporting/2"
+          }
+        },
+        {
+          "participant": "urn:coin:example:observer",
+          "actor": "urn:coin:example:observer:service",
+          "confirmed_at": "2026-11-18T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/assurance-reporting/3"
+          }
+        }
+      ]
+    }
+  ],
+  "setup_records": [
+    {
+      "id": "https://example.org/setup/acceptances/observed/1",
+      "context": "https://example.org/setup/contexts/observed/1",
+      "conversation_id": "urn:coin:example:conversation:observed",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "18857b92664f1a63da593be13964991e6b99479924968cbcc1f4b32522968720"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:requester",
+        "actor": "urn:coin:example:requester:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/observed/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/observed/2",
+      "context": "https://example.org/setup/contexts/observed/1",
+      "conversation_id": "urn:coin:example:conversation:observed",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "18857b92664f1a63da593be13964991e6b99479924968cbcc1f4b32522968720"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:supplier",
+        "actor": "urn:coin:example:supplier:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/observed/2"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/assurance-reporting/1",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "6b7496a382b4a2181c57d0b04ac23c46af75c4432d0ad5f7cc765eab57438124"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:requester",
+        "actor": "urn:coin:example:requester:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/assurance-reporting/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/assurance-reporting/2",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "6b7496a382b4a2181c57d0b04ac23c46af75c4432d0ad5f7cc765eab57438124"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:supplier",
+        "actor": "urn:coin:example:supplier:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/assurance-reporting/2"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/assurance-reporting/3",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "6b7496a382b4a2181c57d0b04ac23c46af75c4432d0ad5f7cc765eab57438124"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:observer",
+        "actor": "urn:coin:example:observer:service",
+        "confirmed_at": "2026-11-18T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/assurance-reporting/3"
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:1",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:observer",
+      "sent_at": "2026-11-18T13:56:02Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "consent",
+          "type": "SUPPLY",
+          "text": "This participant consents to the exact observation agreement revision and its limited powers.",
+          "data": {
+            "kind": "assurance-consent",
+            "id": "urn:coin:example:requester:observation-consent",
+            "version": "1",
+            "agreement": {
+              "id": "urn:coin:example:assurance-agreement:1",
+              "version": "1"
+            },
+            "participant": "urn:coin:example:requester",
+            "accepted_at": "2026-11-18T13:56:00Z"
+          },
+          "sources": [
+            {
+              "origin": "Firsthand consent by the authenticated sending participant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:1:receipt",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:observer",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T13:56:03Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:assurance:consent:1"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "36851cfb7ea32946d3e7baa383be3741d0d9d428a8656c86d6e8284918110e24"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:2",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:observer",
+      "sent_at": "2026-11-18T13:56:04Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "consent",
+          "type": "SUPPLY",
+          "text": "This participant consents to the exact observation agreement revision and its limited powers.",
+          "data": {
+            "kind": "assurance-consent",
+            "id": "urn:coin:example:supplier:observation-consent",
+            "version": "1",
+            "agreement": {
+              "id": "urn:coin:example:assurance-agreement:1",
+              "version": "1"
+            },
+            "participant": "urn:coin:example:supplier",
+            "accepted_at": "2026-11-18T13:56:00Z"
+          },
+          "sources": [
+            {
+              "origin": "Firsthand consent by the authenticated sending participant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:2:receipt",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:observer",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T13:56:05Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:assurance:consent:2"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "a6481045203f2c8d04253621f6ab3c3ad2349022cde0265fd3bd2cb00a616b36"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:3",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:observer",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T13:56:06Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "consent",
+          "type": "SUPPLY",
+          "text": "This participant consents to the exact observation agreement revision and its limited powers.",
+          "data": {
+            "kind": "assurance-consent",
+            "id": "urn:coin:example:observer:observation-consent",
+            "version": "1",
+            "agreement": {
+              "id": "urn:coin:example:assurance-agreement:1",
+              "version": "1"
+            },
+            "participant": "urn:coin:example:observer",
+            "accepted_at": "2026-11-18T13:56:00Z"
+          },
+          "sources": [
+            {
+              "origin": "Firsthand consent by the authenticated sending participant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:3:receipt",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:observer",
+      "sent_at": "2026-11-18T13:56:07Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:assurance:consent:3"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "d55129e9a68c82e9d8e5e7f84babbba615c9c01b33c9113a0b99bd2bd38dda0f"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:4",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:observer",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T13:56:08Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "consent",
+          "type": "SUPPLY",
+          "text": "This participant consents to the exact observation agreement revision and its limited powers.",
+          "data": {
+            "kind": "assurance-consent",
+            "id": "urn:coin:example:observer:observation-consent",
+            "version": "1",
+            "agreement": {
+              "id": "urn:coin:example:assurance-agreement:1",
+              "version": "1"
+            },
+            "participant": "urn:coin:example:observer",
+            "accepted_at": "2026-11-18T13:56:00Z"
+          },
+          "sources": [
+            {
+              "origin": "Firsthand consent by the authenticated sending participant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:consent:4:receipt",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:observer",
+      "sent_at": "2026-11-18T13:56:09Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:assurance:consent:4"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "7f586e1d1fcfb4260561a59a9fc5b4112319c01a0bf4c9ba3b43882b6e19cf64"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:report:1",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:observer",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T14:05:10Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "report",
+          "type": "SUPPLY",
+          "text": "The available observations do not establish whether the accepted request was answered.",
+          "data": {
+            "kind": "assurance-report",
+            "id": "urn:coin:example:assurance-report:1",
+            "version": "1",
+            "agreement": {
+              "id": "urn:coin:example:assurance-agreement:1",
+              "version": "1"
+            },
+            "checkpoint": {
+              "id": "urn:coin:example:checkpoint:observer:1",
+              "captured_at": "2026-11-18T14:05:00Z",
+              "positions": {
+                "urn:coin:example:observer": "observation-log:2"
+              }
+            },
+            "versions": {
+              "exchange-protocol-version": "draft-3",
+              "binding": {
+                "id": "urn:coin:binding:http-json",
+                "protocol-binding-version": "draft-3"
+              },
+              "profiles": []
+            },
+            "scope": "Only the request and its accepted receipt were available to this observer. Later deliveries and private records were not available.",
+            "findings": [
+              {
+                "requirement": "coin-answers",
+                "subjects": [
+                  "urn:coin:example:observed:request#record"
+                ],
+                "result": "indeterminate",
+                "evidence": [
+                  "urn:coin:example:observed:request#record",
+                  "urn:coin:example:observed:request:receipt#receipt"
+                ],
+                "limitations": [
+                  "The request was accepted, but the observer cannot establish whether a later answer was delivered. Missing observation is not a demonstrated supplier failure. No finding about record contents or business outcomes is made."
+                ]
+              }
+            ]
+          },
+          "sources": [
+            {
+              "origin": "Observer's retained request and receipt copies.",
+              "version": "observation-log:2"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "urn:coin:example:observer:delivery-copies"
+            ],
+            "period": "Beginning through observer checkpoint 1.",
+            "method": "Inspect the authorized request and receipt copies only.",
+            "gaps": [
+              "Later deliveries and private records were not available."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:report:1:receipt",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:observer",
+      "sent_at": "2026-11-18T14:05:11Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:assurance:report:1"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "2c713400cf943ad4f4b77eef13ee627150ea993a6efaea1787ce7cce396d73ba"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:report:2",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:observer",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T14:05:10Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "report",
+          "type": "SUPPLY",
+          "text": "The available observations do not establish whether the accepted request was answered.",
+          "data": {
+            "kind": "assurance-report",
+            "id": "urn:coin:example:assurance-report:1",
+            "version": "1",
+            "agreement": {
+              "id": "urn:coin:example:assurance-agreement:1",
+              "version": "1"
+            },
+            "checkpoint": {
+              "id": "urn:coin:example:checkpoint:observer:1",
+              "captured_at": "2026-11-18T14:05:00Z",
+              "positions": {
+                "urn:coin:example:observer": "observation-log:2"
+              }
+            },
+            "versions": {
+              "exchange-protocol-version": "draft-3",
+              "binding": {
+                "id": "urn:coin:binding:http-json",
+                "protocol-binding-version": "draft-3"
+              },
+              "profiles": []
+            },
+            "scope": "Only the request and its accepted receipt were available to this observer. Later deliveries and private records were not available.",
+            "findings": [
+              {
+                "requirement": "coin-answers",
+                "subjects": [
+                  "urn:coin:example:observed:request#record"
+                ],
+                "result": "indeterminate",
+                "evidence": [
+                  "urn:coin:example:observed:request#record",
+                  "urn:coin:example:observed:request:receipt#receipt"
+                ],
+                "limitations": [
+                  "The request was accepted, but the observer cannot establish whether a later answer was delivered. Missing observation is not a demonstrated supplier failure. No finding about record contents or business outcomes is made."
+                ]
+              }
+            ]
+          },
+          "sources": [
+            {
+              "origin": "Observer's retained request and receipt copies.",
+              "version": "observation-log:2"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "urn:coin:example:observer:delivery-copies"
+            ],
+            "period": "Beginning through observer checkpoint 1.",
+            "method": "Inspect the authorized request and receipt copies only.",
+            "gaps": [
+              "Later deliveries and private records were not available."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:assurance:report:2:receipt",
+      "conversation_id": "urn:coin:example:conversation:assurance-reporting",
+      "context": "https://example.org/setup/contexts/assurance-reporting/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:observer",
+      "sent_at": "2026-11-18T14:05:11Z",
+      "subject": "Consent and findings for the warehouse 17 observation",
+      "purpose": "Record assurance consent and report scoped protocol observations.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:assurance:report:2"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "1fffdf1fad8a58db7c5bc3ff06e8b5f8b091c1c45b22168676955470362f2e44"
+          }
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "assurance-agreement",
+      "id": "urn:coin:example:assurance-agreement:1",
+      "version": "1",
+      "referee": "urn:coin:example:observer",
+      "participants": [
+        "urn:coin:example:requester",
+        "urn:coin:example:supplier"
+      ],
+      "conversation_ids": [
+        "urn:coin:example:conversation:observed"
+      ],
+      "exchange-protocol-version": "draft-3",
+      "requirement_ids": [
+        "coin-answers"
+      ],
+      "modes": [
+        "observe"
+      ],
+      "powers": [
+        "observe",
+        "report"
+      ],
+      "content_classes": [
+        "messages",
+        "metadata"
+      ],
+      "valid_from": "2026-11-18T14:00:00Z",
+      "valid_until": "2026-11-18T15:00:00Z",
+      "retention": "Retain authorized observation and reporting evidence for 30 days.",
+      "failure_policy": "stop-with-escalation",
+      "fallback": "Report the observer outage to both operations contacts. Their exchange continues under its own responsibilities and deadlines.",
+      "challenge_route": "mailto:operations-independent-review@example.org",
+      "interests": "Fictional observer for this example. Appointment does not establish independence.",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": []
+    }
+  ],
+  "retained_resources": [
+    {
+      "location": "https://example.org/observer/agreements/observation/1",
+      "artifact": {
+        "id": "urn:coin:example:assurance-agreement:1",
+        "version": "1"
+      }
+    }
+  ],
+  "observed_messages": [
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:observed:request",
+      "conversation_id": "urn:coin:example:conversation:observed",
+      "context": "https://example.org/setup/contexts/observed/1",
+      "sender": "urn:coin:example:requester",
+      "recipient": "urn:coin:example:supplier",
+      "sent_at": "2026-11-18T14:00:00Z",
+      "subject": "Warehouse 17 record availability",
+      "purpose": "Exchange information about one maintenance record.",
+      "items": [
+        {
+          "item_id": "record",
+          "type": "REQUEST",
+          "text": "Supply the warehouse 17 inspection record for 2026-11-17, or explain why it cannot be supplied."
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:observed:request:receipt",
+      "conversation_id": "urn:coin:example:conversation:observed",
+      "context": "https://example.org/setup/contexts/observed/1",
+      "sender": "urn:coin:example:supplier",
+      "recipient": "urn:coin:example:requester",
+      "sent_at": "2026-11-18T14:00:01Z",
+      "subject": "Warehouse 17 record availability",
+      "purpose": "Exchange information about one maintenance record.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:coin:example:observed:request"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "4b860683685de0b85260935e8a3c2c2d4b90d49625f1c21b0bfc86d11abe7ea2"
+          }
+        }
+      ]
+    }
+  ]
+}

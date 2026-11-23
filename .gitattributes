@@ -1,4 +1,0 @@
-* text=auto eol=lf
-# Historical input bytes are evidence, including their original line endings.
-provenance/** -text
-*.cmd text eol=crlf

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://coin.pages.mitre.org/schemas/http.schema.json",
+  "$id": "https://mitre.github.io/COIN/schemas/http.schema.json",
   "oneOf": [
     {
       "$ref": "#/$defs/manifest"
@@ -16,7 +16,7 @@
     "manifest": {
       "type": "object",
       "properties": {
-        "base_versions": {
+        "exchange-protocol-versions": {
           "type": "array",
           "items": {
             "type": "string",
@@ -27,14 +27,14 @@
         "bindings": {
           "type": "array",
           "items": {
-            "$ref": "common.schema.json#/$defs/artifact_ref"
+            "$ref": "common.schema.json#/$defs/binding_ref"
           },
           "minItems": 1
         },
         "profiles": {
           "type": "array",
           "items": {
-            "$ref": "common.schema.json#/$defs/artifact_ref"
+            "$ref": "common.schema.json#/$defs/profile_ref"
           },
           "minItems": 0
         },
@@ -82,7 +82,7 @@
         }
       },
       "required": [
-        "base_versions",
+        "exchange-protocol-versions",
         "bindings",
         "profiles",
         "capabilities",
@@ -150,7 +150,29 @@
       "required": [
         "error"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "error": {
+                "properties": {
+                  "code": {
+                    "const": "invalid-message-representation"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "receipt"
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }

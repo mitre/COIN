@@ -1,0 +1,6 @@
+{{- $type := .Get 0 -}}
+{{- if not (in (slice "REQUEST" "SUPPLY" "AMEND" "STATUS" "RECEIPT") $type) -}}
+  {{- errorf "Invalid COIN message item type: %s" $type -}}
+{{- end -}}
+{{- $id := printf "item-type-%s" (lower $type) -}}
+<a class="item-type" id="{{ $id }}" href="#{{ $id }}" aria-label="Link to {{ $type }} item type definition">{{ $type }}</a>

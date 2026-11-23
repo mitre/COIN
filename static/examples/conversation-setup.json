@@ -1,0 +1,122 @@
+{
+  "description": "Synthetic setup for the mixed, attachment, and formal-query examples. Records illustrate authenticated custody; their presence in this file does not authenticate them.",
+  "agreements": [
+    {
+      "id": "urn:coin:example:agreement:dataset-review",
+      "conversation-agreement-version": "1",
+      "authority": "urn:coin:example:authority:exchange-program",
+      "scope": "Synthetic dataset review conformance-example",
+      "roles": {
+        "requester": "State scoped information needs, answer clarification, and acknowledge delivered messages.",
+        "supplier": "Retrieve authorized records, answer accepted requests or explain inability, and report unfinished work."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+      "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work.",
+      "timing_policy": {
+        "id": "urn:coin:example:conversation-timing",
+        "timing-policy-version": "1",
+        "rules": "Acknowledge within 60 seconds; answer or explain final inability within 10 minutes of acceptance. Report progress at least every 2 minutes. At a missed checkpoint notify the operations contacts. These rules apply to unprioritized work; no priority default is selected."
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "https://example.org/setup/contexts/dataset-review/1",
+      "conversation_id": "urn:coin:test:conversation",
+      "agreement": {
+        "id": "urn:coin:example:agreement:dataset-review",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:coin:test:A",
+        "urn:coin:test:B"
+      ],
+      "role_assignments": {
+        "requester": [
+          "urn:coin:test:A"
+        ],
+        "supplier": [
+          "urn:coin:test:B"
+        ]
+      },
+      "subject": "Synthetic dataset review",
+      "purpose": "conformance-example",
+      "contacts": {
+        "urn:coin:test:A": "mailto:operations-1@example.org",
+        "urn:coin:test:B": "mailto:operations-2@example.org"
+      },
+      "confirmations": [
+        {
+          "participant": "urn:coin:test:A",
+          "actor": "urn:coin:test:A:service",
+          "confirmed_at": "2026-11-15T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/1"
+          }
+        },
+        {
+          "participant": "urn:coin:test:B",
+          "actor": "urn:coin:test:B:service",
+          "confirmed_at": "2026-11-15T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/2"
+          }
+        }
+      ]
+    }
+  ],
+  "setup_records": [
+    {
+      "id": "https://example.org/setup/acceptances/dataset-review/1",
+      "context": "https://example.org/setup/contexts/dataset-review/1",
+      "conversation_id": "urn:coin:test:conversation",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "ae9059c68c4724412f3d7a3647462fef4ee23c17ec5e766ccd8435737251efb8"
+      },
+      "confirmation": {
+        "participant": "urn:coin:test:A",
+        "actor": "urn:coin:test:A:service",
+        "confirmed_at": "2026-11-15T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/dataset-review/2",
+      "context": "https://example.org/setup/contexts/dataset-review/1",
+      "conversation_id": "urn:coin:test:conversation",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "ae9059c68c4724412f3d7a3647462fef4ee23c17ec5e766ccd8435737251efb8"
+      },
+      "confirmation": {
+        "participant": "urn:coin:test:B",
+        "actor": "urn:coin:test:B:service",
+        "confirmed_at": "2026-11-15T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/2"
+        }
+      }
+    }
+  ],
+  "messages": []
+}

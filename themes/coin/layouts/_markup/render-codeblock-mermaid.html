@@ -1,2 +1,2 @@
-<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
+<pre class="mermaid" data-item-type-url="{{ (site.GetPage "exchange-protocol").RelPermalink }}">{{ .Inner | htmlEscape | safeHTML }}</pre>
 {{ .Page.Store.Set "hasMermaid" true }}

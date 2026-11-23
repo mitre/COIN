@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://coin.pages.mitre.org/schemas/profile.schema.json",
+  "$id": "https://mitre.github.io/COIN/schemas/profile.schema.json",
   "type": "object",
   "properties": {
     "id": {
@@ -8,7 +8,7 @@
       "minLength": 1,
       "format": "uri"
     },
-    "version": {
+    "profile-version": {
       "type": "string",
       "minLength": 1
     },
@@ -16,8 +16,8 @@
       "type": "string",
       "minLength": 1
     },
-    "base_version": {
-      "const": "unified-draft-4"
+    "exchange-protocol-version": {
+      "const": "draft-3"
     },
     "roles": {
       "type": "array",
@@ -38,7 +38,7 @@
     "bindings": {
       "type": "array",
       "items": {
-        "$ref": "common.schema.json#/$defs/artifact_ref"
+        "$ref": "common.schema.json#/$defs/binding_ref"
       },
       "minItems": 1
     },
@@ -50,23 +50,23 @@
     "priority_systems": {
       "type": "array",
       "items": {
-        "$ref": "common.schema.json#/$defs/artifact_ref"
+        "$ref": "common.schema.json#/$defs/priority_system_ref"
       },
       "uniqueItems": true
     },
     "timing_policies": {
       "type": "array",
       "items": {
-        "$ref": "common.schema.json#/$defs/artifact_ref"
+        "$ref": "common.schema.json#/$defs/timing_policy_ref"
       },
       "uniqueItems": true
     }
   },
   "required": [
     "id",
-    "version",
+    "profile-version",
     "title",
-    "base_version",
+    "exchange-protocol-version",
     "roles",
     "capabilities",
     "bindings",

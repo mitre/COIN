@@ -1,30 +1,29 @@
 <nav class="sidebar" aria-label="Documentation">
-  <a class="sidebar-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-  <details class="sidebar-menu" id="documentation-menu" open>
-    <summary>Contents</summary>
-  {{- $pages := slice site.Home }}
-  {{- range site.RegularPages.ByWeight }}
-    {{- if not .Params.nav_hidden }}{{ $pages = $pages | append . }}{{ end }}
-  {{- end }}
-  <ul class="sidebar-top">
-    {{- range $pages }}
-      {{- if .Params.nav_top }}
-        <li><a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
-      {{- end }}
-    {{- end }}
+  <div class="sidebar-title">{{ site.Title }} <span class="sidebar-version-value">({{ site.Params.specVersion }})</span></div>
+  <ul>
+    <li>
+      <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Home.Title }}</a>
+    </li>
   </ul>
-  {{- $groups := slice }}
-  {{- range $pages }}{{ with .Params.category }}{{ $groups = $groups | append . }}{{ end }}{{ end }}
-  {{- range $groups | uniq }}
+  {{- $pages := site.Home.Pages.ByWeight }}
+  {{- $categories := slice }}
+  {{- range $pages }}
+    {{- with .Params.category }}
+      {{- $categories = $categories | append . }}
+    {{- end }}
+  {{- end }}
+  {{- range $categories | uniq }}
     {{- $id := printf "sidebar-%s" (anchorize .) }}
+    {{- $categoryPages := where $pages "Params.category" . }}
     <div class="sidebar-group" role="group" aria-labelledby="{{ $id }}">
       <p class="sidebar-label" id="{{ $id }}">{{ . }}</p>
       <ul>
-        {{- range where $pages "Params.category" . }}
-          <li><a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+        {{- range $categoryPages }}
+          <li>
+            <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Title }}</a>
+          </li>
         {{- end }}
       </ul>
     </div>
   {{- end }}
-  </details>
 </nav>

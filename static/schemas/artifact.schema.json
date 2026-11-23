@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://coin.pages.mitre.org/schemas/artifact.schema.json",
+  "$id": "https://mitre.github.io/COIN/schemas/artifact.schema.json",
   "oneOf": [
     {
       "$ref": "#/$defs/criteria"
@@ -91,7 +91,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "outcome": {
           "enum": [
@@ -412,7 +412,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         }
       },
       "required": [
@@ -449,7 +449,7 @@
           "format": "uri"
         },
         "profile": {
-          "$ref": "common.schema.json#/$defs/artifact_ref"
+          "$ref": "common.schema.json#/$defs/profile_ref"
         },
         "context": {
           "type": "object"
@@ -467,7 +467,7 @@
                 "type": "string",
                 "minLength": 1,
                 "format": "date-time",
-                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
               },
               "actor": {
                 "type": "string",
@@ -669,7 +669,7 @@
                 "type": "string",
                 "minLength": 1,
                 "format": "date-time",
-                "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
               },
               "current": {
                 "$ref": "common.schema.json#/$defs/content"
@@ -790,6 +790,20 @@
           },
           "minItems": 0,
           "uniqueItems": true
+        },
+        "agreements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
         }
       },
       "required": [
@@ -834,7 +848,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "service_lines": {
           "type": "array",
@@ -1000,13 +1014,13 @@
                     "type": "string",
                     "minLength": 1,
                     "format": "date-time",
-                    "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                    "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
                   },
                   "through": {
                     "type": "string",
                     "minLength": 1,
                     "format": "date-time",
-                    "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+                    "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
                   }
                 },
                 "required": [
@@ -1169,8 +1183,8 @@
           "minItems": 1,
           "uniqueItems": true
         },
-        "base_version": {
-          "const": "unified-draft-4"
+        "exchange-protocol-version": {
+          "const": "draft-3"
         },
         "requirement_ids": {
           "type": "array",
@@ -1225,13 +1239,13 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "valid_until": {
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "retention": {
           "type": "string",
@@ -1257,12 +1271,12 @@
           "minLength": 1
         },
         "binding": {
-          "$ref": "common.schema.json#/$defs/artifact_ref"
+          "$ref": "common.schema.json#/$defs/binding_ref"
         },
         "profiles": {
           "type": "array",
           "items": {
-            "$ref": "common.schema.json#/$defs/artifact_ref"
+            "$ref": "common.schema.json#/$defs/profile_ref"
           }
         }
       },
@@ -1273,7 +1287,7 @@
         "referee",
         "participants",
         "conversation_ids",
-        "base_version",
+        "exchange-protocol-version",
         "requirement_ids",
         "modes",
         "powers",
@@ -1317,7 +1331,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         }
       },
       "required": [
@@ -1387,7 +1401,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         }
       },
       "required": [

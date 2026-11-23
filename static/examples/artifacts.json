@@ -155,7 +155,7 @@
           }
         ],
         "kind": "criteria",
-        "version": "unified-draft-4",
+        "version": "draft-3",
         "title": "Hypothetical quality measure: home monitor training",
         "sources": [
           {
@@ -191,7 +191,7 @@
     "version": "1",
     "requirements": {
       "id": "urn:coin:criteria:hypothetical-home-monitor-training",
-      "version": "unified-draft-4",
+      "version": "draft-3",
       "kind": "criteria"
     },
     "targets": [

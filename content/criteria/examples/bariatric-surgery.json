@@ -26,11 +26,12 @@
     }
   ],
   "kind": "criteria",
-  "version": "unified-draft-4",
+  "version": "draft-3",
   "title": "Laparoscopic Roux-en-Y gastric bypass: Medicare NCD criteria",
   "sources": [
     {
-      "origin": "CMS NCD 100.1, version 5, section B"
+      "origin": "CMS NCD 100.1, section B",
+      "version": "5"
     }
   ]
 }

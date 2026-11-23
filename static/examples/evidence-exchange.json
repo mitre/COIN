@@ -1,0 +1,594 @@
+{
+  "description": "Synthetic continuation of evidence-and-activity.json. Both participants already retain the tutorial Criteria set. The provider shares its prepared assessment, the payer requests its supporting note, the provider supplies that evidence, and the payer reports its own scoped finding. The containing object is an explanatory bundle; only messages entries travel through the message endpoint. Setup custody, authority, permission, and receipt times are illustrative assumptions, not observations from running endpoints. No formal submission, transfer of workflow responsibility, coverage decision, or conversation-stop declaration occurs.",
+  "agreements": [
+    {
+      "id": "urn:example:agreement:examplitis-infusion-evidence",
+      "conversation-agreement-version": "1",
+      "authority": "urn:example:authority:tutorial-exchange",
+      "scope": "Exchange preparation findings and the evidence supporting them for the fictional examplitis infusion tutorial. This teaching agreement covers a preliminary evidence check and does not select the complete Prior Authorization Profile.",
+      "roles": {
+        "provider": "Share attributed preparation findings and authorized supporting evidence; answer accepted requests and preserve limitations.",
+        "payer": "Inspect supplied evidence, request missing supporting information, and report preliminary findings within the checked scope."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the authenticated setup service. The configured provider message namespace is urn:example:provider:message:examplitis-infusion: and the payer namespace is urn:example:payer:message:examplitis-infusion:.",
+      "access": "Both named participants are authorized to exchange this synthetic patient note and its assessments for the confirmed purpose. A reference grants no additional source access. Operational records require separate authorization.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work.",
+      "timing_policy": {
+        "id": "urn:example:policy:examplitis-infusion-evidence-timing",
+        "timing-policy-version": "1",
+        "rules": "Acknowledge within 60 seconds; answer or explain final inability within 10 minutes of request acceptance. Report progress at least every 2 minutes while work remains unfinished. Escalate missed checkpoints to the operations contacts. Resolve missing references through a supporting-information request within the same 10-minute interval, then escalate unresolved references. These rules apply to unprioritized work; no priority default is selected."
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "agreement": {
+        "id": "urn:example:agreement:examplitis-infusion-evidence",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:example:organization:tutorial-provider",
+        "urn:example:organization:tutorial-payer"
+      ],
+      "role_assignments": {
+        "provider": [
+          "urn:example:organization:tutorial-provider"
+        ],
+        "payer": [
+          "urn:example:organization:tutorial-payer"
+        ]
+      },
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "contacts": {
+        "urn:example:organization:tutorial-provider": "mailto:provider-operations@example.org",
+        "urn:example:organization:tutorial-payer": "mailto:payer-operations@example.org"
+      },
+      "confirmations": [
+        {
+          "participant": "urn:example:organization:tutorial-provider",
+          "actor": "urn:example:agent:tutorial-provider",
+          "confirmed_at": "2026-11-19T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/examplitis-infusion-evidence/1"
+          }
+        },
+        {
+          "participant": "urn:example:organization:tutorial-payer",
+          "actor": "urn:example:agent:tutorial-payer",
+          "confirmed_at": "2026-11-19T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/examplitis-infusion-evidence/2"
+          }
+        }
+      ]
+    }
+  ],
+  "setup_records": [
+    {
+      "id": "https://example.org/setup/acceptances/examplitis-infusion-evidence/1",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "90b11990d6452e3744b521bc6468d0ca630ea485a30f4ea2b56262030f072bd3"
+      },
+      "confirmation": {
+        "participant": "urn:example:organization:tutorial-provider",
+        "actor": "urn:example:agent:tutorial-provider",
+        "confirmed_at": "2026-11-19T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/examplitis-infusion-evidence/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/examplitis-infusion-evidence/2",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "90b11990d6452e3744b521bc6468d0ca630ea485a30f4ea2b56262030f072bd3"
+      },
+      "confirmation": {
+        "participant": "urn:example:organization:tutorial-payer",
+        "actor": "urn:example:agent:tutorial-payer",
+        "confirmed_at": "2026-11-19T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/examplitis-infusion-evidence/2"
+        }
+      }
+    }
+  ],
+  "retained_artifacts": [
+    {
+      "kind": "criteria",
+      "id": "urn:example:criteria:tutorial-authorization",
+      "version": "draft-3",
+      "title": "Authorization of examplitis infusion therapy",
+      "sources": [
+        {
+          "origin": "Hypothetical requirement for this tutorial"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "diagnosis",
+          "statement": "The patient has examplitis."
+        },
+        {
+          "id": "treatment-unsuccessful",
+          "statement": "Previous inhaler treatment for the patient was unsuccessful."
+        },
+        {
+          "id": "treatment-unsuitable",
+          "statement": "There is a documented reason that inhaler treatment is unsuitable for the patient."
+        }
+      ],
+      "expressions": [
+        {
+          "id": "treatment-requirement",
+          "operator": "any",
+          "operands": [
+            "treatment-unsuccessful",
+            "treatment-unsuitable"
+          ]
+        },
+        {
+          "id": "eligibility",
+          "operator": "all",
+          "operands": [
+            "diagnosis",
+            "treatment-requirement"
+          ]
+        }
+      ],
+      "result": "eligibility"
+    }
+  ],
+  "content_references": {
+    "urn:example:criteria:tutorial-authorization:draft-3": "#/retained_artifacts/0",
+    "urn:example:assessment:examplitis-infusion:1": "#/messages/0/items/0/data",
+    "urn:example:evidence:examplitis-infusion:1": "#/messages/4/items/0/data",
+    "urn:example:assessment:payer-examplitis-infusion:1": "#/messages/6/items/0/data"
+  },
+  "messages": [
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-provider",
+      "recipient": "urn:example:organization:tutorial-payer",
+      "actor": "urn:example:agent:tutorial-provider",
+      "sent_at": "2026-11-19T14:02:00Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "prepared-assessment",
+          "type": "SUPPLY",
+          "text": "Our preparation assessment finds the fictional eligibility expression satisfied using examplitis and the unsuitable-treatment alternative. Previous treatment outcome remains unresolved. The supporting note is referenced and can be supplied through this authorized conversation. This is not an authorization decision.",
+          "data": {
+            "kind": "assessment",
+            "id": "urn:example:assessment:examplitis-infusion",
+            "version": "1",
+            "requirements": {
+              "id": "urn:example:criteria:tutorial-authorization",
+              "version": "draft-3",
+              "kind": "criteria"
+            },
+            "scope": "The tutorial patient and requested examplitis infusion therapy; only note 1, revision 1, was reviewed. Other treatment records have not been reviewed.",
+            "targets": [
+              "diagnosis",
+              "treatment-unsuccessful",
+              "treatment-unsuitable",
+              "treatment-requirement",
+              "eligibility"
+            ],
+            "findings": [
+              {
+                "target_id": "diagnosis",
+                "state": "satisfied",
+                "applicability": "applies",
+                "explanation": "The synthetic note documents examplitis for the tutorial patient.",
+                "basis": [
+                  "urn:example:evidence:examplitis-infusion:1"
+                ]
+              },
+              {
+                "target_id": "treatment-unsuccessful",
+                "state": "unresolved",
+                "applicability": "applies",
+                "explanation": "The reviewed note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed.",
+                "basis": [
+                  "urn:example:evidence:examplitis-infusion:1"
+                ]
+              },
+              {
+                "target_id": "treatment-unsuitable",
+                "state": "satisfied",
+                "applicability": "applies",
+                "explanation": "The synthetic note documents a patient-specific reason that inhaler treatment is unsuitable.",
+                "basis": [
+                  "urn:example:evidence:examplitis-infusion:1"
+                ]
+              },
+              {
+                "target_id": "treatment-requirement",
+                "state": "satisfied",
+                "applicability": "applies",
+                "explanation": "At least one treatment alternative is satisfied. The unresolved treatment-outcome finding does not prevent this any expression from being satisfied.",
+                "basis": [
+                  "urn:example:assessment:examplitis-infusion:1#/findings/1",
+                  "urn:example:assessment:examplitis-infusion:1#/findings/2"
+                ]
+              },
+              {
+                "target_id": "eligibility",
+                "state": "satisfied",
+                "applicability": "applies",
+                "explanation": "Diagnosis and the treatment requirement are both satisfied. This is a finding against the fictional criteria, not a coverage decision.",
+                "basis": [
+                  "urn:example:assessment:examplitis-infusion:1#/findings/0",
+                  "urn:example:assessment:examplitis-infusion:1#/findings/3"
+                ]
+              }
+            ]
+          },
+          "sources": [
+            {
+              "origin": "Provider preparation assessment of the identified synthetic note against the tutorial Criteria set.",
+              "version": "1",
+              "date": "2026-11-19",
+              "location": "urn:example:assessment:examplitis-infusion:1",
+              "access": "available"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "https://records.example.org/tutorial/notes/1/versions/1"
+            ],
+            "period": "Note 1, revision 1, dated 2026-11-19.",
+            "method": "Read the identified note; no search or review of other treatment records.",
+            "gaps": [
+              "The note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed."
+            ],
+            "data_cutoff": "2026-11-19T14:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:payer:message:examplitis-infusion:receipt-prepared-assessment",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-payer",
+      "recipient": "urn:example:organization:tutorial-provider",
+      "actor": "urn:example:agent:tutorial-payer",
+      "sent_at": "2026-11-19T14:02:01Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "49fb06afc38d1e807b4ad97ecc4e90e87b87a4b9c4358e5b39919df546991d5b"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:payer:message:examplitis-infusion:request-evidence",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-payer",
+      "recipient": "urn:example:organization:tutorial-provider",
+      "actor": "urn:example:agent:tutorial-payer",
+      "sent_at": "2026-11-19T14:02:10Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "supporting-note",
+          "type": "REQUEST",
+          "about": [
+            {
+              "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+              "item_id": "prepared-assessment"
+            }
+          ],
+          "text": "Supply evidence artifact urn:example:evidence:examplitis-infusion, version 1, containing note 1, revision 1, used for treatment-unsuitable in your assessment. Include the source and reviewed scope. This asks for the existing evidence, not a new treatment-history search."
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:provider:message:examplitis-infusion:receipt-request-evidence",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-provider",
+      "recipient": "urn:example:organization:tutorial-payer",
+      "actor": "urn:example:agent:tutorial-provider",
+      "sent_at": "2026-11-19T14:02:11Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:example:payer:message:examplitis-infusion:request-evidence"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "ecd01f0693b1b705f8899f707dddc63f0d24a171a08c8347b466261a3d0de10d"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:provider:message:examplitis-infusion:supply-evidence",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-provider",
+      "recipient": "urn:example:organization:tutorial-payer",
+      "actor": "urn:example:agent:tutorial-provider",
+      "sent_at": "2026-11-19T14:02:30Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "supporting-note",
+          "type": "SUPPLY",
+          "answers": [
+            {
+              "message_id": "urn:example:payer:message:examplitis-infusion:request-evidence",
+              "item_id": "supporting-note"
+            }
+          ],
+          "completeness": "complete",
+          "text": "Here is the requested evidence artifact with the note included. It is the same evidence revision used in our assessment. Only this note was reviewed; previous treatment outcome remains unresolved.",
+          "data": {
+            "kind": "evidence",
+            "id": "urn:example:evidence:examplitis-infusion",
+            "version": "1",
+            "scope": "The tutorial patient and requested examplitis infusion therapy; only note 1, revision 1, was reviewed. Other treatment records have not been reviewed.",
+            "sources": [
+              {
+                "origin": "Synthetic clinical note for the Criteria tutorial",
+                "version": "1",
+                "date": "2026-11-19",
+                "location": "https://records.example.org/tutorial/notes/1/versions/1",
+                "access": "available"
+              }
+            ],
+            "representation": {
+              "media_type": "text/plain",
+              "access": "available",
+              "content": "Synthetic note for the tutorial patient and requested examplitis infusion therapy. Examplitis is documented. Inhaler treatment is unsuitable because this patient cannot use the required inhaler."
+            },
+            "requirements": {
+              "id": "urn:example:criteria:tutorial-authorization",
+              "version": "draft-3",
+              "kind": "criteria"
+            },
+            "targets": [
+              "diagnosis",
+              "treatment-unsuccessful",
+              "treatment-unsuitable"
+            ]
+          },
+          "sources": [
+            {
+              "origin": "Synthetic clinical note for the Criteria tutorial",
+              "version": "1",
+              "date": "2026-11-19",
+              "location": "https://records.example.org/tutorial/notes/1/versions/1",
+              "access": "available"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "https://records.example.org/tutorial/notes/1/versions/1"
+            ],
+            "period": "Note 1, revision 1, dated 2026-11-19.",
+            "method": "Read the identified note; no search or review of other treatment records.",
+            "gaps": [
+              "The note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed."
+            ],
+            "data_cutoff": "2026-11-19T14:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:payer:message:examplitis-infusion:receipt-supply-evidence",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-payer",
+      "recipient": "urn:example:organization:tutorial-provider",
+      "actor": "urn:example:agent:tutorial-payer",
+      "sent_at": "2026-11-19T14:02:31Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:example:provider:message:examplitis-infusion:supply-evidence"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "1d16414fed97b39ed20d1249b9854a2758ca941c3f57ba7ad2fc74a2c08f2161"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:payer:message:examplitis-infusion:preliminary-finding",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-payer",
+      "recipient": "urn:example:organization:tutorial-provider",
+      "actor": "urn:example:agent:tutorial-payer",
+      "sent_at": "2026-11-19T14:03:00Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "preliminary-finding",
+          "type": "SUPPLY",
+          "about": [
+            {
+              "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+              "item_id": "prepared-assessment"
+            },
+            {
+              "message_id": "urn:example:provider:message:examplitis-infusion:supply-evidence",
+              "item_id": "supporting-note"
+            }
+          ],
+          "text": "After inspecting the supplied note, our preliminary assessment finds treatment-unsuitable satisfied. This reports our finding for that criterion only; it does not adopt the rest of the provider assessment or record a coverage decision.",
+          "data": {
+            "kind": "assessment",
+            "id": "urn:example:assessment:payer-examplitis-infusion",
+            "version": "1",
+            "requirements": {
+              "id": "urn:example:criteria:tutorial-authorization",
+              "version": "draft-3",
+              "kind": "criteria"
+            },
+            "scope": "Preliminary check of treatment-unsuitable for the tutorial patient and requested examplitis infusion therapy, using the supplied note only. Other criteria, full policy eligibility, submission, and coverage decisions are outside this check.",
+            "targets": [
+              "treatment-unsuitable"
+            ],
+            "findings": [
+              {
+                "target_id": "treatment-unsuitable",
+                "state": "satisfied",
+                "applicability": "applies",
+                "explanation": "The supplied note documents a patient-specific reason that inhaler treatment is unsuitable: the patient cannot use the required inhaler. This finding addresses the documented-reason criterion only and does not independently verify every statement in the note.",
+                "basis": [
+                  "urn:example:evidence:examplitis-infusion:1"
+                ]
+              }
+            ]
+          },
+          "sources": [
+            {
+              "origin": "Payer preliminary assessment of the provider-supplied synthetic note against treatment-unsuitable in the tutorial Criteria set.",
+              "version": "1",
+              "date": "2026-11-19",
+              "location": "urn:example:assessment:payer-examplitis-infusion:1",
+              "access": "available"
+            },
+            {
+              "origin": "Synthetic clinical note for the Criteria tutorial",
+              "version": "1",
+              "date": "2026-11-19",
+              "location": "https://records.example.org/tutorial/notes/1/versions/1",
+              "access": "available"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "https://records.example.org/tutorial/notes/1/versions/1"
+            ],
+            "period": "Note 1, revision 1, dated 2026-11-19.",
+            "method": "Inspect the note included in the provider's SUPPLY and compare it with the selected criterion; no independent chart retrieval.",
+            "gaps": [
+              "Other criteria and other patient records were not assessed in this preliminary check."
+            ],
+            "data_cutoff": "2026-11-19T14:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:example:provider:message:examplitis-infusion:receipt-preliminary-finding",
+      "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+      "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+      "sender": "urn:example:organization:tutorial-provider",
+      "recipient": "urn:example:organization:tutorial-payer",
+      "actor": "urn:example:agent:tutorial-provider",
+      "sent_at": "2026-11-19T14:03:01Z",
+      "subject": {
+        "patient": "urn:example:patient:tutorial",
+        "service": "examplitis-infusion"
+      },
+      "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+      "items": [
+        {
+          "item_id": "receipt",
+          "type": "RECEIPT",
+          "for_message": {
+            "message_id": "urn:example:payer:message:examplitis-infusion:preliminary-finding"
+          },
+          "result": "accepted",
+          "received_digest": {
+            "algorithm": "sha-256",
+            "value": "9a7171d05174b5fd66cdd26cee8d69151d36aabb0408b2ca5201213d00b6a25f"
+          }
+        }
+      ]
+    }
+  ]
+}

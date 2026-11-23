@@ -229,11 +229,13 @@
     }
   ],
   "kind": "criteria",
-  "version": "unified-draft-4",
+  "version": "draft-3",
   "title": "Medicare coverage for a patient's stem cell transplant for multiple myeloma",
   "sources": [
     {
-      "origin": "CMS NCD 110.23, version 2, sections A, B.I.4, B.I.7, B.II.2, C.I, C.II.4-5, and D. Patient and service assessment example using an authoritative determination of study qualification. https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=366&ncdver=2"
+      "origin": "CMS NCD 110.23, sections A, B.I.4, B.I.7, B.II.2, C.I, C.II.4-5, and D. Patient and service assessment example using an authoritative determination of study qualification.",
+      "version": "2",
+      "location": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=366&ncdver=2"
     }
   ]
 }

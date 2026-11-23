@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://coin.pages.mitre.org/schemas/criteria.schema.json",
+  "$id": "https://mitre.github.io/COIN/schemas/criteria.schema.json",
   "type": "object",
   "properties": {
     "kind": {

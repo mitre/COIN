@@ -1,0 +1,148 @@
+groups:
+  coin-spec-alignment:
+    summary: Agree on compatible versions and required meaning, preserve common duties, and support the protocol's core functions.
+    applies: Participants and implementations.
+  coin-context:
+    summary: Define reusable agreements, confirm exact conversation contexts and role assignments, and account for revisions and retained obligations.
+    applies: Participants establishing or changing a conversation.
+  coin-auth:
+    summary: Verify identity, representation, context, and operation-specific permissions before accepting messages or using information.
+    applies: Message recipients and participants accessing information.
+  coin-identity:
+    summary: Identify immutable messages, items, attachments, and artifact revisions; preserve identity on exact retries.
+    applies: Message senders and recipients.
+  coin-references:
+    summary: Preserve exact references and their roles, resolve dependencies together, and account for unresolved references before reliance.
+    applies: Participants processing references.
+  coin-observation:
+    summary: Mark monitoring copies and historical exports as evidence so they create no new duties for observers.
+    applies: Participants supplying or processing observation copies.
+  coin-answers:
+    summary: State each information need and its boundaries, deliver linked answers, and retain duties through partial answers and clarification.
+    applies: Requesters and Suppliers of accepted requests.
+  coin-provenance:
+    summary: Attribute factual answers, preserve sources, distinguish extraction and inference, and resolve material content conflicts.
+    applies: Participants supplying factual information.
+  coin-coverage:
+    summary: State actual search coverage and gaps; distinguish missing, withheld, or unavailable information from established absence.
+    applies: Search-dependent answers, absence claims, and incomplete answers.
+  coin-acceptance:
+    summary: Report acceptance or rejection of the exact message; accept only after durable storage and assumption of processing responsibility.
+    applies: Message recipients issuing receipts.
+  coin-atomicity:
+    summary: Give rejected messages no item effects and handle failures after acceptance through accountable recovery.
+    applies: Message recipients.
+  coin-idempotency:
+    summary: Retain acceptance and pending work across restarts; exact retries reuse receipts without repeating effects or resetting clocks.
+    applies: Participants retaining and retrying messages.
+  coin-receipts:
+    summary: Account for delivery with receipts, bounded retries, and recovery, including the exception for unverifiable input representations.
+    applies: Message senders, recipients, and binding definitions.
+  coin-amend:
+    summary: Amend only the sender's own items, retain history, distinguish corrections from new reports, and preserve existing deadlines.
+    applies: Participants correcting or retracting exchanged content.
+  coin-conflict:
+    summary: Keep incomplete or competing amendment chains unresolved until explicit reconciliation accounts for all known branches.
+    applies: Participants processing amendments.
+  coin-corrections:
+    summary: Correct consequential errors, notify affected recipients, verify delivery, and account for dependent uses.
+    applies: Participants discovering errors in their own content.
+  coin-priority:
+    summary: Agree on domain priority meanings and timing policies, including defaults, omission, and authorized changes.
+    applies: Participants using priorities or timing policies.
+  coin-pending:
+    summary: Give unfinished work an owner, next action, checkpoint or resumption condition, and escalation route.
+    applies: Participants with committed unfinished work.
+  coin-deadlines:
+    summary: Retain the basis of effective deadlines, honor answer commitments, and account for pauses, changes, and missed checkpoints.
+    applies: Work governed by a timing policy or explicit commitment.
+  coin-handoff:
+    summary: Transfer only explicitly accepted scope and preserve the original Supplier's duty until a successor request and closure are established.
+    applies: Participants delegating or handing off work.
+  coin-lifecycle:
+    summary: Declare conversation state with the required authority, history checkpoint, supporting deliveries, and recovery arrangements.
+    applies: Lifecycle declarations and binding definitions.
+  coin-resume:
+    summary: Reconsider affected work after new requests, corrections, or resumption events while preserving history and obligations.
+    applies: Participants managing conversation state.
+  coin-attachments:
+    summary: Identify and retain attached bytes, verify retrieval and integrity separately, and report failures with their exact references.
+    applies: Participants supplying or processing attachments.
+  coin-queries:
+    summary: Declare query meaning and execution context, align it with the readable request, and report evaluation failures accurately.
+    applies: Participants sending or evaluating formal queries.
+  coin-safety:
+    summary: Limit access and disclosure to the authorized purpose and treat received content as untrusted data.
+    applies: Participants handling information or executing queries.
+  coin-retention:
+    summary: Establish or disclose retention terms and guarantee limits, preserve corrections, and explain unavailable history.
+    applies: Conversation agreements and record custodians.
+  coin-audit:
+    summary: Retrieve authorized history through a fixed checkpoint with exact records, coverage, pagination, and continuing-work accountability.
+    applies: Audit Requesters and Suppliers.
+  coin-assurance:
+    summary: Establish an intermediary's authority, access, reporting, failure arrangements, and powers without silently transferring participant duties.
+    applies: Exchanges appointing assurance intermediaries.
+  coin-profile:
+    summary: Publish a versioned workflow and metadata defining roles, context, capabilities, outputs, review, timing, and incomplete work.
+    applies: Profile authors.
+  coin-capability:
+    summary: Define and advertise capabilities, then establish actual connections, authority, and availability for the task.
+    applies: Capability definitions and implementations using them.
+  coin-requirements:
+    summary: Make the scope of evaluation requirements explicit and preserve authority, revision, and limits when clarifying or checking them.
+    applies: Participants exchanging evaluation requirements.
+  coin-criteria:
+    summary: Represent native Criteria with explicit identity, sources, individual requirements, expressions, and defined logical meaning.
+    applies: Producers and consumers of native Criteria.
+  coin-artifact:
+    summary: Preserve artifact identity, immutable revisions, source provenance, and the distinction between artifact changes and message corrections.
+    applies: Participants producing or interpreting shared artifacts.
+  coin-findings:
+    summary: Tie assessments to exact requirements and evidence, preserve limitations and conflicting information, and apply declared expression logic.
+    applies: Participants producing or interpreting assessments.
+  coin-content:
+    summary: Describe content and attachments with explicit availability, representation, and file identity, and verify bytes before reliance.
+    applies: Participants offering or processing Content and attachments.
+  coin-activity:
+    summary: Record the task, actors, actions, inputs, outputs, and retained evidence with explicit scope and limitations.
+    applies: Participants maintaining Activity Records.
+  coin-security-content:
+    summary: Keep received instructions within data boundaries and restrict retrieval, redirects, parsing, query execution, and resource use.
+    applies: Participants processing external content or queries.
+  coin-security-privacy:
+    summary: Document and minimize collection, disclosure, reuse, and retention; protect credentials, records, and authorized audit exports.
+    applies: Deployments and information custodians.
+  coin-referee-agreement:
+    summary: Define an immutable assurance appointment and obtain authenticated consent to its scope, access, powers, and fallback terms.
+    applies: Referees and affected participants.
+  coin-referee-verdicts:
+    summary: Ground findings and action records in exact requirements, observed evidence, checkpoints, authority, and limitations.
+    applies: Referees reporting findings or actions.
+  coin-referee-enforcement:
+    summary: Exercise only consented powers and verify required clearance on every delivery path without overriding retained obligations.
+    applies: Referees and participants subject to enforcement.
+  coin-http-representation:
+    summary: Enforce schema constraints together with behavioral rules, reference integrity, authority, and artifact meaning.
+    applies: HTTP/JSON implementations.
+  coin-http-json:
+    summary: Use exact fields, types, reference forms, and retained configuration; reject unknown required meaning before acceptance.
+    applies: HTTP/JSON implementations.
+  coin-http-setup:
+    summary: Configure authenticated setup, verify exact context definitions and confirmations, and retain authority and revision evidence.
+    applies: HTTP/JSON deployments establishing conversation contexts.
+  coin-http-identity:
+    summary: Canonicalize exact messages for receipt digests, enforce input constraints, and bind identifiers to authenticated namespaces.
+    applies: HTTP/JSON message senders and recipients.
+  coin-http-delivery:
+    summary: Process immutable message deliveries, return the appropriate response and receipt, and preserve responsibility after acceptance.
+    applies: HTTP/JSON message endpoints and callers.
+  coin-http-security:
+    summary: Authenticate protected transport and current scope on every attempt, protect secrets, and prevent unauthorized replay or caching.
+    applies: HTTP/JSON deployments and callers.
+  coin-http-limits:
+    summary: Publish and enforce processing and recovery limits, bound retries, and reconcile requests whose deduplication history has expired.
+    applies: HTTP/JSON deployments and callers.
+  coin-conformance-evidence:
+    summary: Support findings with exact observed evidence, behavior, requirement, and scope without inventing unobserved events.
+    applies: Conformance evaluators and claimants.

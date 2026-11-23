@@ -1,92 +1,344 @@
 {
-  "note": "Synthetic partial local history, not a claim of complete shared history. Historical items are evidence and create no new effects.",
-  "messages": [
+  "description": "Synthetic one-page audit. An explained final inability closes the request while preserving an unmet information need. Embedded historical messages are evidence only.",
+  "agreements": [
     {
-      "version": "unified-draft-4",
-      "message_id": "audit:request",
-      "conversation_id": "urn:coin:test:audit-exchange",
-      "sender": "urn:coin:test:auditor",
-      "recipient": "urn:coin:test:custodian",
-      "sent_at": "2026-11-15T14:00:00Z",
-      "subject": "Authorized synthetic audit",
-      "purpose": "conformance demonstration",
-      "items": [
+      "id": "urn:coin:example:agreement:dataset-review",
+      "conversation-agreement-version": "1",
+      "authority": "urn:coin:example:authority:exchange-program",
+      "scope": "Synthetic dataset review conformance-example",
+      "roles": {
+        "requester": "State scoped information needs, answer clarification, and acknowledge delivered messages.",
+        "supplier": "Retrieve authorized records, answer accepted requests or explain inability, and report unfinished work."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+      "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work.",
+      "timing_policy": {
+        "id": "urn:coin:example:conversation-timing",
+        "timing-policy-version": "1",
+        "rules": "Acknowledge within 60 seconds; answer or explain final inability within 10 minutes of acceptance. Report progress at least every 2 minutes. At a missed checkpoint notify the operations contacts. These rules apply to unprioritized work; no priority default is selected."
+      }
+    },
+    {
+      "id": "urn:coin:example:agreement:audit",
+      "conversation-agreement-version": "1",
+      "authority": "urn:coin:example:authority:exchange-program",
+      "scope": "Authorized history of the synthetic dataset-review conversation Inspect retained conversation history and identify its limitations.",
+      "roles": {
+        "auditor": "Request authorized history and acknowledge its delivery while preserving stated coverage limitations.",
+        "custodian": "Supply authorized retained history, context and agreement records, and attachment evidence; explain gaps and any final inability."
+      },
+      "exchange-protocol-version": "draft-3",
+      "binding": {
+        "id": "urn:coin:binding:http-json",
+        "protocol-binding-version": "draft-3"
+      },
+      "profiles": [],
+      "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+      "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+      "retention": {
+        "period": "30 days after the exchange finishes.",
+        "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+      },
+      "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+      "human_escalation_route": "Use each participant's operations contact.",
+      "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work."
+    }
+  ],
+  "contexts": [
+    {
+      "id": "https://example.org/setup/contexts/dataset-review/1",
+      "conversation_id": "urn:coin:test:conversation",
+      "agreement": {
+        "id": "urn:coin:example:agreement:dataset-review",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:coin:test:A",
+        "urn:coin:test:B"
+      ],
+      "role_assignments": {
+        "requester": [
+          "urn:coin:test:A"
+        ],
+        "supplier": [
+          "urn:coin:test:B"
+        ]
+      },
+      "subject": "Synthetic dataset review",
+      "purpose": "conformance-example",
+      "contacts": {
+        "urn:coin:test:A": "mailto:operations-1@example.org",
+        "urn:coin:test:B": "mailto:operations-2@example.org"
+      },
+      "confirmations": [
         {
-          "item_id": "Q",
-          "type": "REQUEST",
-          "text": "Supply authorized history from its beginning through the checkpoint fixed on acceptance, including retained files and gaps.",
-          "audit": {
-            "target_conversation_id": "urn:coin:test:conversation"
+          "participant": "urn:coin:test:A",
+          "actor": "urn:coin:test:A:service",
+          "confirmed_at": "2026-11-15T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/1"
+          }
+        },
+        {
+          "participant": "urn:coin:test:B",
+          "actor": "urn:coin:test:B:service",
+          "confirmed_at": "2026-11-15T13:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/2"
           }
         }
       ]
     },
     {
-      "version": "unified-draft-4",
-      "message_id": "audit:receipt",
-      "conversation_id": "urn:coin:test:audit-exchange",
-      "sender": "urn:coin:test:custodian",
-      "recipient": "urn:coin:test:auditor",
-      "sent_at": "2026-11-15T14:00:00Z",
-      "subject": "Authorized synthetic audit",
-      "purpose": "conformance demonstration",
+      "id": "https://example.org/setup/contexts/audit/1",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "agreement": {
+        "id": "urn:coin:example:agreement:audit",
+        "conversation-agreement-version": "1"
+      },
+      "participants": [
+        "urn:coin:example:auditor",
+        "urn:coin:test:B"
+      ],
+      "role_assignments": {
+        "auditor": [
+          "urn:coin:example:auditor"
+        ],
+        "custodian": [
+          "urn:coin:test:B"
+        ]
+      },
+      "subject": "Authorized history of the synthetic dataset-review conversation",
+      "purpose": "Inspect retained conversation history and identify its limitations.",
+      "contacts": {
+        "urn:coin:example:auditor": "mailto:operations-1@example.org",
+        "urn:coin:test:B": "mailto:operations-2@example.org"
+      },
+      "confirmations": [
+        {
+          "participant": "urn:coin:example:auditor",
+          "actor": "urn:coin:example:auditor:service",
+          "confirmed_at": "2026-11-18T14:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/audit/1"
+          }
+        },
+        {
+          "participant": "urn:coin:test:B",
+          "actor": "urn:coin:test:B:service",
+          "confirmed_at": "2026-11-18T14:55:00Z",
+          "basis": "explicit",
+          "evidence": {
+            "authenticated_setup_record": "https://example.org/setup/acceptances/audit/2"
+          }
+        }
+      ]
+    }
+  ],
+  "setup_records": [
+    {
+      "id": "https://example.org/setup/acceptances/dataset-review/1",
+      "context": "https://example.org/setup/contexts/dataset-review/1",
+      "conversation_id": "urn:coin:test:conversation",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "ae9059c68c4724412f3d7a3647462fef4ee23c17ec5e766ccd8435737251efb8"
+      },
+      "confirmation": {
+        "participant": "urn:coin:test:A",
+        "actor": "urn:coin:test:A:service",
+        "confirmed_at": "2026-11-15T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/dataset-review/2",
+      "context": "https://example.org/setup/contexts/dataset-review/1",
+      "conversation_id": "urn:coin:test:conversation",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "ae9059c68c4724412f3d7a3647462fef4ee23c17ec5e766ccd8435737251efb8"
+      },
+      "confirmation": {
+        "participant": "urn:coin:test:B",
+        "actor": "urn:coin:test:B:service",
+        "confirmed_at": "2026-11-15T13:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/2"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/audit/1",
+      "context": "https://example.org/setup/contexts/audit/1",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "cdc0262a6aa1319153f10464d33c613de92c98a7d00b14e3c947b010ed365c86"
+      },
+      "confirmation": {
+        "participant": "urn:coin:example:auditor",
+        "actor": "urn:coin:example:auditor:service",
+        "confirmed_at": "2026-11-18T14:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/audit/1"
+        }
+      }
+    },
+    {
+      "id": "https://example.org/setup/acceptances/audit/2",
+      "context": "https://example.org/setup/contexts/audit/1",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "definition_digest": {
+        "algorithm": "sha-256",
+        "value": "cdc0262a6aa1319153f10464d33c613de92c98a7d00b14e3c947b010ed365c86"
+      },
+      "confirmation": {
+        "participant": "urn:coin:test:B",
+        "actor": "urn:coin:test:B:service",
+        "confirmed_at": "2026-11-18T14:55:00Z",
+        "basis": "explicit",
+        "evidence": {
+          "authenticated_setup_record": "https://example.org/setup/acceptances/audit/2"
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:audit:request",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "context": "https://example.org/setup/contexts/audit/1",
+      "sender": "urn:coin:example:auditor",
+      "recipient": "urn:coin:test:B",
+      "sent_at": "2026-11-18T15:00:00Z",
+      "subject": "Authorized history of the synthetic dataset-review conversation",
+      "purpose": "Inspect retained conversation history and identify its limitations.",
       "items": [
         {
-          "item_id": "R",
+          "item_id": "history",
+          "type": "REQUEST",
+          "text": "Supply the conversation history from its beginning through this checkpoint, including retained attachments, governing contexts and agreements, and any coverage limitations.",
+          "audit": {
+            "target_conversation_id": "urn:coin:test:conversation",
+            "checkpoint": {
+              "id": "urn:coin:example:checkpoint:dataset-review:1",
+              "captured_at": "2026-11-15T14:10:00Z",
+              "positions": {
+                "urn:coin:test:B": "accepted-log:1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:audit:request:receipt",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "context": "https://example.org/setup/contexts/audit/1",
+      "sender": "urn:coin:test:B",
+      "recipient": "urn:coin:example:auditor",
+      "sent_at": "2026-11-18T15:00:01Z",
+      "subject": "Authorized history of the synthetic dataset-review conversation",
+      "purpose": "Inspect retained conversation history and identify its limitations.",
+      "items": [
+        {
+          "item_id": "receipt",
           "type": "RECEIPT",
           "for_message": {
-            "message_id": "audit:request"
+            "message_id": "urn:coin:example:audit:request"
           },
           "result": "accepted",
           "received_digest": {
             "algorithm": "sha-256",
-            "value": "a299b98547b2e053784870b45d11dd1665edd7212c5cfbb8d9400b494ab3eb79"
+            "value": "8b2b4f5c01c04216bfd6dd4a3e4f92ba6a88fb369ddadd384bbac0c6d1f194ce"
           }
         }
       ]
     },
     {
-      "version": "unified-draft-4",
-      "message_id": "audit:answer",
-      "conversation_id": "urn:coin:test:audit-exchange",
-      "sender": "urn:coin:test:custodian",
-      "recipient": "urn:coin:test:auditor",
-      "sent_at": "2026-11-15T14:00:00Z",
-      "subject": "Authorized synthetic audit",
-      "purpose": "conformance demonstration",
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:audit:answer",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "context": "https://example.org/setup/contexts/audit/1",
+      "sender": "urn:coin:test:B",
+      "recipient": "urn:coin:example:auditor",
+      "sent_at": "2026-11-18T15:00:10Z",
+      "subject": "Authorized history of the synthetic dataset-review conversation",
+      "purpose": "Inspect retained conversation history and identify its limitations.",
       "items": [
         {
-          "item_id": "S",
+          "item_id": "history",
           "type": "SUPPLY",
           "answers": [
             {
-              "message_id": "audit:request",
-              "item_id": "Q"
+              "message_id": "urn:coin:example:audit:request",
+              "item_id": "history"
             }
           ],
           "completeness": "unavailable",
           "gap_reasons": [
-            "unavailable"
+            "withheld"
           ],
-          "text": "Full shared history is unavailable. This is the retained local view at this checkpoint. Other custody and private Activity Records could not be verified. No further collection is promised in this demonstration.",
+          "text": "The retained local view is supplied. Other participant custody cannot be accessed, so the requested shared history cannot be established as complete. No further collection is promised.",
+          "sources": [
+            {
+              "origin": "Synthetic custodian accepted-message and outbound-receipt records.",
+              "version": "snapshot-1",
+              "access": "available"
+            }
+          ],
+          "coverage": {
+            "locations": [
+              "urn:coin:test:B"
+            ],
+            "period": "Beginning through dataset-review checkpoint 1.",
+            "method": "Export the retained local message, its outbound receipt, included bytes, and governing setup.",
+            "gaps": [
+              "Other participant custody is outside this audit grant; completeness of shared history cannot be established."
+            ]
+          },
           "data": {
             "kind": "audit-history",
-            "id": "urn:coin:test:history",
+            "id": "urn:coin:example:audit-history:1",
             "version": "1",
             "target_conversation_id": "urn:coin:test:conversation",
             "checkpoint": {
-              "id": "snapshot:1",
-              "captured_at": "2026-11-15T14:00:00Z",
+              "id": "urn:coin:example:checkpoint:dataset-review:1",
+              "captured_at": "2026-11-15T14:10:00Z",
               "positions": {
-                "urn:coin:test:custodian": "accepted-log-position:1"
+                "urn:coin:test:B": "accepted-log:1"
               }
             },
             "custodians": [
-              "urn:coin:test:custodian"
+              "urn:coin:test:B"
             ],
             "messages": [
               {
-                "version": "unified-draft-4",
+                "exchange-protocol-version": "draft-3",
                 "message_id": "A:file",
                 "conversation_id": "urn:coin:test:conversation",
                 "sender": "urn:coin:test:A",
@@ -129,6 +381,112 @@
                       }
                     ]
                   }
+                ],
+                "context": "https://example.org/setup/contexts/dataset-review/1"
+              },
+              {
+                "exchange-protocol-version": "draft-3",
+                "message_id": "A:file:receipt",
+                "conversation_id": "urn:coin:test:conversation",
+                "context": "https://example.org/setup/contexts/dataset-review/1",
+                "sender": "urn:coin:test:B",
+                "recipient": "urn:coin:test:A",
+                "sent_at": "2026-11-15T14:00:01Z",
+                "subject": "Synthetic dataset review",
+                "purpose": "conformance-example",
+                "items": [
+                  {
+                    "item_id": "receipt",
+                    "type": "RECEIPT",
+                    "for_message": {
+                      "message_id": "A:file"
+                    },
+                    "result": "accepted",
+                    "received_digest": {
+                      "algorithm": "sha-256",
+                      "value": "2caa7d34b7de4ca5f556019ad0e5d4998c9b8b5edb584225985f7fc293f5dbef"
+                    }
+                  }
+                ]
+              }
+            ],
+            "agreements": [
+              {
+                "id": "urn:coin:example:agreement:dataset-review",
+                "conversation-agreement-version": "1",
+                "authority": "urn:coin:example:authority:exchange-program",
+                "scope": "Synthetic dataset review conformance-example",
+                "roles": {
+                  "requester": "State scoped information needs, answer clarification, and acknowledge delivered messages.",
+                  "supplier": "Retrieve authorized records, answer accepted requests or explain inability, and report unfinished work."
+                },
+                "exchange-protocol-version": "draft-3",
+                "binding": {
+                  "id": "urn:coin:binding:http-json",
+                  "protocol-binding-version": "draft-3"
+                },
+                "profiles": [],
+                "acceptance": "Authorized actors confirm each context through the configured authenticated setup service.",
+                "access": "Only the named participants and separately authorized audit or observation may receive the scoped records. Check permissions on every use.",
+                "retention": {
+                  "period": "30 days after the exchange finishes.",
+                  "expiry": "Report authorized expiry as a history limitation; delivery and idempotency guarantees end at expiry."
+                },
+                "declaration_authority": "Either exchanging participant may declare lifecycle state under the protocol checkpoint and receipt rules.",
+                "human_escalation_route": "Use each participant's operations contact.",
+                "reconciliation_procedure": "Pause disputed dependent work and escalate to the operations contacts. Preserve deadlines and unaffected work.",
+                "timing_policy": {
+                  "id": "urn:coin:example:conversation-timing",
+                  "timing-policy-version": "1",
+                  "rules": "Acknowledge within 60 seconds; answer or explain final inability within 10 minutes of acceptance. Report progress at least every 2 minutes. At a missed checkpoint notify the operations contacts. These rules apply to unprioritized work; no priority default is selected."
+                }
+              }
+            ],
+            "contexts": [
+              {
+                "id": "https://example.org/setup/contexts/dataset-review/1",
+                "conversation_id": "urn:coin:test:conversation",
+                "agreement": {
+                  "id": "urn:coin:example:agreement:dataset-review",
+                  "conversation-agreement-version": "1"
+                },
+                "participants": [
+                  "urn:coin:test:A",
+                  "urn:coin:test:B"
+                ],
+                "role_assignments": {
+                  "requester": [
+                    "urn:coin:test:A"
+                  ],
+                  "supplier": [
+                    "urn:coin:test:B"
+                  ]
+                },
+                "subject": "Synthetic dataset review",
+                "purpose": "conformance-example",
+                "contacts": {
+                  "urn:coin:test:A": "mailto:operations-1@example.org",
+                  "urn:coin:test:B": "mailto:operations-2@example.org"
+                },
+                "confirmations": [
+                  {
+                    "participant": "urn:coin:test:A",
+                    "actor": "urn:coin:test:A:service",
+                    "confirmed_at": "2026-11-15T13:55:00Z",
+                    "basis": "explicit",
+                    "evidence": {
+                      "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/1"
+                    }
+                  },
+                  {
+                    "participant": "urn:coin:test:B",
+                    "actor": "urn:coin:test:B:service",
+                    "confirmed_at": "2026-11-15T13:55:00Z",
+                    "basis": "explicit",
+                    "evidence": {
+                      "authenticated_setup_record": "https://example.org/setup/acceptances/dataset-review/2"
+                    }
+                  }
                 ]
               }
             ],
@@ -139,7 +497,7 @@
                   "item_id": "S",
                   "attachment_id": "F1"
                 },
-                "checked_at": "2026-11-15T14:00:00Z",
+                "checked_at": "2026-11-18T15:00:08Z",
                 "current": {
                   "media_type": "text/plain",
                   "access": "available",
@@ -151,57 +509,48 @@
                     "value": "b5b42e7e78d5425f9bab7e3ff17825c4e5837b0a17bccdec768a4fd0e0c220f4"
                   }
                 },
-                "explanation": "Included synthetic bytes are retained and available."
+                "explanation": "The exact originally included bytes are still retained."
               }
             ],
             "activity_records": [],
+            "excluded_records": [
+              {
+                "reason": "restricted",
+                "explanation": "Other participant custody is outside the audit grant; no restricted record identifiers are disclosed."
+              }
+            ],
             "page": {
               "number": 1,
               "last": true,
               "delivered_pages": [
-                "audit:answer"
+                "urn:coin:example:audit:answer"
               ]
             }
-          },
-          "sources": [
-            {
-              "origin": "Synthetic local custody log",
-              "version": "snapshot:1"
-            }
-          ],
-          "coverage": {
-            "locations": [
-              "urn:coin:test:custodian"
-            ],
-            "period": "Beginning through snapshot:1",
-            "method": "Export retained local accepted log and included bytes.",
-            "gaps": [
-              "Other participant custody and private Activity Records were not available."
-            ]
           }
         }
       ]
     },
     {
-      "version": "unified-draft-4",
-      "message_id": "audit:answer-receipt",
-      "conversation_id": "urn:coin:test:audit-exchange",
-      "sender": "urn:coin:test:auditor",
-      "recipient": "urn:coin:test:custodian",
-      "sent_at": "2026-11-15T14:00:00Z",
-      "subject": "Authorized synthetic audit",
-      "purpose": "conformance demonstration",
+      "exchange-protocol-version": "draft-3",
+      "message_id": "urn:coin:example:audit:answer:receipt",
+      "conversation_id": "urn:coin:example:conversation:audit",
+      "context": "https://example.org/setup/contexts/audit/1",
+      "sender": "urn:coin:example:auditor",
+      "recipient": "urn:coin:test:B",
+      "sent_at": "2026-11-18T15:00:11Z",
+      "subject": "Authorized history of the synthetic dataset-review conversation",
+      "purpose": "Inspect retained conversation history and identify its limitations.",
       "items": [
         {
-          "item_id": "R",
+          "item_id": "receipt",
           "type": "RECEIPT",
           "for_message": {
-            "message_id": "audit:answer"
+            "message_id": "urn:coin:example:audit:answer"
           },
           "result": "accepted",
           "received_digest": {
             "algorithm": "sha-256",
-            "value": "d4cff2beb35f5973c51f851057558297bc80697960302943a0f3db7b43fe018c"
+            "value": "333ce8613f80aff83960550501e4923f4ede96001f943f09ffb393446cbfc286"
           }
         }
       ]

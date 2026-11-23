@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://coin.pages.mitre.org/schemas/common.schema.json",
+  "$id": "https://mitre.github.io/COIN/schemas/common.schema.json",
   "$defs": {
     "message_ref": {
       "type": "object",
@@ -179,7 +179,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "execution_records": {
           "type": "array",
@@ -279,7 +279,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "retrieval": {
           "type": "object"
@@ -368,7 +368,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "version": {
           "type": "string",
@@ -569,7 +569,7 @@
           "type": "string",
           "minLength": 1
         },
-        "version": {
+        "query-language-version": {
           "type": "string",
           "minLength": 1
         },
@@ -585,22 +585,9 @@
           "$ref": "#/$defs/attachment_ref"
         },
         "data_model": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "format": "uri"
-            },
-            "version": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "id"
-          ],
-          "additionalProperties": false
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
         },
         "parameters": {
           "type": "object",
@@ -608,8 +595,12 @@
             "$ref": "#/$defs/parameter"
           }
         },
-        "context": {
+        "query_context": {
           "type": "object"
+        },
+        "data-model-version": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
@@ -637,7 +628,12 @@
             ]
           }
         }
-      ]
+      ],
+      "dependentRequired": {
+        "data-model-version": [
+          "data_model"
+        ]
+      }
     },
     "operation": {
       "type": "object",
@@ -673,7 +669,7 @@
                 "type": "object",
                 "properties": {
                   "profile": {
-                    "$ref": "#/$defs/artifact_ref"
+                    "$ref": "#/$defs/profile_ref"
                   },
                   "context": {
                     "type": "object"
@@ -765,7 +761,7 @@
           "type": "string",
           "minLength": 1,
           "format": "date-time",
-          "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "positions": {
           "type": "object",
@@ -791,7 +787,7 @@
           "minLength": 1,
           "format": "uri"
         },
-        "version": {
+        "priority-vocabulary-version": {
           "type": "string",
           "minLength": 1
         },
@@ -802,8 +798,251 @@
       },
       "required": [
         "system",
-        "version",
+        "priority-vocabulary-version",
         "code"
+      ],
+      "additionalProperties": false
+    },
+    "agreement_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "conversation-agreement-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "conversation-agreement-version"
+      ],
+      "additionalProperties": false
+    },
+    "binding_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "protocol-binding-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "protocol-binding-version"
+      ],
+      "additionalProperties": false
+    },
+    "profile_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "profile-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "profile-version"
+      ],
+      "additionalProperties": false
+    },
+    "capability_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "capability-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "capability-version"
+      ],
+      "additionalProperties": false
+    },
+    "timing_policy_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "timing-policy-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "timing-policy-version"
+      ],
+      "additionalProperties": false
+    },
+    "retention_policy_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "retention-policy-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "retention-policy-version"
+      ],
+      "additionalProperties": false
+    },
+    "access_policy_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "access-policy-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "access-policy-version"
+      ],
+      "additionalProperties": false
+    },
+    "standing_arrangement_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "standing-arrangement-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "standing-arrangement-version"
+      ],
+      "additionalProperties": false
+    },
+    "priority_system_ref": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "priority-vocabulary-version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "system",
+        "priority-vocabulary-version"
       ],
       "additionalProperties": false
     }

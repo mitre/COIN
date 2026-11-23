@@ -1,10 +1,10 @@
 {
-  "version": "unified-draft-4",
+  "exchange-protocol-version": "draft-3",
   "message_id": "A:query",
   "conversation_id": "urn:coin:test:conversation",
   "agreement": {
-    "id": "urn:coin:test:agreement",
-    "version": "1"
+    "id": "urn:coin:example:agreement:dataset-review",
+    "conversation-agreement-version": "1"
   },
   "sender": "urn:coin:test:A",
   "recipient": "urn:coin:test:B",
@@ -18,24 +18,23 @@
       "text": "Count person records born in or before 2000 in the authorized dataset.",
       "query": {
         "language": "sql",
-        "version": "SQL:2016",
         "dialect": "postgresql",
         "expression": "SELECT COUNT(*) AS person_count FROM person WHERE year_of_birth <= $1",
-        "data_model": {
-          "id": "urn:omop:cdm",
-          "version": "5.4"
-        },
+        "data_model": "urn:omop:cdm",
         "parameters": {
           "1": {
             "type": "integer",
             "value": 2000
           }
         },
-        "context": {
+        "query-language-version": "SQL:2016",
+        "query_context": {
           "parameter_style": "positional-dollar",
           "dataset": "urn:coin:test:dataset-v1"
-        }
+        },
+        "data-model-version": "5.4"
       }
     }
-  ]
+  ],
+  "context": "https://example.org/setup/contexts/dataset-review/1"
 }

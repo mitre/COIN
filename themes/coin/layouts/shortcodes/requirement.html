@@ -2,4 +2,4 @@
 {{- if not (findRE `^coin-[a-z0-9]+(-[a-z0-9]+)*$` $id) -}}
   {{- errorf "Invalid COIN requirement identifier: %s" $id -}}
 {{- end -}}
-<strong class="requirement-label"><a id="{{ $id }}" href="#{{ $id }}" aria-label="Link to requirement {{ $id }}">Requirement #{{ $id }}</a>.</strong>
+<span class="requirement-label" id="{{ $id }}"><span class="requirement-label-kind">Requirement</span> <a href="#{{ $id }}" aria-label="Link to requirement {{ $id }}">#{{ $id }}</a></span>

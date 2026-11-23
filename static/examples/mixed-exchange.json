@@ -2,7 +2,7 @@
   "description": "Informative synthetic exchange; archive work and the clarification answer remain outstanding.",
   "messages": [
     {
-      "version": "unified-draft-4",
+      "exchange-protocol-version": "draft-3",
       "message_id": "A:1",
       "conversation_id": "urn:coin:test:conversation",
       "sender": "urn:coin:test:A",
@@ -16,10 +16,11 @@
           "type": "REQUEST",
           "text": "What records are available, and what remains unchecked?"
         }
-      ]
+      ],
+      "context": "https://example.org/setup/contexts/dataset-review/1"
     },
     {
-      "version": "unified-draft-4",
+      "exchange-protocol-version": "draft-3",
       "message_id": "B:r1",
       "conversation_id": "urn:coin:test:conversation",
       "sender": "urn:coin:test:B",
@@ -37,13 +38,14 @@
           "result": "accepted",
           "received_digest": {
             "algorithm": "sha-256",
-            "value": "8f6d1d699f39569da6947a61b884c69a4be43c90c31ba335d98aa532160e531c"
+            "value": "fc1b430c750efc7f10ae8d1005d29e119e1672bf7a432a85cef94448327d6241"
           }
         }
-      ]
+      ],
+      "context": "https://example.org/setup/contexts/dataset-review/1"
     },
     {
-      "version": "unified-draft-4",
+      "exchange-protocol-version": "draft-3",
       "message_id": "B:1",
       "conversation_id": "urn:coin:test:conversation",
       "sender": "urn:coin:test:B",
@@ -100,13 +102,16 @@
           "fallback": "Report inability and escalate to the recorded owner at the checkpoint.",
           "timing_policy": {
             "id": "urn:coin:example:conversation-timing",
-            "version": "1"
-          }
+            "timing-policy-version": "1"
+          },
+          "owner": "urn:coin:test:B",
+          "due_at": "2026-11-15T14:02:00Z"
         }
-      ]
+      ],
+      "context": "https://example.org/setup/contexts/dataset-review/1"
     },
     {
-      "version": "unified-draft-4",
+      "exchange-protocol-version": "draft-3",
       "message_id": "A:r1",
       "conversation_id": "urn:coin:test:conversation",
       "sender": "urn:coin:test:A",
@@ -124,10 +129,11 @@
           "result": "accepted",
           "received_digest": {
             "algorithm": "sha-256",
-            "value": "efa18fbe7620ff661c3a803aec710785ff00d13112a0b63dbaec8360aae6cc16"
+            "value": "318725d93e6d5f9338ba723f2638c973b8a125feb9423a9a8e73bf96d0015091"
           }
         }
-      ]
+      ],
+      "context": "https://example.org/setup/contexts/dataset-review/1"
     }
   ]
 }

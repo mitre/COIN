@@ -1,0 +1,196 @@
+{
+  "criteria": {
+    "kind": "criteria",
+    "id": "urn:example:criteria:tutorial-authorization",
+    "version": "draft-3",
+    "title": "Authorization of examplitis infusion therapy",
+    "sources": [
+      {
+        "origin": "Hypothetical requirement for this tutorial"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "diagnosis",
+        "statement": "The patient has examplitis."
+      },
+      {
+        "id": "treatment-unsuccessful",
+        "statement": "Previous inhaler treatment for the patient was unsuccessful."
+      },
+      {
+        "id": "treatment-unsuitable",
+        "statement": "There is a documented reason that inhaler treatment is unsuitable for the patient."
+      }
+    ],
+    "expressions": [
+      {
+        "id": "treatment-requirement",
+        "operator": "any",
+        "operands": [
+          "treatment-unsuccessful",
+          "treatment-unsuitable"
+        ]
+      },
+      {
+        "id": "eligibility",
+        "operator": "all",
+        "operands": [
+          "diagnosis",
+          "treatment-requirement"
+        ]
+      }
+    ],
+    "result": "eligibility"
+  },
+  "evidence": {
+    "kind": "evidence",
+    "id": "urn:example:evidence:examplitis-infusion",
+    "version": "1",
+    "scope": "The tutorial patient and requested examplitis infusion therapy; only note 1, revision 1, was reviewed. Other treatment records have not been reviewed.",
+    "sources": [
+      {
+        "origin": "Synthetic clinical note for the Criteria tutorial",
+        "version": "1",
+        "date": "2026-11-19",
+        "location": "https://records.example.org/tutorial/notes/1/versions/1",
+        "access": "available"
+      }
+    ],
+    "representation": {
+      "media_type": "text/plain",
+      "access": "available",
+      "content": "Synthetic note for the tutorial patient and requested examplitis infusion therapy. Examplitis is documented. Inhaler treatment is unsuitable because this patient cannot use the required inhaler."
+    },
+    "requirements": {
+      "id": "urn:example:criteria:tutorial-authorization",
+      "version": "draft-3",
+      "kind": "criteria"
+    },
+    "targets": [
+      "diagnosis",
+      "treatment-unsuccessful",
+      "treatment-unsuitable"
+    ]
+  },
+  "assessment": {
+    "kind": "assessment",
+    "id": "urn:example:assessment:examplitis-infusion",
+    "version": "1",
+    "requirements": {
+      "id": "urn:example:criteria:tutorial-authorization",
+      "version": "draft-3",
+      "kind": "criteria"
+    },
+    "scope": "The tutorial patient and requested examplitis infusion therapy; only note 1, revision 1, was reviewed. Other treatment records have not been reviewed.",
+    "targets": [
+      "diagnosis",
+      "treatment-unsuccessful",
+      "treatment-unsuitable",
+      "treatment-requirement",
+      "eligibility"
+    ],
+    "findings": [
+      {
+        "target_id": "diagnosis",
+        "state": "satisfied",
+        "applicability": "applies",
+        "explanation": "The synthetic note documents examplitis for the tutorial patient.",
+        "basis": [
+          "urn:example:evidence:examplitis-infusion:1"
+        ]
+      },
+      {
+        "target_id": "treatment-unsuccessful",
+        "state": "unresolved",
+        "applicability": "applies",
+        "explanation": "The reviewed note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed.",
+        "basis": [
+          "urn:example:evidence:examplitis-infusion:1"
+        ]
+      },
+      {
+        "target_id": "treatment-unsuitable",
+        "state": "satisfied",
+        "applicability": "applies",
+        "explanation": "The synthetic note documents a patient-specific reason that inhaler treatment is unsuitable.",
+        "basis": [
+          "urn:example:evidence:examplitis-infusion:1"
+        ]
+      },
+      {
+        "target_id": "treatment-requirement",
+        "state": "satisfied",
+        "applicability": "applies",
+        "explanation": "At least one treatment alternative is satisfied. The unresolved treatment-outcome finding does not prevent this any expression from being satisfied.",
+        "basis": [
+          "urn:example:assessment:examplitis-infusion:1#/findings/1",
+          "urn:example:assessment:examplitis-infusion:1#/findings/2"
+        ]
+      },
+      {
+        "target_id": "eligibility",
+        "state": "satisfied",
+        "applicability": "applies",
+        "explanation": "Diagnosis and the treatment requirement are both satisfied. This is a finding against the fictional criteria, not a coverage decision.",
+        "basis": [
+          "urn:example:assessment:examplitis-infusion:1#/findings/0",
+          "urn:example:assessment:examplitis-infusion:1#/findings/3"
+        ]
+      }
+    ]
+  },
+  "activity_record": {
+    "kind": "activity-record",
+    "id": "urn:example:activity:examplitis-infusion",
+    "version": "1",
+    "participant": "urn:example:organization:tutorial-provider",
+    "context": {
+      "subject": "urn:example:patient:tutorial",
+      "service": "examplitis-infusion",
+      "purpose": "Prepare evidence against the hypothetical criteria for examplitis infusion therapy."
+    },
+    "activities": [
+      {
+        "id": "retrieve-note",
+        "at": "2026-11-19T14:00:00Z",
+        "actor": "urn:example:agent:tutorial-provider",
+        "action": "Retrieve note 1, revision 1, from the authorized synthetic record source.",
+        "outcome": "Retrieved the note and preserved it as evidence. No other treatment records were reviewed.",
+        "inputs": [
+          "https://records.example.org/tutorial/notes/1/versions/1"
+        ],
+        "outputs": [
+          "urn:example:evidence:examplitis-infusion:1"
+        ],
+        "exchange": {
+          "protocol": "http",
+          "attempt_id": "retrieve-note-attempt-1",
+          "request": {
+            "method": "GET",
+            "service": "urn:example:service:tutorial-records",
+            "path": "/tutorial/notes/1/versions/1"
+          },
+          "response": {
+            "status": 200,
+            "body": "Synthetic note for the tutorial patient and requested examplitis infusion therapy. Examplitis is documented. Inhaler treatment is unsuitable because this patient cannot use the required inhaler."
+          }
+        }
+      },
+      {
+        "id": "assess-criteria",
+        "at": "2026-11-19T14:01:00Z",
+        "actor": "urn:example:agent:tutorial-provider",
+        "action": "Assess the tutorial criteria using the retrieved note and apply the declared all and any operators.",
+        "outcome": "Diagnosis and the unsuitable-treatment alternative are satisfied. Previous treatment outcome remains unresolved. The treatment and eligibility expressions are satisfied. Review and handoff are not recorded here.",
+        "inputs": [
+          "urn:example:criteria:tutorial-authorization:draft-3",
+          "urn:example:evidence:examplitis-infusion:1"
+        ],
+        "outputs": [
+          "urn:example:assessment:examplitis-infusion:1"
+        ]
+      }
+    ]
+  }
+}

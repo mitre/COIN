@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mitre.github.io/COIN/schemas/conversation.schema.json",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/agreement"
+    },
+    {
+      "$ref": "#/$defs/context"
+    },
+    {
+      "$ref": "#/$defs/setup_record"
+    }
+  ],
+  "$defs": {
+    "agreement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "conversation-agreement-version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roles": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exchange-protocol-version": {
+          "const": "draft-3"
+        },
+        "binding": {
+          "$ref": "common.schema.json#/$defs/binding_ref"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/profile_ref"
+          },
+          "minItems": 0
+        },
+        "required_additional_capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/capability_ref"
+          },
+          "minItems": 0
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timing_policy": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "access": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "retention": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "declaration_authority": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "reconciliation_procedure": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "human_escalation_route": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "referee": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "conversation-agreement-version",
+        "authority",
+        "scope",
+        "roles",
+        "exchange-protocol-version",
+        "binding"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agreement": {
+          "$ref": "common.schema.json#/$defs/agreement_ref"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "role_assignments": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "subject": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timing_policy": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "retention_policy": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "access_policy": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "contacts": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "referee": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri"
+            },
+            "authority": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri"
+            }
+          },
+          "required": [
+            "participant",
+            "authority"
+          ],
+          "additionalProperties": false
+        },
+        "previous": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "confirmations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/confirmation"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "conversation_id",
+        "agreement",
+        "participants",
+        "role_assignments",
+        "confirmations"
+      ],
+      "additionalProperties": false
+    },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "participant": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "confirmed_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "basis": {
+          "oneOf": [
+            {
+              "const": "explicit"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "standing_arrangement": {
+                  "$ref": "common.schema.json#/$defs/standing_arrangement_ref"
+                }
+              },
+              "required": [
+                "standing_arrangement"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "authenticated_setup_record": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uri"
+            }
+          },
+          "required": [
+            "authenticated_setup_record"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "participant",
+        "actor",
+        "confirmed_at",
+        "basis",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "setup_record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition_digest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "confirmation": {
+          "$ref": "#/$defs/confirmation"
+        },
+        "transition": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "context",
+        "conversation_id",
+        "definition_digest",
+        "confirmation"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

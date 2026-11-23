@@ -1,5 +1,5 @@
 {
-  "version": "unified-draft-4",
+  "exchange-protocol-version": "draft-3",
   "message_id": "A:file",
   "conversation_id": "urn:coin:test:conversation",
   "sender": "urn:coin:test:A",
@@ -42,5 +42,6 @@
         }
       ]
     }
-  ]
+  ],
+  "context": "https://example.org/setup/contexts/dataset-review/1"
 }

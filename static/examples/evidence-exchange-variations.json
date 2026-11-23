@@ -1,0 +1,458 @@
+{
+  "description": "Two independent teaching variations on evidence-exchange.json. For each scenario, retain the base agreement, confirmed context, setup records, and applicable artifacts; use only the listed base_messages in order, followed by that scenario's messages. Do not combine the two scenarios. These are synthetic examples, not observations from running endpoints.",
+  "base_example": "https://mitre.github.io/COIN/examples/evidence-exchange.json",
+  "scenarios": [
+    {
+      "id": "unavailable-evidence",
+      "description": "An alternative ending after the supporting-note request is accepted. The retained evidence store cannot be read. The original successful answer and payer finding do not occur in this variation.",
+      "base_messages": [
+        "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+        "urn:example:payer:message:examplitis-infusion:receipt-prepared-assessment",
+        "urn:example:payer:message:examplitis-infusion:request-evidence",
+        "urn:example:provider:message:examplitis-infusion:receipt-request-evidence"
+      ],
+      "messages": [
+        {
+          "exchange-protocol-version": "draft-3",
+          "message_id": "urn:example:provider:message:examplitis-infusion:evidence-unavailable",
+          "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+          "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+          "sender": "urn:example:organization:tutorial-provider",
+          "recipient": "urn:example:organization:tutorial-payer",
+          "actor": "urn:example:agent:tutorial-provider",
+          "sent_at": "2026-11-19T14:02:30Z",
+          "subject": {
+            "patient": "urn:example:patient:tutorial",
+            "service": "examplitis-infusion"
+          },
+          "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+          "items": [
+            {
+              "item_id": "supporting-note",
+              "type": "SUPPLY",
+              "answers": [
+                {
+                  "message_id": "urn:example:payer:message:examplitis-infusion:request-evidence",
+                  "item_id": "supporting-note"
+                }
+              ],
+              "completeness": "unavailable",
+              "text": "The evidence store holding the retained note is unavailable, and no authorized alternative copy can be supplied. This is final inability for the requested note, with no promised follow-up in this exchange. The earlier assessment remains a historical report whose supporting note the payer has not inspected. This does not establish that the note or clinical facts are absent.",
+              "gap_reasons": [
+                "unavailable"
+              ],
+              "sources": [
+                {
+                  "origin": "Firsthand report by the provider of its failed attempt to read the retained evidence store.",
+                  "date": "2026-11-19",
+                  "access": "unavailable"
+                }
+              ],
+              "coverage": {
+                "locations": [
+                  "https://records.example.org/tutorial/notes/1/versions/1"
+                ],
+                "period": "The retained copy of note 1, revision 1, requested for the examplitis infusion therapy check.",
+                "method": "Attempted to read the evidence store holding the retained note; the read failed before content was returned.",
+                "gaps": [
+                  "The exact supporting note is unavailable for inspection. No other source was checked."
+                ],
+                "data_cutoff": "2026-11-19T14:02:30Z"
+              }
+            }
+          ]
+        },
+        {
+          "exchange-protocol-version": "draft-3",
+          "message_id": "urn:example:payer:message:examplitis-infusion:receipt-evidence-unavailable",
+          "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+          "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+          "sender": "urn:example:organization:tutorial-payer",
+          "recipient": "urn:example:organization:tutorial-provider",
+          "actor": "urn:example:agent:tutorial-payer",
+          "sent_at": "2026-11-19T14:02:31Z",
+          "subject": {
+            "patient": "urn:example:patient:tutorial",
+            "service": "examplitis-infusion"
+          },
+          "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+          "items": [
+            {
+              "item_id": "receipt",
+              "type": "RECEIPT",
+              "for_message": {
+                "message_id": "urn:example:provider:message:examplitis-infusion:evidence-unavailable"
+              },
+              "result": "accepted",
+              "received_digest": {
+                "algorithm": "sha-256",
+                "value": "079b9daff1cca95719d67ed978fb956b474570b819509c6b86ce7dff36316023"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corrected-source-date",
+      "description": "A continuation after the complete original exchange. The source note was dated 2026-11-18; the exchanged metadata incorrectly said 2026-11-19. The source note text and revision are unchanged. Each sender corrects its own reports and explicitly reconsiders the finding states. No participant, purpose, service scope, or context definition changes.",
+      "base_messages": [
+        "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+        "urn:example:payer:message:examplitis-infusion:receipt-prepared-assessment",
+        "urn:example:payer:message:examplitis-infusion:request-evidence",
+        "urn:example:provider:message:examplitis-infusion:receipt-request-evidence",
+        "urn:example:provider:message:examplitis-infusion:supply-evidence",
+        "urn:example:payer:message:examplitis-infusion:receipt-supply-evidence",
+        "urn:example:payer:message:examplitis-infusion:preliminary-finding",
+        "urn:example:provider:message:examplitis-infusion:receipt-preliminary-finding"
+      ],
+      "content_references": {
+        "urn:example:evidence:examplitis-infusion:2": "#/scenarios/1/messages/0/items/0/replacement/data",
+        "urn:example:assessment:examplitis-infusion:2": "#/scenarios/1/messages/0/items/1/replacement/data",
+        "urn:example:assessment:payer-examplitis-infusion:2": "#/scenarios/1/messages/2/items/0/replacement/data"
+      },
+      "messages": [
+        {
+          "exchange-protocol-version": "draft-3",
+          "message_id": "urn:example:provider:message:examplitis-infusion:correct-note-date",
+          "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+          "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+          "sender": "urn:example:organization:tutorial-provider",
+          "recipient": "urn:example:organization:tutorial-payer",
+          "actor": "urn:example:agent:tutorial-provider",
+          "sent_at": "2026-11-19T14:04:00Z",
+          "subject": {
+            "patient": "urn:example:patient:tutorial",
+            "service": "examplitis-infusion"
+          },
+          "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+          "items": [
+            {
+              "item_id": "correct-evidence",
+              "type": "AMEND",
+              "target": {
+                "message_id": "urn:example:provider:message:examplitis-infusion:supply-evidence",
+                "item_id": "supporting-note"
+              },
+              "operation": "replace",
+              "reason": "The source note date was transcribed incorrectly in the evidence metadata; it is 2026-11-18.",
+              "replacement": {
+                "type": "SUPPLY",
+                "answers": [
+                  {
+                    "message_id": "urn:example:payer:message:examplitis-infusion:request-evidence",
+                    "item_id": "supporting-note"
+                  }
+                ],
+                "completeness": "complete",
+                "text": "The note date was transcribed incorrectly in the supplied evidence metadata. The correct date is 2026-11-18. Evidence artifact revision 2 corrects that date; the source note remains revision 1 and its included text is unchanged. This corrected evidence still answers the request for the exact supporting note.",
+                "data": {
+                  "kind": "evidence",
+                  "id": "urn:example:evidence:examplitis-infusion",
+                  "version": "2",
+                  "scope": "The tutorial patient and requested examplitis infusion therapy; only note 1, revision 1, was reviewed. Other treatment records have not been reviewed.",
+                  "sources": [
+                    {
+                      "origin": "Synthetic clinical note for the Criteria tutorial",
+                      "version": "1",
+                      "date": "2026-11-18",
+                      "location": "https://records.example.org/tutorial/notes/1/versions/1",
+                      "access": "available"
+                    }
+                  ],
+                  "representation": {
+                    "media_type": "text/plain",
+                    "access": "available",
+                    "content": "Synthetic note for the tutorial patient and requested examplitis infusion therapy. Examplitis is documented. Inhaler treatment is unsuitable because this patient cannot use the required inhaler."
+                  },
+                  "requirements": {
+                    "id": "urn:example:criteria:tutorial-authorization",
+                    "version": "draft-3",
+                    "kind": "criteria"
+                  },
+                  "targets": [
+                    "diagnosis",
+                    "treatment-unsuccessful",
+                    "treatment-unsuitable"
+                  ]
+                },
+                "sources": [
+                  {
+                    "origin": "Synthetic clinical note for the Criteria tutorial",
+                    "version": "1",
+                    "date": "2026-11-18",
+                    "location": "https://records.example.org/tutorial/notes/1/versions/1",
+                    "access": "available"
+                  }
+                ],
+                "coverage": {
+                  "locations": [
+                    "https://records.example.org/tutorial/notes/1/versions/1"
+                  ],
+                  "period": "Note 1, revision 1, dated 2026-11-18; its date was previously transcribed as 2026-11-19.",
+                  "method": "Read the identified note; no search or review of other treatment records.",
+                  "gaps": [
+                    "The note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed."
+                  ],
+                  "data_cutoff": "2026-11-19T14:00:00Z"
+                }
+              }
+            },
+            {
+              "item_id": "correct-preparation",
+              "type": "AMEND",
+              "target": {
+                "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+                "item_id": "prepared-assessment"
+              },
+              "operation": "replace",
+              "reason": "Correct the same source-date error in preparation coverage and retain the reassessment against evidence revision 2.",
+              "replacement": {
+                "type": "SUPPLY",
+                "text": "The provider has checked the corrected note date against the same tutorial Criteria revision. These criteria impose no note-date interval, and the note content is unchanged. The reported finding states remain unchanged; this replacement corrects the coverage date and identifies the corrected evidence revision. It records no coverage decision.",
+                "data": {
+                  "kind": "assessment",
+                  "id": "urn:example:assessment:examplitis-infusion",
+                  "version": "2",
+                  "requirements": {
+                    "id": "urn:example:criteria:tutorial-authorization",
+                    "version": "draft-3",
+                    "kind": "criteria"
+                  },
+                  "scope": "The tutorial patient and requested examplitis infusion therapy; only note 1, revision 1, was reviewed. Other treatment records have not been reviewed.",
+                  "targets": [
+                    "diagnosis",
+                    "treatment-unsuccessful",
+                    "treatment-unsuitable",
+                    "treatment-requirement",
+                    "eligibility"
+                  ],
+                  "findings": [
+                    {
+                      "target_id": "diagnosis",
+                      "state": "satisfied",
+                      "applicability": "applies",
+                      "explanation": "The synthetic note documents examplitis for the tutorial patient.",
+                      "basis": [
+                        "urn:example:evidence:examplitis-infusion:2"
+                      ]
+                    },
+                    {
+                      "target_id": "treatment-unsuccessful",
+                      "state": "unresolved",
+                      "applicability": "applies",
+                      "explanation": "The reviewed note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed.",
+                      "basis": [
+                        "urn:example:evidence:examplitis-infusion:2"
+                      ]
+                    },
+                    {
+                      "target_id": "treatment-unsuitable",
+                      "state": "satisfied",
+                      "applicability": "applies",
+                      "explanation": "The synthetic note documents a patient-specific reason that inhaler treatment is unsuitable.",
+                      "basis": [
+                        "urn:example:evidence:examplitis-infusion:2"
+                      ]
+                    },
+                    {
+                      "target_id": "treatment-requirement",
+                      "state": "satisfied",
+                      "applicability": "applies",
+                      "explanation": "At least one treatment alternative is satisfied. The unresolved treatment-outcome finding does not prevent this any expression from being satisfied.",
+                      "basis": [
+                        "urn:example:assessment:examplitis-infusion:2#/findings/1",
+                        "urn:example:assessment:examplitis-infusion:2#/findings/2"
+                      ]
+                    },
+                    {
+                      "target_id": "eligibility",
+                      "state": "satisfied",
+                      "applicability": "applies",
+                      "explanation": "Diagnosis and the treatment requirement are both satisfied. This is a finding against the fictional criteria, not a coverage decision.",
+                      "basis": [
+                        "urn:example:assessment:examplitis-infusion:2#/findings/0",
+                        "urn:example:assessment:examplitis-infusion:2#/findings/3"
+                      ]
+                    }
+                  ]
+                },
+                "sources": [
+                  {
+                    "origin": "Provider preparation assessment of the identified synthetic note against the tutorial Criteria set.",
+                    "version": "2",
+                    "date": "2026-11-19",
+                    "location": "urn:example:assessment:examplitis-infusion:2",
+                    "access": "available"
+                  }
+                ],
+                "coverage": {
+                  "locations": [
+                    "https://records.example.org/tutorial/notes/1/versions/1"
+                  ],
+                  "period": "Note 1, revision 1, dated 2026-11-18; its date was previously transcribed as 2026-11-19.",
+                  "method": "Read the identified note; no search or review of other treatment records.",
+                  "gaps": [
+                    "The note does not establish the outcome of previous inhaler treatment. Other treatment records have not been reviewed."
+                  ],
+                  "data_cutoff": "2026-11-19T14:00:00Z"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "exchange-protocol-version": "draft-3",
+          "message_id": "urn:example:payer:message:examplitis-infusion:receipt-correct-note-date",
+          "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+          "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+          "sender": "urn:example:organization:tutorial-payer",
+          "recipient": "urn:example:organization:tutorial-provider",
+          "actor": "urn:example:agent:tutorial-payer",
+          "sent_at": "2026-11-19T14:04:01Z",
+          "subject": {
+            "patient": "urn:example:patient:tutorial",
+            "service": "examplitis-infusion"
+          },
+          "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+          "items": [
+            {
+              "item_id": "receipt",
+              "type": "RECEIPT",
+              "for_message": {
+                "message_id": "urn:example:provider:message:examplitis-infusion:correct-note-date"
+              },
+              "result": "accepted",
+              "received_digest": {
+                "algorithm": "sha-256",
+                "value": "b68ccb99bf7acfc39a8c242a608483ef2cfc8059c88366221ceed90f4c517e1c"
+              }
+            }
+          ]
+        },
+        {
+          "exchange-protocol-version": "draft-3",
+          "message_id": "urn:example:payer:message:examplitis-infusion:correct-finding-date",
+          "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+          "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+          "sender": "urn:example:organization:tutorial-payer",
+          "recipient": "urn:example:organization:tutorial-provider",
+          "actor": "urn:example:agent:tutorial-payer",
+          "sent_at": "2026-11-19T14:04:30Z",
+          "subject": {
+            "patient": "urn:example:patient:tutorial",
+            "service": "examplitis-infusion"
+          },
+          "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+          "items": [
+            {
+              "item_id": "correct-preliminary-finding",
+              "type": "AMEND",
+              "target": {
+                "message_id": "urn:example:payer:message:examplitis-infusion:preliminary-finding",
+                "item_id": "preliminary-finding"
+              },
+              "operation": "replace",
+              "reason": "The preliminary report copied the incorrect note date. The payer has checked the correction and its effect on treatment-unsuitable.",
+              "replacement": {
+                "type": "SUPPLY",
+                "about": [
+                  {
+                    "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment",
+                    "item_id": "prepared-assessment"
+                  },
+                  {
+                    "message_id": "urn:example:provider:message:examplitis-infusion:supply-evidence",
+                    "item_id": "supporting-note"
+                  }
+                ],
+                "text": "The payer has checked the corrected note date against the same tutorial Criteria revision. These criteria impose no note-date interval, and the note content is unchanged. The reported finding states remain unchanged; this replacement corrects the coverage date and identifies the corrected evidence revision. It records no coverage decision.",
+                "data": {
+                  "kind": "assessment",
+                  "id": "urn:example:assessment:payer-examplitis-infusion",
+                  "version": "2",
+                  "requirements": {
+                    "id": "urn:example:criteria:tutorial-authorization",
+                    "version": "draft-3",
+                    "kind": "criteria"
+                  },
+                  "scope": "Preliminary check of treatment-unsuitable for the tutorial patient and requested examplitis infusion therapy, using the supplied note only. Other criteria, full policy eligibility, submission, and coverage decisions are outside this check.",
+                  "targets": [
+                    "treatment-unsuitable"
+                  ],
+                  "findings": [
+                    {
+                      "target_id": "treatment-unsuitable",
+                      "state": "satisfied",
+                      "applicability": "applies",
+                      "explanation": "The supplied note documents a patient-specific reason that inhaler treatment is unsuitable: the patient cannot use the required inhaler. This finding addresses the documented-reason criterion only and does not independently verify every statement in the note.",
+                      "basis": [
+                        "urn:example:evidence:examplitis-infusion:2"
+                      ]
+                    }
+                  ]
+                },
+                "sources": [
+                  {
+                    "origin": "Payer preliminary assessment of the provider-supplied synthetic note against treatment-unsuitable in the tutorial Criteria set.",
+                    "version": "2",
+                    "date": "2026-11-19",
+                    "location": "urn:example:assessment:payer-examplitis-infusion:2",
+                    "access": "available"
+                  },
+                  {
+                    "origin": "Synthetic clinical note for the Criteria tutorial",
+                    "version": "1",
+                    "date": "2026-11-18",
+                    "location": "https://records.example.org/tutorial/notes/1/versions/1",
+                    "access": "available"
+                  }
+                ],
+                "coverage": {
+                  "locations": [
+                    "https://records.example.org/tutorial/notes/1/versions/1"
+                  ],
+                  "period": "Note 1, revision 1, dated 2026-11-18; its date was previously transcribed as 2026-11-19.",
+                  "method": "Inspect the note included in the provider's SUPPLY and compare it with the selected criterion; no independent chart retrieval.",
+                  "gaps": [
+                    "Other criteria and other patient records were not assessed in this preliminary check."
+                  ],
+                  "data_cutoff": "2026-11-19T14:00:00Z"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "exchange-protocol-version": "draft-3",
+          "message_id": "urn:example:provider:message:examplitis-infusion:receipt-correct-finding-date",
+          "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+          "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
+          "sender": "urn:example:organization:tutorial-provider",
+          "recipient": "urn:example:organization:tutorial-payer",
+          "actor": "urn:example:agent:tutorial-provider",
+          "sent_at": "2026-11-19T14:04:31Z",
+          "subject": {
+            "patient": "urn:example:patient:tutorial",
+            "service": "examplitis-infusion"
+          },
+          "purpose": "Inspect the evidence supporting the preparation findings for the fictional examplitis infusion case.",
+          "items": [
+            {
+              "item_id": "receipt",
+              "type": "RECEIPT",
+              "for_message": {
+                "message_id": "urn:example:payer:message:examplitis-infusion:correct-finding-date"
+              },
+              "result": "accepted",
+              "received_digest": {
+                "algorithm": "sha-256",
+                "value": "37402fdf2b263060dbe1904a2a980e2b88031ce95e7a607cbcac861616bfae8a"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

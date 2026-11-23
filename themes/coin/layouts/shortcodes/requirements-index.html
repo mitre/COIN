@@ -1,0 +1,29 @@
+{{- $catalog := hugo.Data.requirements -}}
+{{- $seen := slice -}}
+{{- range site.Home.Pages.ByWeight -}}
+  {{- $page := . -}}
+  {{- if ne .Params.category "Use case profiles" -}}
+    {{- $matches := findRESubmatch `\{\{<\s*requirement\s+"([^"]+)"\s*>\}\}` .RawContent -}}
+    {{- if $matches -}}
+      {{- printf "\n## %s\n\n" .Title -}}
+      {{- printf "| Requirement | Summary | Applies to |\n| --- | --- | --- |\n" -}}
+      {{- range $matches -}}
+        {{- $id := index . 1 -}}
+        {{- if in $seen $id -}}
+          {{- errorf "Duplicate requirement identifier in index: %s" $id -}}
+        {{- end -}}
+        {{- $seen = $seen | append $id -}}
+        {{- $entry := index $catalog.groups $id -}}
+        {{- if not (and $entry.summary $entry.applies) -}}
+          {{- errorf "Missing requirements index summary or applicability for %s" $id -}}
+        {{- end -}}
+        {{- printf "| [#%s](%s#%s) | %s | %s |\n" $id $page.RelPermalink $id $entry.summary $entry.applies -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $id, $entry := $catalog.groups -}}
+  {{- if not (in $seen $id) -}}
+    {{- errorf "Requirements index entry has no source requirement: %s" $id -}}
+  {{- end -}}
+{{- end -}}
