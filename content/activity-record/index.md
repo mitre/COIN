@@ -6,221 +6,351 @@ category: Specification
 
 # Activity Records
 
-An Activity Record documents the work a participant performed for a COIN task.
-It connects actions to the information used, the results produced, and the
-limitations encountered. A reviewer can follow an assessment back to the records
-retrieved, the transformations applied, and any questions or failures that
-affected the result.
+An Activity Record preserves a participant's COIN conversation, with explanations
+and evidence about message delivery. It shows what the participant sent or
+received, why it contributed to the conversation, and which outcomes remain
+unconfirmed. Each participant maintains its own view of the conversation.
 
-The conversation shows what participants exchanged. The Activity Record also
-captures work between those exchanges, such as reading a source, calling a tool,
-or preparing an assessment. Links to the actual messages and retained results
-keep these views connected.
+Activities record inter-participant messages and their delivery attempts. They
+do not separately record internal tool calls, database reads, transformations,
+or assessment operations. Evidence and findings needed for the exchange remain
+in the messages that carry them. Implementations may retain other operational
+evidence under their own access rules without making it part of this artifact.
 
-## Following the work
+## Following the conversation
 
-The [Evidence and Findings example](../evidence/index.md#from-requirements-to-findings)
-uses a clinical note to assess the hypothetical requirements for examplitis
-infusion therapy. The note supports a diagnosis of examplitis and a documented
-reason that inhaler treatment is unsuitable. It leaves the outcome of previous
-inhaler treatment unresolved.
+The [examplitis infusion exchange](../evidence/index.md#exchanging-evidence-and-findings)
+begins after the provider has prepared an assessment. The provider shares it;
+the payer asks for its supporting note; the provider supplies the note; and the
+payer reports a preliminary finding. Each non-receipt message obtains a receipt.
 
-The provider's Activity Record connects the two actions that produced that
-assessment.
+### Messages and receipts
 
-### Retrieve the note
+The provider records its outgoing assessment message and the incoming receipt
+as distinct messages. The payer records the same messages with opposite local
+directions. The records preserve the original sender, recipient, context,
+identifiers, items, and referenced artifact revisions.
 
-An authorized read returns note 1, revision 1. The record preserves the source,
-request and response, actor, time, and resulting evidence. Its description makes
-the retrieved scope clear. This read returned one note; other treatment records
-were not reviewed.
+The payer's question and the provider's substantive answer are also separate
+messages. The answer's `answers` reference identifies the exact REQUEST item.
+The question's HTTP response may contain only a receipt; an answer can arrive
+later or alongside a receipt in a binding response. One message can also carry
+an answer and a new question. The Activity Record does not force these into one
+request/response pair or change the binding's delivery rules.
 
-### Assess the criteria
 
-The provider assesses the note against the selected Criteria revision and combines
-the findings using its declared logic. The record links the exact requirements
-and evidence used to the assessment produced, including the unresolved treatment
-outcome. A reviewer can follow those references to inspect the information behind
-the recorded result.
+### Justification and supporting information
 
-### Clarification and handoff
+Every activity includes a concise justification of the maintaining participant's
+contribution. A provider can explain why it selected evidence, and a payer can
+explain why it requested that evidence.
 
-If the meaning of a criterion needs clarification, the record links the question
-and answer to the exact requirements revision. An interpretation also identifies
-its issuing authority and reliance scope. Recording that a question was sent
-does not establish that it was answered.
+Optional `justification_basis` references identify supporting content. Only
+information needed and authorized for the exchange is sent. The record preserves
+what was actually exchanged rather than silently removing unnecessary or incorrect
+content afterward.
 
-When the provider offers the prepared result for review, the record preserves the
-offered scope and any response. Responsibility transfers only when the receiving
-participant accepts that scope under the protocol's
-[handoff rules](../exchange-protocol/index.md#coin-handoff). Until then, the
-provider's responsibility remains visible. Delivery of a message alone does not
-establish acceptance of the review work.
+### Tracking delivery and unanswered questions
 
-The preparation record captures retrieval and assessment only. The
-[exchange continuation](../evidence/index.md#exchanging-evidence-and-findings)
-shows the provider sharing that assessment, answering the payer's request for
-its supporting note, and receiving a preliminary finding. A later Activity Record
-revision can link those exact messages and receipts while preserving the earlier
-preparation record. The exchange does not transfer workflow responsibility or
-record a submission or coverage decision.
+The record helps a reviewer distinguish receiving a message from answering it.
+For example, when the payer asks for a supporting note, the provider's receipt
+confirms acceptance of the request. The payer is still waiting for the note or
+an explanation of why it cannot be supplied. A progress update or partial answer
+may leave some of that work outstanding.
 
-## Recording limits and corrections
+Delivery can also be uncertain. If the connection times out, the sender may not
+know whether the other participant received the message. The record preserves
+that uncertainty and connects any retries to the earlier attempt, so a reviewer
+can follow what happened without mistaking repeated delivery for a new question.
 
-Failed and incomplete attempts are part of the work. If a record request times
-out, the Activity Record preserves the attempt and its observed outcome. The
-reviewer can distinguish that failure from a successful search that returned
-no matching records. Neither result supports a broader claim than its actual
-checked scope.
+### Keeping corrections and gaps visible
 
-A transformation also needs a traceable basis. If a participant extracts a
-statement from a document or maps it into another format, the record connects
-the source and result, identifies the method, and preserves material limitations.
-A summary of a note remains distinguishable from the note itself.
+When a participant corrects an earlier message, the record keeps both the original
+and the correction. A reviewer can see what changed and why. Updating a local
+record alone does not communicate a correction to the other participant; that
+requires a [correction message](../exchange-protocol/index.md#coin-amend).
 
-Later corrections preserve the earlier work. A revised assessment can refer to
-new evidence while the earlier assessment remains linked to the inputs originally
-used. Corrections to information already sent to another participant also follow
-the [amendment rules](../exchange-protocol/index.md#coin-amend); updating a local
-record alone does not notify that recipient or resolve affected work.
-
-## Using a record for review
-
-A reviewer can use the linked record to determine what was checked, which
-requirements were used, where uncertainty remains, and what supports a claimed
-handoff or external action. Concise explanations of actions and outcomes are
-sufficient. Private model reasoning traces are not required.
-
-Each participant retains its authorized operational record. The
-[Profile](../profile/index.md) specifies retention and the evidence that must be
-shared for review. A reference to a private source does not grant access to it.
-Where evidence is withheld, unavailable, or sanitized, the review identifies
-those limits.
-
-An authorized [audit request](../exchange-protocol/index.md#audit-interaction)
-can retrieve conversation history and supporting activity evidence for a stated
-scope. The resulting view links the messages, receipts, and operational work;
-it does not turn one participant's local record into proof of complete shared
-history.
+If a message cannot be read or supporting content is unavailable, the record
+preserves what can be safely retained and explains the gap. This lets a reviewer
+distinguish an unsuccessful or incomplete exchange from one whose contents and
+delivery are established.
 
 ## Representing the example
 
-The [connected JSON example](../examples/evidence-and-activity.json) includes an
-`activity_record` alongside the Criteria set, evidence, and assessment. Each is
-a separate artifact; the containing object groups them for reading.
+The [provider Activity Record](../examples/activity-record-provider.json)
+and [payer Activity Record](../examples/activity-record-payer.json) follow the
+[examplitis exchange](../examples/evidence-exchange.json), beginning with the
+assessment introduced in the [preparation example](../examples/evidence-and-activity.json).
+Both records preserve the same messages alongside justifications and delivery
+evidence. The records represent the state after all receipts have arrived.
 
-The record identifies its maintaining participant and task context. Its two
-activities have stable IDs, timestamps, actors, readable descriptions, and
-references to their inputs and outputs. This entry records the assessment step:
+### 1. The provider shares its assessment
 
-```json
-{
-  "id": "assess-criteria",
-  "at": "2026-11-19T14:01:00Z",
-  "actor": "urn:example:agent:tutorial-provider",
-  "action": "Assess the tutorial criteria using the retrieved note and apply the declared all and any operators.",
-  "outcome": "Diagnosis and the unsuitable-treatment alternative are satisfied. Previous treatment outcome remains unresolved. The treatment and eligibility expressions are satisfied. Review and handoff are not recorded here.",
-  "inputs": [
-    "urn:example:criteria:tutorial-authorization:{{% param "specVersion" %}}",
-    "urn:example:evidence:examplitis-infusion:1"
-  ],
-  "outputs": ["urn:example:assessment:examplitis-infusion:1"]
-}
+```mermaid
+---
+config:
+  themeVariables:
+    noteBkgColor: "#f2f5f8"
+    noteTextColor: "#24313b"
+    noteBorderColor: "#8d9eaf"
+---
+sequenceDiagram
+    accTitle: Sharing the prepared assessment
+    accDescr: The provider sends its assessment to the payer in a SUPPLY, followed by the payer acceptance receipt. Each arrow is grouped with separate provider and payer activity-ID notes.
+    participant P as Provider
+    participant E as Payer
+    rect rgb(219, 227, 235)
+        P->>E: Share assessment (SUPPLY)
+        Note over P,E: Provider: send-assessment
+        Note over P,E: Payer: receive-assessment
+    end
+    rect rgb(219, 227, 235)
+        E->>P: Confirm acceptance (RECEIPT)
+        Note over P,E: Provider: receive-assessment-receipt
+        Note over P,E: Payer: send-assessment-receipt
+    end
 ```
 
-The revision-specific content URIs identify the example's retained Criteria,
-evidence, and assessment. Their construction is illustrative. The full record's
-retrieval entry also includes the actual synthetic HTTP request and response.
-The example assumes authorized access and records only these two activities;
-conversation setup and subsequent exchanges are outside its scope.
+The provider's `send-assessment` and the payer's `receive-assessment` contain
+identical `exchange.message` objects. Their justifications describe each side's
+contribution. The provider explains why it shared its findings, and the payer
+explains why it accepted them for review. Each activity's `actor` identifies the
+local agent, while the embedded message keeps its original sender and actor.
+
+The provider's `lifecycle.receipts` points to the payer's acceptance receipt,
+also retained in `receive-assessment-receipt`. This supports the outgoing
+activity's `accepted` delivery state, but it does not establish agreement with the
+assessment.
+
+### 2. The payer asks for the supporting note
+
+```mermaid
+---
+config:
+  themeVariables:
+    noteBkgColor: "#f2f5f8"
+    noteTextColor: "#24313b"
+    noteBorderColor: "#8d9eaf"
+---
+sequenceDiagram
+    accTitle: Requesting the supporting note
+    accDescr: The payer requests the supporting note, followed by the provider acceptance receipt. Each arrow is grouped with separate provider and payer activity-ID notes.
+    participant P as Provider
+    participant E as Payer
+    rect rgb(219, 227, 235)
+        E->>P: Ask for supporting note (REQUEST)
+        Note over P,E: Provider: receive-note-request
+        Note over P,E: Payer: send-note-request
+    end
+    rect rgb(219, 227, 235)
+        P->>E: Confirm acceptance (RECEIPT)
+        Note over P,E: Provider: send-request-receipt
+        Note over P,E: Payer: receive-request-receipt
+    end
+```
+
+The payer's `send-note-request` links back to `receive-assessment` through
+`lifecycle.depends_on`, connecting the request to the assessment that prompted it.
+Its justification explains that the payer needs the note to inspect the basis
+of the provider's finding.
+
+The provider's `send-request-receipt` confirms acceptance of the request. In the
+payer's `receive-request-receipt`, the justification explicitly says the note is
+still outstanding.
+
+### 3. The provider supplies the note
+
+```mermaid
+---
+config:
+  themeVariables:
+    noteBkgColor: "#f2f5f8"
+    noteTextColor: "#24313b"
+    noteBorderColor: "#8d9eaf"
+---
+sequenceDiagram
+    accTitle: Supplying the requested note
+    accDescr: The provider supplies the requested note, followed by the payer acceptance receipt. Each arrow is grouped with separate provider and payer activity-ID notes.
+    participant P as Provider
+    participant E as Payer
+    rect rgb(219, 227, 235)
+        P->>E: Supply supporting note (SUPPLY)
+        Note over P,E: Provider: send-note
+        Note over P,E: Payer: receive-note
+    end
+    rect rgb(219, 227, 235)
+        E->>P: Confirm acceptance (RECEIPT)
+        Note over P,E: Provider: receive-note-receipt
+        Note over P,E: Payer: send-note-receipt
+    end
+```
+
+The SUPPLY's `answers` reference identifies the payer's original request in both
+records. The provider's `lifecycle.depends_on` separately links its sending
+activity to its earlier activity receiving that request.
+
+The times also reflect each participant's observations. In `send-note`,
+`lifecycle.observed_at` is the send time, while `at` is later, when receipt
+confirmation was recorded. The payer's `receive-note` instead records its local
+observation and durable acceptance times in `lifecycle.observed_at` and
+`lifecycle.accepted_at`.
+
+### 4. The payer shares its preliminary finding
+
+```mermaid
+---
+config:
+  themeVariables:
+    noteBkgColor: "#f2f5f8"
+    noteTextColor: "#24313b"
+    noteBorderColor: "#8d9eaf"
+---
+sequenceDiagram
+    accTitle: Sharing the preliminary finding
+    accDescr: The payer shares its preliminary finding, followed by the provider acceptance receipt. Each arrow is grouped with separate provider and payer activity-ID notes.
+    participant P as Provider
+    participant E as Payer
+    rect rgb(219, 227, 235)
+        E->>P: Share preliminary finding (SUPPLY)
+        Note over P,E: Provider: receive-finding
+        Note over P,E: Payer: send-finding
+    end
+    rect rgb(219, 227, 235)
+        P->>E: Confirm acceptance (RECEIPT)
+        Note over P,E: Provider: send-finding-receipt
+        Note over P,E: Payer: receive-finding-receipt
+    end
+```
+
+The payer's `send-finding` links to `receive-note` through `lifecycle.depends_on`,
+connecting the reported finding to the communication that supplied its evidence.
+The payer records the message containing its finding.
+
+The assessment and its supporting evidence references remain inside the SUPPLY
+in `exchange.message.items`. The provider's `receive-finding` preserves that
+payer-authored assessment alongside its own explanation for accepting it for
+review. The provider's original assessment remains in the earlier message.
 
 ## Technical reference
 
 The following sections define [record contents](#record-contents),
-[exchange evidence and references](#exchanges-versions-and-references), and
+[exchange evidence and references](#exchanges-versions-and-references),
+[delivery state and lifecycle](#delivery-state-and-lifecycle), and
 [access and audit](#access-and-audit). The
 [artifact schema](../schemas/artifact.schema.json) defines the JSON structure.
 
 ### Record contents
 
-{{< requirement "coin-activity" >}} An `activity-record` artifact has the following
-fields:
+{{< requirement "coin-activity" >}} An `activity-record` artifact SHALL preserve
+inter-participant conversation messages and their observed delivery attempts,
+including failures and retries. It SHALL NOT add internal operations as Activities.
+It has the following fields:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
 | `kind` | Yes | `activity-record`. |
-| `id` | Yes | Stable identifier of the record. |
+| `id` | Yes | Stable URI identifying the record. |
 | `version` | Yes | Immutable record revision. |
-| `participant` | Yes | Participant maintaining the record. |
-| `context` | Yes | Context of the work recorded. |
-| `activities` | Yes | Activities and their retained evidence. |
-| `profile` | No | Exact reference to a selected Profile. |
+| `participant` | Yes | URI of the accountable participant maintaining the record. |
+| `conversation_id` | Yes | Conversation covered by the record. |
+| `context` | Yes | URI of an exact confirmed context revision for this conversation. |
+| `activities` | Yes | Recorded message attempts in local recording order. Use an empty array when no attempts have been recorded. |
+| `profile` | No | Exact selected Profile reference using `profile-version`, when applicable. |
 
-Each activity has the following fields:
+Each message retains the context URI that governed it, even when the conversation
+later uses a new context revision.
+
+Each activity SHALL have the following content:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `id` | Yes | Stable activity identifier. |
-| `at` | Yes | Recorded time. |
-| `actor` | Yes | Actor performing the activity. |
-| `action` | Yes | Readable description of the work performed or attempted. |
-| `outcome` | Yes | Readable result, including failure or incompleteness. |
-| `inputs` | Yes | Content references identifying the inputs. |
-| `outputs` | Yes | Content references identifying the outputs. |
-| `exchange` | No | When present, actual request and response or message content. |
-
-An Activity Record preserves retrieval, tool calls, transformations, messages,
-assessments, external transactions, review, and handoffs supporting the task.
-Failed and incomplete attempts remain visible. Concise explanations are
-sufficient; private model reasoning traces are not required.
-
-| Evidence | Required distinction |
-| --- | --- |
-| Message or tool attempt | Attempted, delivered, accepted, rejected, or unresolved. |
-| Retrieval | Actual source/version and returned scope; empty differs from unavailable or unfinished. |
-| Transformation | Input, output, method, and material limitations. |
-| External action | Actual transaction, authority, scope, acceptance, and outcome when established. |
-| Assessment | Requirements revision, target, finding, basis, and uncertainty. |
+| `id` | Yes | Stable identifier of this local message attempt, unique in the record. |
+| `at` | Yes | When this activity's observed state was recorded. |
+| `actor` | Yes | URI of the local person or service acting for the maintaining participant. |
+| `delivery_state` | Yes | `pending`, `accepted`, `rejected`, `unconfirmed`, or `not-required`, as defined below. |
+| `justification` | Yes | Concise explanation of the maintaining participant's contribution or handling. |
+| `justification_basis` | No | Content references supporting that explanation. |
+| `outcome` | When needed | Explanation of an error, uncertainty, or limitation not apparent from the retained message and delivery state. |
+| `exchange` | Yes | Direction and original message or retained Content. |
+| `lifecycle` | When applicable | Local observation times, retry relationships, and receipt references. |
 
 ### Exchanges, versions, and references
 
-#### Retained exchange evidence
+{{< requirement "coin-activity-messages" >}} An activity's `exchange` SHALL retain
+exact original content, inline or by an authorized fixed Content reference:
 
-HTTP exchanges retain method, configured service identity, authorized route/body,
-response status/body when available, and the observed attempt identity. MCP
-exchanges retain request IDs, methods, and authorized parameters/results. Credentials
-and unnecessary sensitive fields are excluded from ordinary operational logs.
-Where exact originals are necessary and authorized, retain them in separately
-protected custody and link a labeled sanitized derivative for ordinary review.
-Redaction and omitted scope remain explicit; do not claim the derivative is the
-complete original. Invalid or non-JSON bodies remain inspectable within authorized
-scope as text or exact Content references. A timeout is not an
-application finding; an unavailable response is omitted with a stated limitation.
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `direction` | Yes | `sent` or `received`, relative to the maintaining participant, regardless of HTTP request/response placement. |
+| `message` | One of message or content | The original COIN message object. |
+| `content` | One of message or content | Content retaining the original representation, such as protected fixed content or malformed text. |
+| `message_ref` | When using content and identity is known | Exact `{message_id}` reference; it does not replace retained content. |
 
-#### Reference identity and revisions
+Original message content SHALL remain unchanged. Check its representation under
+the originally selected binding and schemas; retaining an invalid attempt does
+not establish its validity or acceptance. Direction SHALL agree with the record's
+participant as sender or recipient.
 
-Use exact COIN message/item references for inter-participant obligations. Activity
-input/output references may be JSON Pointers within the immutable record revision
-or absolute fixed-content URIs, following the [reference conventions](../conventions/index.md#content-and-metadata).
-Array position is not a durable identity across
-reordered or revised records. Stable activity IDs and versioned record references
-preserve that relationship. Capture mutable inputs or reference fixed revisions;
-an unversioned live URL alone does not preserve an earlier assessment basis.
+When using `content` instead of an inline message, `outcome` SHALL explain why
+and identify any access or integrity limitations. Invalid messages follow the
+[binding's input-error rules](../http-binding/index.md#an-input-representation-error).
 
-Corrections append superseding evidence or create a new record revision while
-retaining original inputs and findings. The conversation and activity views use
-linked evidence; neither should become an independently rewritten account of
-the same events. Recording order and actor timestamps are
-not proof of shared acceptance order. A local log claiming delivery is not a
-counterparty receipt. The binding identifies acceptance and recovery evidence.
+Supporting references follow the
+[reference conventions](../conventions/index.md#content-and-metadata). Keep local
+activity IDs distinct from message and item references.
+
+Changed record content SHALL use a new artifact version while retaining earlier
+revisions. Corrections to exchanged messages follow the protocol's
+[amendment rules](../exchange-protocol/index.md#coin-amend).
+
+### Delivery state and lifecycle
+
+{{< requirement "coin-activity-delivery" >}} Activity `delivery_state` SHALL describe
+the evidence available to the maintaining participant for this attempt:
+
+| State | Meaning |
+| --- | --- |
+| `pending` | Attempt in progress; no delivery decision is yet established. |
+| `accepted` | Local durable acceptance, or an authenticated accepted receipt matching the exact attempted message, is established. |
+| `rejected` | Local pre-acceptance rejection, or a matching rejected receipt from the recipient, is established. |
+| `unconfirmed` | The result cannot be established, for example after a lost response or unresolved reference. |
+| `not-required` | Receipt confirmation is not required for this receipt-only message. This is not evidence of counterparty acceptance. |
+
+An HTTP success code, a local assertion, or a message timestamp alone SHALL NOT
+establish counterparty acceptance. A failed retry SHALL NOT revoke an earlier
+verified acceptance. Rejection of changed content under an existing message ID
+SHALL remain distinguishable from acceptance of the original. These states do
+not declare answer completeness, conversation completion, or a business outcome.
+
+The `lifecycle` object records known times, relationships between attempts,
+and supporting receipt references:
+
+| Lifecycle field | Required | Meaning |
+| --- | --- | --- |
+| `observed_at` | When known | Local time of observing the send or receipt of this message attempt. |
+| `accepted_at` | When known | Actual acceptance time supported by retained evidence, not inferred from a receipt's sent_at. |
+| `retry_of` | For a known retry | Local activity ID of the earlier attempt. Exact retries retain the same immutable message. |
+| `receipts` | When relied on | Exact message/item references to receipts supporting this attempt's delivery state. |
+| `depends_on` | When applicable | Local activity IDs providing relevant history; these links do not create or transfer protocol duties. |
 
 ### Access and audit
 
-Each participant retains its authorized operational record. Profiles define
-retention and which evidence must be shared for review. Private operations,
-source permissions, and protected metadata are not automatically public.
-The [audit interaction](../exchange-protocol/index.md#audit-interaction) returns conversation
-history and explicitly scoped supporting activity evidence, identifying gaps and
-restrictions. Embedded historical messages or tool requests SHALL NOT execute
-again. An auditor or assurance intermediary reports what its evidence supports
-and what remains unverified.
+{{< requirement "coin-activity-access" >}} Record disclosure SHALL follow current
+purpose-limited authorization, agreed retention, and the
+[audit interaction](../exchange-protocol/index.md#audit-interaction). Use its
+separate confirmed conversation, fixed checkpoint, pagination, and explicit gaps.
+
+The message's conversation and confirmed subject/context identify the authorized
+scope. Healthcare Profiles can scope review by patient; unrelated workflows do not
+need patient identifiers. A reference or earlier permission does not grant current
+access.
+
+An audit MAY carry an Activity Record or its exact reference alongside original
+messages, receipts, contexts, agreements, attachments, and separately authorized
+supporting evidence. Record contents MAY overlap retained history. Private
+operational records are separate evidence, not automatically Activities or
+automatically disclosed.
+
+[REQUEST]: ../exchange-protocol/index.md#item-type-request
+[SUPPLY]: ../exchange-protocol/index.md#item-type-supply
+[STATUS]: ../exchange-protocol/index.md#item-type-status

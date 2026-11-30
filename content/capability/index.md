@@ -53,8 +53,8 @@ connection does not establish that a particular note was retrieved.
 
 Once retrieved, the note becomes evidence for the assessment. Its source, revision,
 and checked scope remain attached to the result. The
-[Activity Record](../activity-record/index.md#retrieve-the-note) records the read
-and its outcome so a reviewer can inspect what actually happened.
+[Activity Record](../activity-record/index.md#following-the-conversation) preserves
+messages reporting the result when exchanged.
 
 ## When information cannot be retrieved
 
@@ -151,7 +151,7 @@ citation does not grant access to its private sources.
 ### Verification
 
 Tests SHALL exercise actual access, limits, failures, and expected results.
-Relevant actions are recorded in the [Activity Record](../activity-record/index.md).
+Relevant COIN messages are recorded in the [Activity Record](../activity-record/index.md).
 Verification includes whether the implementation reports the observed outcome
 and scope accurately, so downstream work can distinguish unavailable information
 from a substantive finding.

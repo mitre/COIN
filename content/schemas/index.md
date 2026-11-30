@@ -39,14 +39,16 @@ establish evidence accuracy, authorization, or fulfillment of protocol duties.
   clarification question, receipts, and waiting status.
 - [Requirements, evidence, and assessments](../examples/artifacts.json) illustrates
   related artifacts and incomplete requirements discovery.
-- [Activity Record](../examples/activity-record.json) records a retrieval and its
-  limited result.
+- [Provider Activity Record](../examples/activity-record-provider.json) and
+  [payer Activity Record](../examples/activity-record-payer.json) each contain
+  eight activities covering the complete evidence exchange. Both embed the
+  original messages, with local directions, justifications, and delivery evidence.
+  The [walkthrough](../activity-record/index.md#representing-the-example) follows
+  the messages and receipts from both participants' perspectives.
 - [Criteria, evidence, assessment, and activity](../examples/evidence-and-activity.json)
-  connects the examplitis tutorial to a synthetic clinical note, five findings,
-  and the two activities that produced them. The example ends with preparation;
-  review and handoff are not recorded. Its containing object groups four artifacts
-  and is not a protocol message. Authorized access is assumed, and the note's
-  source URL is fictional.
+  connects the examplitis tutorial's note and five findings to one sent-message
+  activity. The original message and its receipt are in the full evidence exchange.
+  The containing object is a teaching bundle, not a protocol message.
 - [Attachment](../examples/attachment.json) supplies file content with metadata
   and a digest.
 - [Formal query](../examples/formal-query.json) combines a readable question with

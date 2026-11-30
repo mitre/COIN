@@ -86,8 +86,9 @@ The provider records findings against the exact Criteria revision. The documente
 unsuitability satisfies one treatment alternative, so the combined expression can be
 satisfied without establishing the other alternative. The evidence and assessment
 preserve that limitation. The [Activity
-Record](../activity-record/index.md#following-the-work) links the source read and
-assessment to the work performed.
+Record](../activity-record/index.md#following-the-conversation) preserves the
+messages in which those findings and evidence are exchanged, with justification
+and delivery evidence.
 
 ### Exchange findings and address questions
 
@@ -296,9 +297,9 @@ table connects the output conditions to their representations and detailed rules
 | Review progress or an unmet handoff | Review work has been accepted, is outstanding, or cannot be handed off as intended. | Accountable [STATUS] items and supporting acceptance or failure evidence under the [review rules](#deadlines-review-and-handoff). |
 
 These outputs retain exact references to their inputs and earlier reports. An [Activity
-Record](../activity-record/index.md) links the work performed to its inputs, outputs,
-and limitations. A report's delivery and the underlying business event remain separately
-evidenced.
+Record](../activity-record/index.md) preserves the messages reporting those outputs
+and limitations, not internal preparation operations. A report's delivery and
+the underlying business event remain separately evidenced.
 
 ### Agreements and conversation contexts
 
@@ -484,8 +485,10 @@ format; preserve material transformations and their basis.
 
 The preparer knows that a fictional signed-order requirement applies to line-1, but
 cannot retrieve the order. Its retained search coverage records the source as
-`unavailable` and the failed attempt in an execution record. This assessment is carried
-in a [SUPPLY] item; it makes no finding that the order is unsigned.
+`unavailable` and retains evidence of the failed retrieval. The illustrative
+`basis` reference identifies that evidence; its format is implementation-defined.
+This assessment is carried in a [SUPPLY] item; it makes no finding that the order
+is unsigned.
 
 ```json
 {
@@ -500,7 +503,7 @@ in a [SUPPLY] item; it makes no finding that the order is unsigned.
       "applicability": "applies",
       "state": "unresolved",
       "explanation": "The order source could not be retrieved; signature status is unknown.",
-      "basis": ["urn:example:activity:pa-17:failed-order-retrieval"]
+      "basis": ["https://example.org/evidence/pa-17/order-retrieval-attempt-1"]
     }
   ],
   "scope": "The fictional signed-order documentation requirement for line-1."

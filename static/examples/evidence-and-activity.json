@@ -145,51 +145,35 @@
     "id": "urn:example:activity:examplitis-infusion",
     "version": "1",
     "participant": "urn:example:organization:tutorial-provider",
-    "context": {
-      "subject": "urn:example:patient:tutorial",
-      "service": "examplitis-infusion",
-      "purpose": "Prepare evidence against the hypothetical criteria for examplitis infusion therapy."
-    },
+    "conversation_id": "urn:example:conversation:examplitis-infusion-evidence",
+    "context": "https://example.org/setup/contexts/examplitis-infusion-evidence/1",
     "activities": [
       {
-        "id": "retrieve-note",
-        "at": "2026-11-19T14:00:00Z",
+        "id": "message-attempt-1",
+        "at": "2026-11-19T14:02:02Z",
         "actor": "urn:example:agent:tutorial-provider",
-        "action": "Retrieve note 1, revision 1, from the authorized synthetic record source.",
-        "outcome": "Retrieved the note and preserved it as evidence. No other treatment records were reviewed.",
-        "inputs": [
-          "https://records.example.org/tutorial/notes/1/versions/1"
-        ],
-        "outputs": [
-          "urn:example:evidence:examplitis-infusion:1"
-        ],
+        "delivery_state": "accepted",
+        "justification": "Supply the prepared findings or supporting evidence within the agreed examplitis infusion scope.",
         "exchange": {
-          "protocol": "http",
-          "attempt_id": "retrieve-note-attempt-1",
-          "request": {
-            "method": "GET",
-            "service": "urn:example:service:tutorial-records",
-            "path": "/tutorial/notes/1/versions/1"
+          "direction": "sent",
+          "content": {
+            "media_type": "application/json",
+            "access": "available",
+            "location": "https://mitre.github.io/COIN/examples/evidence-exchange.json#/messages/0"
           },
-          "response": {
-            "status": 200,
-            "body": "Synthetic note for the tutorial patient and requested examplitis infusion therapy. Examplitis is documented. Inhaler treatment is unsuitable because this patient cannot use the required inhaler."
+          "message_ref": {
+            "message_id": "urn:example:provider:message:examplitis-infusion:prepared-assessment"
           }
-        }
-      },
-      {
-        "id": "assess-criteria",
-        "at": "2026-11-19T14:01:00Z",
-        "actor": "urn:example:agent:tutorial-provider",
-        "action": "Assess the tutorial criteria using the retrieved note and apply the declared all and any operators.",
-        "outcome": "Diagnosis and the unsuitable-treatment alternative are satisfied. Previous treatment outcome remains unresolved. The treatment and eligibility expressions are satisfied. Review and handoff are not recorded here.",
-        "inputs": [
-          "urn:example:criteria:tutorial-authorization:draft-3",
-          "urn:example:evidence:examplitis-infusion:1"
-        ],
-        "outputs": [
-          "urn:example:assessment:examplitis-infusion:1"
-        ]
+        },
+        "lifecycle": {
+          "receipts": [
+            {
+              "message_id": "urn:example:payer:message:examplitis-infusion:receipt-prepared-assessment",
+              "item_id": "receipt"
+            }
+          ]
+        },
+        "outcome": "The original message is retained at the referenced location."
       }
     ]
   }

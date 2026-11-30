@@ -190,12 +190,6 @@ exchange, who reviews medication discrepancies, and how unresolved questions
 reach the responsible clinical team. A limited information exchange can also
 use the protocol without selecting a use-case Profile.
 
-Conversation history preserves messages and acknowledgments. [Evidence and
-Findings](../evidence/index.md) describes the sources and assessments they carry.
-[Activity Records](../activity-record/index.md) document supporting work such as
-retrieval and transformation. Each contributes different evidence for authorized
-review.
-
 ## Technical reference
 
 The sections below define the protocol's behavior. Requirement labels such as

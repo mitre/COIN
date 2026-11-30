@@ -182,13 +182,13 @@ expression from being satisfied regardless of the treatment evidence.
 These findings are recorded in [assessment artifacts](../evidence/index.md#findings-and-assessments),
 with the exact requirements revision, target IDs, explanations, and supporting
 evidence references. The Criteria set remains the same across patients.
-An [Activity Record](../activity-record/index.md) links the work performed to
-the requirements, evidence, and resulting assessments. The workflow defines
-how findings are reviewed and used in subsequent decisions.
+An [Activity Record](../activity-record/index.md) preserves messages containing
+findings and their support when exchanged. The workflow defines how findings are
+reviewed and used in subsequent decisions.
 
 The [Evidence and Findings walkthrough](../evidence/index.md#from-requirements-to-findings)
-continues this example with a clinical note, an assessment, and the record of
-the work that produced it.
+continues this example with a clinical note, an assessment, and a record of
+their initial communication.
 
 ## Adding precision
 
@@ -580,7 +580,8 @@ for the Criteria set's overall finding.
 A referenced criterion or expression may be satisfied, not satisfied, or
 unresolved when assessed against evidence. These interpretation states describe
 findings recorded in [assessment artifacts](../evidence/index.md#findings-and-assessments)
-and linked through the [Activity Record](../activity-record/index.md).
+and retained in exchanged messages when needed. The
+[Activity Record](../activity-record/index.md) preserves those messages.
 The Criteria set stores the requirements used for that assessment.
 
 Here, a referenced entry means either a criterion or an expression listed by

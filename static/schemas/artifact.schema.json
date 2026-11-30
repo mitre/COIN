@@ -452,68 +452,20 @@
           "$ref": "common.schema.json#/$defs/profile_ref"
         },
         "context": {
-          "type": "object"
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
         },
         "activities": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "at": {
-                "type": "string",
-                "minLength": 1,
-                "format": "date-time",
-                "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
-              },
-              "actor": {
-                "type": "string",
-                "minLength": 1,
-                "format": "uri"
-              },
-              "action": {
-                "type": "string",
-                "minLength": 1
-              },
-              "outcome": {
-                "type": "string",
-                "minLength": 1
-              },
-              "inputs": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "minItems": 0
-              },
-              "outputs": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "minItems": 0
-              },
-              "exchange": {
-                "type": "object"
-              }
-            },
-            "required": [
-              "id",
-              "at",
-              "actor",
-              "action",
-              "outcome",
-              "inputs",
-              "outputs"
-            ],
-            "additionalProperties": false
+            "$ref": "#/$defs/activity"
           },
           "minItems": 0
+        },
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
@@ -521,6 +473,7 @@
         "id",
         "version",
         "participant",
+        "conversation_id",
         "context",
         "activities"
       ],
@@ -1418,6 +1371,181 @@
         "decided_at"
       ],
       "additionalProperties": false
+    },
+    "activity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "delivery_state": {
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "unconfirmed",
+            "not-required"
+          ]
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "justification_basis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity_content_ref"
+          }
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exchange": {
+          "$ref": "#/$defs/activity_exchange"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/activity_lifecycle"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "at",
+        "actor",
+        "delivery_state",
+        "justification",
+        "exchange"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "exchange": {
+                "required": [
+                  "content"
+                ]
+              }
+            },
+            "required": [
+              "exchange"
+            ]
+          },
+          "then": {
+            "required": [
+              "outcome"
+            ]
+          }
+        }
+      ]
+    },
+    "activity_exchange": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "sent",
+            "received"
+          ]
+        },
+        "message": {
+          "type": "object"
+        },
+        "content": {
+          "$ref": "common.schema.json#/$defs/content"
+        },
+        "message_ref": {
+          "$ref": "common.schema.json#/$defs/message_ref"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "direction"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "message"
+          ],
+          "not": {
+            "required": [
+              "content"
+            ]
+          }
+        },
+        {
+          "required": [
+            "content"
+          ],
+          "not": {
+            "required": [
+              "message"
+            ]
+          }
+        }
+      ]
+    },
+    "activity_lifecycle": {
+      "type": "object",
+      "properties": {
+        "observed_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "accepted_at": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date-time",
+          "pattern": "([Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "retry_of": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item_ref"
+          },
+          "uniqueItems": true
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "activity_content_ref": {
+      "type": "string",
+      "minLength": 1,
+      "anyOf": [
+        {
+          "pattern": "^#(?:/.*)?$"
+        },
+        {
+          "format": "uri"
+        }
+      ]
     }
   }
 }

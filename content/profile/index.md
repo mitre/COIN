@@ -105,8 +105,8 @@ follow-up question and becomes the requester for that particular exchange.
 The provider retrieves authorized information and records what it supports against
 the applicable requirements. [Evidence and Findings](../evidence/index.md)
 connects those assessments to their sources. An [Activity Record](../activity-record/index.md)
-preserves the work performed, including retrievals, clarification, and remaining
-gaps.
+preserves the messages actually exchanged, including clarification and reported
+gaps, with justification and delivery evidence.
 
 When information is missing or conflicting, the Profile's rules determine whether
 work continues with partial results, seeks further information, or returns for

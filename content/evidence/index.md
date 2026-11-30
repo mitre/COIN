@@ -82,7 +82,7 @@ even though it does not prevent this expression from being satisfied.
 A satisfied eligibility expression is a finding against these fictional
 requirements. Submission, review, and an authorized coverage decision remain
 separate workflow events. The [Activity Record](../activity-record/index.md)
-connects the retrieval and assessment to the work actually performed.
+preserves the messages in which evidence and findings are actually exchanged.
 
 ## Exchanging evidence and findings
 
@@ -178,9 +178,9 @@ account for decisions that relied on it.
 An artifact is an identified, versioned package of information. The
 [connected JSON example](../examples/evidence-and-activity.json) contains the
 tutorial Criteria set, an evidence artifact holding the note, an assessment with
-all five criterion and expression findings, and an Activity Record of retrieval
-and assessment. Its containing object groups the examples for reading; it is not
-a protocol message.
+all five criterion and expression findings, and one Activity referencing the
+first shared assessment message in the complete exchange below.
+Its containing object groups the examples for reading; it is not a protocol message.
 
 The evidence artifact keeps the retrieved information and its provenance. The
 assessment names the Criteria set and revision, identifies its assessment targets,
@@ -203,8 +203,10 @@ example instead refer to operand findings within the exact assessment revision.
 These illustrative content URIs identify fixed revisions; their construction is
 not a protocol requirement.
 
-The preparation example ends with evidence preparation. Its Activity Record
-contains no submission, accepted review handoff, or coverage decision. The
+The preparation artifacts describe the provider's evidence and findings. The
+Activity Record snapshot references their initial communication, without copying
+the assessment into a second embedded message. It contains no formal submission, accepted
+review handoff, or coverage decision. The
 [exchange continuation](../examples/evidence-exchange.json) places the prepared
 assessment and evidence inside complete messages and adds the payer's own
 assessment. It includes the governing agreement, confirmed context, illustrative

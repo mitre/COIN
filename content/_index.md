@@ -151,11 +151,11 @@ questions, and a recipient's own assessment.
 
 ### Activity Records
 
-An [Activity Record](activity-record/index.md) documents the work performed,
-including source retrieval, transformation, assessment, and relevant exchanges.
-It links the information used, outputs produced, and limitations encountered.
-Together with conversation history and the evidence itself, these records let
-authorized reviewers inspect how the work was carried out.
+An [Activity Record](activity-record/index.md) documents the exchanges a participant
+takes part in, including sent and received messages and their delivery attempts.
+It links the information exchanged to explanations, supporting references, and
+limitations encountered. Together with the evidence itself, these records let
+authorized reviewers inspect what was communicated and the basis for it.
 
 ## Reading the specification
 

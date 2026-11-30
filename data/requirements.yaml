@@ -105,8 +105,17 @@ groups:
     summary: Describe content and attachments with explicit availability, representation, and file identity, and verify bytes before reliance.
     applies: Participants offering or processing Content and attachments.
   coin-activity:
-    summary: Record the task, actors, actions, inputs, outputs, and retained evidence with explicit scope and limitations.
+    summary: Preserve conversation messages and delivery attempts with local justification, explicit scope, and limitations; keep internal operations separate.
     applies: Participants maintaining Activity Records.
+  coin-activity-messages:
+    summary: Retain original messages or fixed Content with local direction, exact references, protected originals, and immutable revisions.
+    applies: Participants maintaining or reviewing Activity Records.
+  coin-activity-delivery:
+    summary: Distinguish observed delivery state from answers and business outcomes, retaining receipt evidence, retry links, and known times.
+    applies: Participants recording message delivery attempts.
+  coin-activity-access:
+    summary: Disclose Activity Records only within current authorization and audit scope, preserving checkpoints, coverage, and gaps.
+    applies: Activity Record custodians and authorized audit participants.
   coin-security-content:
     summary: Keep received instructions within data boundaries and restrict retrieval, redirects, parsing, query execution, and resource use.
     applies: Participants processing external content or queries.

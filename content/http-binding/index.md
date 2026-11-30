@@ -487,6 +487,13 @@ interaction or an agreed retrieval route; permissions are checked separately.
 No unauthenticated public transcript endpoint is implied. Attachment Content and
 artifact identifiers preserve exact original versions across transport attempts.
 
+An [Activity Record](../activity-record/index.md) represents the participant's
+COIN message attempts, including messages carried in an HTTP response. Receipt
+and immediate-answer messages have their own directions and identities; they
+are not merged into the attempted message. Local justification and lifecycle
+metadata remain outside the original message and its canonical digest. Internal
+recovery and business-system records remain separate evidence.
+
 ### Transport and recovery limits
 
 {{< requirement "coin-http-security" >}} Use HTTPS with server validation and an agreed peer authentication
